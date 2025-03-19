@@ -1,0 +1,53 @@
+## Terminarz: 
+1. etap 1 - 14.04.2025
+    - Zdefiniowanie modelu pojęciowego (ER)
+    - Wstepny projekt aplikacji
+2. etap 2 - 28.04.2025
+    - Zdefiniowanie (relacyjnego) modelu danych 
+    - projekt aplikacji
+3. etap 3 - 19.05.2025
+    - prototyp aplikacji
+4. etap 4 - 9.06.2025
+    - Stworzenie modelu fizycznego 
+    - Implementacja BD
+    - Implementacja aplikacji
+    - Zapewnienie danych testowych
+    - Opracowanie dokumentacji analityczno-projektowej
+    - Opracowanie dokumentacji aplikacji użytkowej
+
+## Funkcjonalności: 
+- Skalowanie UI na telefon 
+- Ocena salonów
+    - Możliwość dodawania zdjęć
+    - Gwiazdki 
+    - Opinie pisane przez użytkowników
+    - Oceny konkretnie wykonanej usługi 
+- Rezerwacje
+    - Umawianie się 
+        - Stylista musi zaakceptować 
+    - Terminarz 
+    - Zarządzanie rezerwacją (odwołanie, przełożenie)
+- Wyszukiwarka
+    - Po imieniu
+    - Po salonie 
+    - W okolicy 
+ 
+- Profile
+    - Salonu
+    - Fryzjera
+- Opisy usług 
+- Promocje, karty lojalnościowe
+- Zakład może tworzyć swoją ofertę (dodawać usługi, zmieniać ceny, ustalać terminarz, godziny otwarcia)
+- Jakiś AI 
+     - Wyszukiwanie
+     - Zgadywanie preferencji użytkownika      
+
+- Wysyłanie maili 
+- Analityka 
+    - Zarobki salonu 
+    - Wyniki pracowników
+
+## Technologie
+- Postgres 
+- React 
+- Spring Boot (backend) / NodeJS /
