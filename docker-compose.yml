@@ -1,0 +1,18 @@
+
+services:
+  database:
+    container_name: bd2-database
+    build: services/database
+    image: bd2-database-postgres
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    ports:
+      - 5432:5432
+    environment:
+      - POSTGRES_USER=admin
+      - POSTGRES_PASSWORD=admin
+      - POSTGRES_DB=BD2-DB
+    restart: always
+
+volumes:
+  db-data:
