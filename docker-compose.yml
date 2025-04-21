@@ -22,5 +22,13 @@ services:
       - 8000:5000
     depends_on:
       - database
+
+  frontend:
+    container_name: salonique-frontend
+    build: services/frontend
+    image: salonique-frontend
+    entrypoint: ["sh", "./entrypoint.sh"]
+    ports:
+      - 8001:3000
 volumes:
   db-data:
