@@ -64,3 +64,23 @@ docker compose up -d [--build]
 docker compose down [-v]
 ```
 * opcja `-v` usuwa wszystkie nośniki powiązane z kontenerem (potrzebne podczas przeładowywania plików inicjalizacyjnych[`*.sql`](services/database/create-schema.sql))
+
+### Baza danych Postgres
+```
+server: localhost:5432
+username: admin
+password: admin
+```
+Przetestuj łącząc się przez dodatek `cweijan.vscode-postgresql-client2`
+
+### Backend - Flask API
+```
+server: localhost:8000
+```
+Przetestuj: [`http://localhost:8000/members`](http://localhost:8000/members)
+
+### Frontend - React
+```
+server: localhost:8001
+```
+Przetestuj: [`http://localhost:8001`](http://localhost:8001)
