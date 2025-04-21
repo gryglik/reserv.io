@@ -1,9 +1,9 @@
 
 services:
   database:
-    container_name: bd2-database
+    container_name: salonique-database
     build: services/database
-    image: bd2-database-postgres
+    image: salonique-database-postgres
     volumes:
       - db-data:/var/lib/postgresql/data
     ports:
@@ -13,6 +13,14 @@ services:
       - POSTGRES_PASSWORD=admin
       - POSTGRES_DB=BD2-DB
     restart: always
-
+  backend:
+    container_name: salonique-backend
+    build: services/backend
+    image: salonique-backend
+    entrypoint: ["sh", "./entrypoint.sh"]
+    ports:
+      - 8000:5000
+    depends_on:
+      - database
 volumes:
   db-data:
