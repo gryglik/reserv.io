@@ -12,8 +12,6 @@ export function useFetch(fetchFunction, initialValue) {
             try {
                 const data = await fetchFunction();
                 setFetchedData(data);
-                console.log("set fetched data:")
-                console.log(fetchedData);
             } catch (error) {
                 setError({ message: error.message || 'Failed to fetch data' });
             }

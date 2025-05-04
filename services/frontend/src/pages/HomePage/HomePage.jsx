@@ -17,10 +17,10 @@ function SearchPanel() {
     );
 }
 
-function Category({ image, title }) {
+function Category({ imageURL, title }) {
     return (
         <button className={classes.categoryButton}>
-            <img src={image} alt={title} />
+            <img src={imageURL} alt={title} />
             <div>{title}</div>
         </button>);
 }
@@ -42,7 +42,7 @@ function CategoriesPanel() {
                     {categories.map(category => (
                         <Category
                             key={category.id}
-                            image={category.image}
+                            imageURL={category.imageURL}
                             title={category.title}
                         />
                     ))}
