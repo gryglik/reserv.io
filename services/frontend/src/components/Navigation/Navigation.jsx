@@ -1,3 +1,10 @@
+import NavigationLink from "../NavigationLink/NavigationLink";
+
 export default function Navigation() {
-    return <h1>Navigation</h1>;
+    return (<div>
+        <NavigationLink path="/" end>home</NavigationLink>
+        <NavigationLink path="/search">search</NavigationLink>
+        <NavigationLink path="/dashboard">dashboard</NavigationLink>
+    </div >);
+
 }
