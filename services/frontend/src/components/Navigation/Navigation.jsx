@@ -3,20 +3,27 @@ import NavigationLink from "../NavigationLink/NavigationLink";
 import classes from "./Navigation.module.css"
 
 function LogInButton() {
-    return (<NavLink to="/log-in" >Log In</NavLink>);
+    return (<NavLink className={classes.logInButton} to="/log-in" >Log In</NavLink>);
 }
 
-function SignInButton() {
-    return (<NavLink to="/sign-up">Sign In</NavLink>);
+function SignUpButton() {
+    return (<NavLink className={classes.signUpButton} to="/sign-up">Sign In</NavLink>);
+}
+
+function Logo() {
+    return <h6>reserv.io</h6>
 }
 
 export default function Navigation() {
     return (<div className={classes.navigation}>
-        <NavigationLink path="/" end>home</NavigationLink>
-        <NavigationLink path="/search">search</NavigationLink>
-        <NavigationLink path="/dashboard">dashboard</NavigationLink>
-        <LogInButton />
-        <SignInButton />
+        <Logo />
+        <div className={classes.divOfLinks}>
+            <NavigationLink path="/" end>home</NavigationLink>
+            <NavigationLink path="/search">search</NavigationLink>
+            <NavigationLink path="/dashboard">dashboard</NavigationLink>
+            <LogInButton />
+            <SignUpButton />
+        </div>
     </div >);
 
 }
