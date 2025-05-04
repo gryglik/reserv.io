@@ -1,11 +1,9 @@
 .homePage {
-    height: 200vh;
-
+    height: 100%;
 }
 
 .searchPanel {
     position: relative;
-
 }
 
 .foreground {
