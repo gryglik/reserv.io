@@ -11,9 +11,9 @@ function ScrollingImages({ images }) {
         </div>);
 }
 
-function ImageView({ images }) {
+function ImageView({ images, className }) {
     return (
-        <div className={classes.imageView}>
+        <div className={classes.imageView + " " + className}>
             <ScrollingImages images={images} />
             <ScrollingImages images={images} /> {/* two times to guarantee continous scroll*/}
         </div>);
