@@ -59,3 +59,40 @@ export async function fetchPopularCategories(signal) {
     });
 
 }
+
+export async function fetchTopBusinesses() {
+    const mockData = [
+        {
+            id: 1,
+            name: "U Roberta",
+            address: "ul. nie istnieje, 00-000 Warszawa",
+            rating: {
+                value: 4.5,
+                numberOfRatings: 100
+            },
+            mainImageURL: "https://cdn.pixabay.com/photo/2017/05/26/10/25/barber-2345701_1280.jpg"
+        },
+        {
+            id: 2,
+            name: "U Roberta",
+            address: "ul. nie istnieje, 00-000 Warszawa",
+            rating: {
+                value: 4.5,
+                numberOfRatings: 100
+            },
+            mainImageURL: "https://cdn.pixabay.com/photo/2017/05/26/10/25/barber-2345701_1280.jpg"
+        },
+
+
+    ];
+
+    return new Promise((resolve, reject) => {
+        // return data after 2s
+        const timerId = setTimeout(() => {
+            resolve(mockData);
+        }, 2000);
+    });
+
+}
+
+

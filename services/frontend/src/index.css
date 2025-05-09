@@ -20,3 +20,7 @@ a {
 a:hover {
     text-decoration: underline;
 }
+
+.imageFade {
+    mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 100%), rgba(0, 0, 0, 0%));
+}
