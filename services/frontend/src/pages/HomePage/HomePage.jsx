@@ -20,7 +20,9 @@ function SearchPanel() {
 function Category({ imageURL, title }) {
     return (
         <button className={classes.categoryButton}>
-            <img src={imageURL} alt={title} />
+            <div className={classes.categoryImage}>
+                <img src={imageURL} alt={title} />
+            </div>
             <div>{title}</div>
         </button>);
 }
@@ -34,9 +36,7 @@ function CategoriesPanel() {
             <h1>Popular Categories</h1>
 
             {isFetching && <LoadingWheel />}
-
             {error && <p className={classes.errorMessage}>Error: {error.message}</p>}
-
             {!isFetching && !error && categories && (
                 <div className={classes.categoriesGrid}>
                     {categories.map(category => (

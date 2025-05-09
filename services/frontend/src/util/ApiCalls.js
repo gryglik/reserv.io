@@ -15,8 +15,28 @@ export async function fetchPopularCategories(signal) {
         {
             id: 3,
             title: "Massage",
-            imageURL: "https://cdn.pixabay.com/photo/2020/11/11/12/05/nail-polish-5733588_1280.jpg"
-        }
+            imageURL: "https://cdn.pixabay.com/photo/2016/02/04/17/14/hairdresser-1179459_1280.jpg"
+        },
+        {
+            id: 2,
+            title: "Manicure",
+            imageURL: "https://cdn.pixabay.com/photo/2016/02/04/17/14/hairdresser-1179459_1280.jpg"
+        },
+        {
+            id: 2,
+            title: "Manicure",
+            imageURL: "https://cdn.pixabay.com/photo/2016/02/04/17/14/hairdresser-1179459_1280.jpg"
+        },
+        {
+            id: 2,
+            title: "Manicure",
+            imageURL: "https://cdn.pixabay.com/photo/2016/02/04/17/14/hairdresser-1179459_1280.jpg"
+        },
+        {
+            id: 2,
+            title: "Manicure",
+            imageURL: "https://cdn.pixabay.com/photo/2016/02/04/17/14/hairdresser-1179459_1280.jpg"
+        },
     ];
 
     return new Promise((resolve, reject) => {
