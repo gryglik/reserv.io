@@ -18,33 +18,34 @@ function SearchPanel() {
     );
 }
 
-function Category({ imageURL, title }) {
+function Category({ category }) {
     return (
         <button className={classes.categoryButton}>
-            <div className={classes.categoryImage}>
-                <img src={imageURL} alt={title} />
-            </div>
-            <div>{title}</div>
+            {category && <>
+                <div className={classes.categoryImage}>
+                    <img src={category.imageURL} alt={category.title} />
+                </div>
+                <div>{category.title}</div>
+            </>}
+
         </button>);
 }
 
 function CategoriesPanel() {
     const [isFetching, error, categories] = useFetch(
-        fetchPopularCategories, []);
+        fetchPopularCategories, [undefined, undefined, undefined]);
 
     return (
         <div className={classes.categoriesPanel}>
             <h1>Popular Categories</h1>
 
-            {isFetching && <LoadingWheel />}
             {error && <p className={classes.errorMessage}>Error: {error.message}</p>}
-            {!isFetching && !error && categories && (
+            {!error && categories && (
                 <div className={classes.categoriesGrid}>
-                    {categories.map(category => (
+                    {categories.map((category, index) => (
                         <Category
-                            key={category.id}
-                            imageURL={category.imageURL}
-                            title={category.title}
+                            key={category ? category.id : index}
+                            category={category}
                         />
                     ))}
                 </div>
@@ -60,15 +61,13 @@ function TopBusinessesPanel() {
     return (
         <div>
             <h1>Top Businesses</h1>
-            {isFetching && <LoadingWheel />}
-            {error && <p className={classes.errorMessage}>Error: {error.message}</p>}
-            {!isFetching && !error && businesses && (
-                <div className={classes.businessesGrid}>
-                    {businesses.map((business, index) => (
-                        <CompactBusinessesTile businessInformation={business} key={business ? business.id : index} onClick={() => { }} />
-                    ))}
-                </div>
-            )}
+
+            <div className={classes.businessesGrid}>
+                {businesses.map((business, index) => (
+                    <CompactBusinessesTile businessInformation={business} key={business ? business.id : index} onClick={() => { }} />
+                ))}
+            </div>
+
 
         </div>
     );
