@@ -1,4 +1,4 @@
-.categoryButton {
+.category {
     width: min(80vw, 300px);
     height: min(80vh, 300px);
     display: flex;
@@ -8,7 +8,7 @@
 
 }
 
-.categoryButton>img {
+.category>img {
     width: 100%;
     height: auto;
 }
@@ -21,8 +21,9 @@
 
 .categoriesGrid {
     display: flex;
-    gap: 20px;
-    flex-direction: row;
-    overflow-x: auto;
-    white-space: nowrap;
+    flex-wrap: wrap;
+    /* Allow items to wrap to the next line */
+    padding: 1rem;
+    gap: 1.5rem;
+    width: 100%;
 }

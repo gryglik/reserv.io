@@ -5,7 +5,7 @@ import { fetchTopBusinesses } from '../../../util/ApiCalls';
 import classes from "./TopBusinessesPanel.module.css"
 import CompactBusinessesTile from '../../../components/CompactBusinessTile/CompactBusinessTile';
 
-function TopBusinessesPanel() {
+export default function TopBusinessesPanel() {
     const [isFetching, error, businesses] = useFetch(
         fetchTopBusinesses, [undefined, undefined, undefined]);
 

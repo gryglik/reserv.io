@@ -9,7 +9,7 @@ function Category({ category }) {
 
     return (
         <CompactTile isLoading={isContentLoading}>
-            <button className={classes.categoryButton}>
+            <button className={classes.category}>
                 {category && <>
                     <div className={classes.categoryImage}>
                         <img src={category.imageURL} alt={category.title} />
