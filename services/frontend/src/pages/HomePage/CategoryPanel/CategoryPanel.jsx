@@ -1,4 +1,3 @@
-
 import CompactTile from '../../../components/CompactTile/CompactTile';
 import { fetchPopularCategories } from '../../../util/ApiCalls';
 import { useFetch } from '../../../hooks/useFetch';
@@ -11,12 +10,11 @@ function Category({ category }) {
         <CompactTile isLoading={isContentLoading}>
             <button className={classes.category}>
                 {category && <>
-                    <div className={classes.categoryImage}>
+                    <div className={classes.categoryImageFrame}>
                         <img src={category.imageURL} alt={category.title} />
                     </div>
-                    <div>{category.title}</div>
+                    <div className={classes.categoryTitle}>{category.title}</div>
                 </>}
-
             </button>
         </CompactTile>
     );
