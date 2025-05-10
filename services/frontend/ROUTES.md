@@ -1,6 +1,9 @@
 # For clients
 - /
     - home page
+- /log-in
+- /sign-up
+
 - /search/
     - only search bar
 - /search/?what=barber&where=war
@@ -18,15 +21,15 @@
 - /dashboard/ANY_OTHER_TABS
 
 #  For business
-- /pro/register
+- /biz/register
     - register new business account here
 
 ### Only for loged in
-- /pro/dashboard
+- /biz/dashboard
     - preview current businesses
-- /pro/add-business
+- /biz/add-business
 
-- /pro/business/ID
+- /biz/business/ID
     - business view for business owner
-- /pro/business/ID/statistics
-- /pro/business/ID
+- /biz/business/ID/statistics
+- /biz/business/ID
