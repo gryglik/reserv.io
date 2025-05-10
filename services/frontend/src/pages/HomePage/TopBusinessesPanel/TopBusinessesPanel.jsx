@@ -12,7 +12,6 @@ export default function TopBusinessesPanel() {
     return (
         <div>
             <h1>Top Businesses</h1>
-
             <div className={classes.businessesGrid}>
                 {businesses.map((business, index) => (
                     <CompactBusinessesTile businessInformation={business} key={business ? business.id : index} onClick={() => { }} />
