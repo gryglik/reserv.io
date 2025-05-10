@@ -1,0 +1,28 @@
+.categoryButton {
+    width: min(80vw, 300px);
+    height: min(80vh, 300px);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+}
+
+.categoryButton>img {
+    width: 100%;
+    height: auto;
+}
+
+.categoryImage {
+    width: 80%;
+    height: 60%;
+    overflow: hidden;
+}
+
+.categoriesGrid {
+    display: flex;
+    gap: 20px;
+    flex-direction: row;
+    overflow-x: auto;
+    white-space: nowrap;
+}

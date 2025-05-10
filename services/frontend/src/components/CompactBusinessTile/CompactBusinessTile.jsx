@@ -1,14 +1,18 @@
 import Rating from '../Rating/Rating';
+import CompactTile from '../CompactTile/CompactTile';
+
 
 export default function CompactBusinessesTile({ businessInformation, onClick }) {
-    return (<button>
-        <div >
-            {businessInformation && <><img src={businessInformation.mainImageURL} alt={businessInformation.name} />
-                <h2>{businessInformation.name}</h2>
-                <Rating rating={businessInformation.rating} />
-                <p>{businessInformation.address}</p></>}
+    const isContentLoading = !businessInformation;
 
-
-        </div>
-    </button>);
+    return (
+        <CompactTile isLoading={isContentLoading}>
+            <button>
+                {!isContentLoading && <><img src={businessInformation.mainImageURL} alt={businessInformation.name} />
+                    <h2>{businessInformation.name}</h2>
+                    <Rating rating={businessInformation.rating} />
+                    <p>{businessInformation.address}</p></>}
+            </button>
+        </CompactTile>
+    );
 }

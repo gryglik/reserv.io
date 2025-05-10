@@ -1,7 +1,7 @@
 import classes from './ImageView.module.css';
 
 function ScrollingImages({ images, fade }) {
-    const imageClass = classes.imageFromScroll + (fade ? "imageFade" : "");
+    const imageClass = classes.imageFromScroll + (fade ? " " + classes.imageFade : "");
 
     return (
         <div className={classes.scrollingImages}>
@@ -16,8 +16,8 @@ function ScrollingImages({ images, fade }) {
 function ImageView({ images, className, fade }) {
     return (
         <div className={classes.imageView + " " + className}>
-            <ScrollingImages fade images={images} />
-            <ScrollingImages fade images={images} /> {/* two times to guarantee continous scroll*/}
+            <ScrollingImages fade={fade} images={images} />
+            <ScrollingImages fade={fade} images={images} /> {/* two times to guarantee continous scroll*/}
         </div>);
 }
 

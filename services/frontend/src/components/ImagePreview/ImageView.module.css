@@ -12,7 +12,7 @@
     background-color: black;
     display: flex;
     gap: 0;
-    height: 40vh;
+    height: 100%;
     overflow: hidden;
 }
 
@@ -20,11 +20,22 @@
     height: 100%;
 }
 
+.imageContainer>img {
+    height: 100%;
+    width: auto;
+}
+
+
 .imageFromScroll {
     object-fit: contain;
     height: 100%;
 
 }
+
+.imageFade {
+    mask-image: linear-gradient(to right, rgba(0, 0, 0, 1), rgba(255, 0, 0, 0));
+}
+
 
 
 @keyframes scrollHorizontal {

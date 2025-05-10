@@ -1,5 +1,3 @@
-import noImage from "../assets/photos/no_image.png"
-
 export async function fetchPopularCategories(signal) {
     const mockCategories = [
         {
