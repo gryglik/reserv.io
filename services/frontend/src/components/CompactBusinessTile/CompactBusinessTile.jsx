@@ -9,7 +9,10 @@ export default function CompactBusinessesTile({ businessInformation, onClick }) 
     return (
         <CompactTile isLoading={isContentLoading} className={classes.businessTile}>
             <button>
-                {!isContentLoading && <><img src={businessInformation.mainImageURL} alt={businessInformation.name} />
+                {!isContentLoading && <>
+                    <div className={classes.businessImageFrame}>
+                        <img src={businessInformation.mainImageURL} alt={businessInformation.name} />
+                    </div>
                     <h2>{businessInformation.name}</h2>
                     <Rating rating={businessInformation.rating} />
                     <p>{businessInformation.address}</p></>}
