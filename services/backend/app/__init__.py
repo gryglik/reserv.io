@@ -32,6 +32,10 @@ def create_app(test_config=None):
     # initialise database
     db.init_app(app)
 
+    # register blueprints
+    from .auth import bp as auth_bp
+    app.register_blueprint(auth_bp)
+
     # a simple page that says hello
     @app.route('/hello')
     def hello():
