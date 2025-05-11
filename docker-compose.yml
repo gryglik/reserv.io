@@ -18,6 +18,8 @@ services:
     build: services/backend
     image: salonique-backend
     entrypoint: ["sh", "./entrypoint.sh"]
+    environment:
+      - SALONIQUE_MODE=production
     ports:
       - 8000:5000
     depends_on:

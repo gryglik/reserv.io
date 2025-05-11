@@ -8,4 +8,4 @@ done
 
 echo "Database detected"
 
-flask --app flaskr run --debug --host=0.0.0.0
+flask --app app run --debug --host=0.0.0.0

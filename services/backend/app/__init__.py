@@ -1,21 +1,24 @@
 import os
-
 from flask import Flask
+
 from . import db
+from . import config
 
 
 def create_app(test_config=None):
     # create and configure the app
     app = Flask(__name__, instance_relative_config=True)
 
-    # default config that should be overriden in config.py or test_config
-    app.config.from_mapping(
-        SECRET_KEY='dev',
-    )
+    # default config that should be overriden in config.py
+    app.config.from_object(config.DefaultConfig)
 
     if test_config is None:
         # load the instance config, if it exists, when not testing
-        app.config.from_pyfile('config.py', silent=True)
+        mode = os.environ.get("SALONIQUE_MODE")
+        if mode == "development":
+            app.config.from_object(config.DevelopmentConfig)
+        elif mode == "production":
+            app.config.from_object(config.ProductionConfig)
     else:
         # load the test config if passed in
         app.config.update(test_config)
