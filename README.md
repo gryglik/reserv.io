@@ -59,6 +59,17 @@ docker compose up -d [--build]
 ```
 * opcja `--build` przebudowuje wszystkie obrazy (potrzebne podczas przeładowywania plików inicjalizacyjnych[`*.sql`](services/database/create-schema.sql))
 
+### Utworzenie i uruchomienie tylko jednej usługi np. database
+```
+docker compose run --rm --build -d -p 5432:5432 database
+```
+
+Wyączenie
+```
+docker stop [id]
+```
+* `id` można uzyskać używając komendy `docker ps`
+
 ### Zakmnięcie kontenera
 ```
 docker compose down [-v]
