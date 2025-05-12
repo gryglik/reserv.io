@@ -35,7 +35,16 @@
     .howItWorksTiles {
         grid-template-columns: 1fr;
         /* max-width: 400px; */
-        gap: 30px;
+
+
+    }
+}
+
+@media screen and (min-width: 1200px) {
+    .howItWorksTiles {
+        display: flex;
+        flex-direction: row;
+        max-width: 2000px;
 
     }
 }
