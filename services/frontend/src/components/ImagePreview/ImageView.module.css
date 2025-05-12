@@ -1,0 +1,49 @@
+.scrollingImages {
+    display: flex;
+    animation: scrollHorizontal 50s linear infinite;
+    height: 100%;
+}
+
+.imageView:hover .scrollingImages {
+    animation-play-state: paused;
+}
+
+.imageView {
+    background-color: black;
+    display: flex;
+    gap: 0;
+    height: 100%;
+    overflow: hidden;
+}
+
+.imageContainer {
+    height: 100%;
+}
+
+.imageContainer>img {
+    height: 100%;
+    width: auto;
+}
+
+
+.imageFromScroll {
+    object-fit: contain;
+    height: 100%;
+
+}
+
+.imageFade {
+    mask-image: linear-gradient(to right, rgba(0, 0, 0, 1), rgba(255, 0, 0, 0));
+}
+
+
+
+@keyframes scrollHorizontal {
+    0% {
+        transform: translateX(0);
+    }
+
+    100% {
+        transform: translateX(-100%);
+    }
+}
