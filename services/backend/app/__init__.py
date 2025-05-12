@@ -21,7 +21,7 @@ def create_app(test_config=None):
             app.config.from_object(config.ProductionConfig)
     else:
         # load the test config if passed in
-        app.config.update(test_config)
+        app.config.from_object(test_config)
 
     # ensure the instance folder exists
     try:
@@ -39,7 +39,6 @@ def create_app(test_config=None):
     # a simple page that says hello
     @app.route('/hello')
     def hello():
-        from .models.user import User
-        return f'Hello {db.db.session.query(User).count()} users in database'
+        return 'Hello'
 
     return app

@@ -24,6 +24,9 @@ class DefaultConfig(DevelopmentConfig):
     pass
 
 
-# class TestingConfig(Config):
-#     DATABASE_URI = 'sqlite:///:memory:'
-#     TESTING = True
+class TestingConfig(Config):
+    SECRET_KEY = 'testing'
+    SQLALCHEMY_DATABASE_URI = 'sqlite:///testing-database.db'
+
+    DEBUG = True
+    TESTING = True
