@@ -9,7 +9,7 @@ CREATE TABLE IF NOT EXISTS public.review
     stars           numeric(2, 1) NOT NULL DEFAULT 5.0,
     image           bytea NOT NULL,
     appointment_id  bigint NOT NULL,
-    
+
     PRIMARY KEY (id),
     UNIQUE (appointment_id)
 );
@@ -76,14 +76,24 @@ CREATE TABLE IF NOT EXISTS public."user"
     id              bigint NOT NULL GENERATED ALWAYS AS IDENTITY,
     name            text NOT NULL,
     surname         text NOT NULL,
-    phone           text NOT NULL,
-    email           text NOT NULL,
-    login           text NOT NULL,
-    password        text NOT NULL,
-    permissions_id  bigint NOT NULL,
+    phone           text,
+    email           text NOT NULL UNIQUE,
+    permissions_id  bigint,
 
     PRIMARY KEY (id)
 );
+
+CREATE TABLE IF NOT EXISTS public.user_credentials
+(
+    id                  bigint NOT NULL GENERATED ALWAYS AS IDENTITY,
+    hashed_password     text NOT NULL,
+    user_id             bigint NOT NULL,
+
+    PRIMARY KEY (id),
+    FOREIGN KEY (user_id) REFERENCES public."user" (id)
+        MATCH SIMPLE ON DELETE CASCADE
+);
+
 
 CREATE TABLE IF NOT EXISTS public.salon
 (
