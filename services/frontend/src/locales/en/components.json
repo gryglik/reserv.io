@@ -1,0 +1,10 @@
+{
+    "navigation": {
+        "home": "home",
+        "logIn": "log in",
+        "signUp": "sign up"
+    },
+    "footer": {
+        "nothing": "nothing there yet"
+    }
+}
