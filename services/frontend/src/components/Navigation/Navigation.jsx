@@ -1,13 +1,17 @@
 import { NavLink } from "react-router-dom";
 import NavigationLink from "../NavigationLink/NavigationLink";
-import classes from "./Navigation.module.css"
+import { useTranslation } from "react-i18next";
 
-function LogInButton() {
-    return (<NavLink className={classes.logInButton} to="/log-in" >Log In</NavLink>);
+import classes from "./Navigation.module.css"
+import LanguageSwitcher from "../LanguageSwitcher/LanguageSwitcher";
+
+
+function LogInButton({ children }) {
+    return (<NavLink className={classes.logInButton} to="/log-in" >{children}</NavLink>);
 }
 
-function SignUpButton() {
-    return (<NavLink className={classes.signUpButton} to="/sign-up">Sign In</NavLink>);
+function SignUpButton({ children }) {
+    return (<NavLink className={classes.signUpButton} to="/sign-up">{children}</NavLink>);
 }
 
 function Logo() {
@@ -15,14 +19,18 @@ function Logo() {
 }
 
 export default function Navigation() {
+    const { t } = useTranslation("components");
+
+
     return (<div className={classes.navigation}>
         <Logo />
         <div className={classes.divOfLinks}>
-            <NavigationLink path="/" end>home</NavigationLink>
-            <NavigationLink path="/search">search</NavigationLink>
-            <NavigationLink path="/dashboard">dashboard</NavigationLink>
-            <LogInButton />
-            <SignUpButton />
+            <LanguageSwitcher />
+            <NavigationLink path="/" end>{t("navigation.home")}</NavigationLink>
+            <NavigationLink path="/search">{t("navigation.search")}</NavigationLink>
+            <NavigationLink path="/dashboard">{t("navigation.dashboard")}</NavigationLink>
+            <LogInButton >{t("navigation.logIn")}</LogInButton>
+            <SignUpButton >{t("navigation.signUp")}</SignUpButton>
         </div>
     </div >);
 
