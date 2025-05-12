@@ -1,1 +1,6 @@
 - https://colorhunt.co/palette/f8fafcd9eafdbcccdc9aa6b2
+- ikony: 
+    - https://uxwing.com/calendar-blank-line-icon/
+    - https://uxwing.com/check-mark-circle-line-icon/
+    - https://uxwing.com/search-line-icon/
+    - https://uxwing.com/star-empty-icon/

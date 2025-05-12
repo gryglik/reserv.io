@@ -1,0 +1,58 @@
+.howItWorksTile {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    height: 100%;
+    width: 100%;
+}
+
+.howItWorksTile:hover {
+    box-shadow: var(--default-shadow);
+    transform: none;
+}
+
+.howItWorksPanel {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    min-height: 50vh;
+    height: auto;
+    padding: 20px;
+}
+
+.howItWorksTiles {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+    max-width: 800px;
+    max-height: 800px;
+    width: 100%;
+}
+
+@media screen and (max-width: 768px) {
+    .howItWorksTiles {
+        grid-template-columns: 1fr;
+        /* max-width: 400px; */
+        gap: 30px;
+
+    }
+}
+
+.iconFrame {
+    border-radius: 50%;
+    width: 100px;
+    height: 100px;
+    background-color: var(--third-layer-color);
+    padding: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.iconFrame>img {
+    width: 80%;
+    height: 80%;
+    object-fit: cover;
+}
