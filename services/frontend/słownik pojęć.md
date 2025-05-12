@@ -1,0 +1,4 @@
+- active
+- darkMode 
+  - klasa css gdy dark mode jest włączony
+- name - jako nazwa biznesu

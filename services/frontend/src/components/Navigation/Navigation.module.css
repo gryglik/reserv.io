@@ -1,0 +1,60 @@
+.navigation {
+    position: sticky;
+    top: 0;
+    width: 100%;
+    /* Changed from 100vw to 100% */
+    border-bottom: 1px black solid;
+    z-index: 1000;
+    background-color: rgba(248, 250, 252, 0.9);
+    /* Fixed rgba syntax */
+    height: 5vh;
+    min-height: fit-content;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0px 10px 10px #c4c4c4;
+    padding-left: 20px;
+    padding-right: 20px;
+    box-sizing: border-box;
+    /* Added to include padding in width calculation */
+}
+
+@supports(backdrop-filter: blur(2px)) {
+    .navigation {
+        backdrop-filter: blur(5px);
+        background-color: rgba(#F8FAFC, 0.8);
+    }
+}
+
+.logInButton,
+.signUpButton {
+    text-decoration: none;
+    border-radius: var(--border-radius);
+    padding: 4px;
+}
+
+.signUpButton {
+    background-color: #353535;
+    color: #F8FAFC;
+}
+
+.signUpButton:hover {
+    background-color: #4c4c4c;
+}
+
+.logInButton {
+    background-color: #ffffff;
+    color: black;
+    border: 1px black solid;
+}
+
+.logInButton:hover {
+    background-color: #e2e2e2;
+}
+
+.divOfLinks {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+
+}
