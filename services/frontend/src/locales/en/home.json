@@ -1,0 +1,10 @@
+{
+    "navigation": {
+        "home": "dom",
+        "logIn": "zaloguj",
+        "signUp": "zarejestruj"
+    },
+    "footer": {
+        "nothing": "nic"
+    }
+}
