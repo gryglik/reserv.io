@@ -1,0 +1,12 @@
+{
+    "navigation": {
+        "home": "Strona główna",
+        "logIn": "Zaloguj się",
+        "search": "Szukaj",
+        "dashboard": "Panel",
+        "signUp": "Zarejestruj się"
+    },
+    "footer": {
+        "nothing": "nothing there yet"
+    }
+}

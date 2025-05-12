@@ -10,15 +10,14 @@ i18n
     .init({
         fallbackLng: 'en',
         debug: true,
-        ns: ['components', 'home'],
         defaultNS: 'components',
         interpolation: {
             escapeValue: true
         },
-        backend: {
-            loadPath: '/src/locales/{{lng}}/{{ns}}.json',
-        }
     });
+
+// @TODO dynamically - did not found better solution
+export const SUPPORTED_LANGUAGES = ["pl", 'en']
 
 export default i18n;
 

@@ -3,6 +3,7 @@ import NavigationLink from "../NavigationLink/NavigationLink";
 import { useTranslation } from "react-i18next";
 
 import classes from "./Navigation.module.css"
+import LanguageSwitcher from "../LanguageSwitcher/LanguageSwitcher";
 
 
 function LogInButton({ children }) {
@@ -24,6 +25,7 @@ export default function Navigation() {
     return (<div className={classes.navigation}>
         <Logo />
         <div className={classes.divOfLinks}>
+            <LanguageSwitcher />
             <NavigationLink path="/" end>{t("navigation.home")}</NavigationLink>
             <NavigationLink path="/search">{t("navigation.search")}</NavigationLink>
             <NavigationLink path="/dashboard">{t("navigation.dashboard")}</NavigationLink>
