@@ -1,5 +1,6 @@
 from flask_sqlalchemy import SQLAlchemy
 from flask import Flask
+
 # Create global db
 db = SQLAlchemy()
 

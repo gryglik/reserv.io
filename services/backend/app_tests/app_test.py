@@ -1,16 +1,34 @@
+import os
 import pytest   # noqa: F401
 from backend.app import create_app
-from backend.app.config import TestingConfig
 
 
 def test_always_true():
     assert True
 
 
-def test_app():
-    app = create_app(TestingConfig)
+@pytest.fixture
+def app():
+    app = create_app({
+        "TESTING": True,
+        "SQLALCHEMY_DATABASE_URI": "sqlite:///:memory:",
+        "SQLALCHEMY_TRACK_MODIFICATIONS": False,
+        },
+        instance_path=os.path.join(os.path.dirname(__file__), 'instance'))
 
-    with app.test_client() as client:
-        response = client.get('/hello')
-        assert response.status_code == 200
-        assert response.data == b'Hello'
+    # should load insert data to db
+
+    yield app
+
+    os.rmdir(app.instance_path)
+
+
+@pytest.fixture
+def client(app):
+    return app.test_client()
+
+
+def test_hello_route(client):
+    response = client.get('/hello')
+    assert response.status_code == 200
+    assert response.data == b'Hello'

@@ -1,7 +1,5 @@
 
 class Config(object):
-    DEBUG = False
-    TESTING = False
     DB_DROP_CREATE_MODE = False
 
 
@@ -17,16 +15,16 @@ class DevelopmentConfig(Config):
     DB_DROP_CREATE_MODE = True
 
     DEBUG = True
-    TESTING = True
 
 
 class DefaultConfig(DevelopmentConfig):
     pass
 
 
-class TestingConfig(Config):
-    SECRET_KEY = 'testing'
-    SQLALCHEMY_DATABASE_URI = 'sqlite:///testing-database.db'
+# class TestingConfig(Config):
+#     SECRET_KEY = 'testing'
+#     SQLALCHEMY_DATABASE_URI = 'sqlite:///testing-database.db'
+#     SQLALCHEMY_TRACK_MODIFICATIONS = False
 
-    DEBUG = True
-    TESTING = True
+#     DEBUG = True
+#     TESTING = True
