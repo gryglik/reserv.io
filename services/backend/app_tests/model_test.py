@@ -1,6 +1,6 @@
-import pytest
-from .app_test import app, client
-from backend.app import create_app
+import pytest   # noqa: F401
+from .app_test import app, client   # noqa: F401
+from backend.app import create_app  # noqa: F401
 from backend.app.models.user import User, UserCredentials
 from backend.app.db import db
 
@@ -9,7 +9,7 @@ def test_always_true():
     assert True
 
 
-def test_user_insert(app):
+def test_user_insert(app):  # noqa: F811
     user = User(
         id=None,
         name="John",
@@ -27,7 +27,7 @@ def test_user_insert(app):
         assert user.name == "John"
 
 
-def test_user_credentials_insert(app):
+def test_user_credentials_insert(app):  # noqa: F811
     user = User(
         id=None,
         name="John",
