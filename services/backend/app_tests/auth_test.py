@@ -22,4 +22,4 @@ def test_register_and_login_successful(client):     # noqa: F811
         "password": "password123"
     })
 
-    assert response.status_code == 201
+    assert response.status_code == 200

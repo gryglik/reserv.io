@@ -22,7 +22,7 @@ def login():
         return "Invalid username or password", 401
 
     if check_password_hash(user.user_credentials.hashed_password, password):
-        return "Login successful", 201
+        return "Login successful", 200
     else:
         return "Invalid username or password", 401
 
