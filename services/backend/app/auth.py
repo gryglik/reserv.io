@@ -2,47 +2,63 @@ from flask import Blueprint, request
 from werkzeug.security import check_password_hash, generate_password_hash
 
 from .db import db
-from .models.user import User
+from .models.user import User, UserCredentials
 
 bp = Blueprint("auth", __name__, url_prefix="/auth")
 
 
 @bp.route("/login", methods=["POST"])
 def login():
-    username = request.form.get("username")
-    password = request.form.get("password")
+    request_data = request.get_json()
+    email = request_data.get("email")
+    password = request_data.get("password")
 
-    print(f"Username: {username}, Password: {password}")
-
-    if not username or not password:
+    if not email or not password:
         return "Missing username or password", 400
 
-    user = db.session.query(User).filter_by(username=username).one_or_none()
+    user = db.session.query(User).filter_by(email=email).one_or_none()
 
     if user is None:
         return "Invalid username or password", 401
 
-    if check_password_hash(user.password, password):
-        return "Login successful", 200
+    if check_password_hash(user.user_credentials.hashed_password, password):
+        return "Login successful", 201
     else:
         return "Invalid username or password", 401
 
 
 @bp.route("/register", methods=["POST"])
 def register():
-    username = request.form.get("username")
-    password = request.form.get("password")
+    request_data = request.get_json()
 
-    if not username or not password:
-        return "Missing username or password", 400
+    name = request_data.get("name")
+    surname = request_data.get("surname")
+    phone = request_data.get("phone")
+    email = request_data.get("email")
+    password = request_data.get("password")
 
-    hashed_password = generate_password_hash(password)
-    user = User(id=1, username=username, password=hashed_password)
+    if not name or not surname or not email or not password:
+        return "Missing required fields", 400
 
-    # if db.session.query(User).filter_by(username=username).one():
-    #     return "User already exists", 400
+    if db.session.query(User).filter_by(email=email).one_or_none() is not None:
+        return "User already exists", 400
+
+    user = User(
+        id=1,
+        name=name,
+        surname=surname,
+        phone=phone,
+        email=email,
+    )
+
+    user_credentials = UserCredentials(
+        id=1,
+        hashed_password=generate_password_hash(password),
+        user=user,
+    )
 
     db.session.add(user)
+    db.session.add(user_credentials)
     db.session.commit()
 
     return "User registered successfully", 201

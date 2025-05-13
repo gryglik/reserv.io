@@ -15,6 +15,9 @@ class User(db.Model):
     email: Mapped[str] = mapped_column(unique=True)
     permissions_id: Mapped[Optional[int]] = mapped_column()
 
+    user_credentials: Mapped["UserCredentials"] = db.relationship(
+        "UserCredentials", back_populates="user")
+
 
 class UserCredentials(db.Model):
     __tablename__ = "user_credentials"
@@ -23,4 +26,4 @@ class UserCredentials(db.Model):
     hashed_password: Mapped[str] = mapped_column()
     user_id: Mapped[int] = mapped_column(db.ForeignKey("user.id"))
 
-    user: Mapped[User] = db.relationship()
+    user: Mapped[User] = db.relationship(back_populates="user_credentials")

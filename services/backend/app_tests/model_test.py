@@ -1,6 +1,5 @@
 import pytest   # noqa: F401
-from .app_test import app, client   # noqa: F401
-from backend.app import create_app  # noqa: F401
+from .app_test import app  # noqa: F401
 from backend.app.models.user import User, UserCredentials
 from backend.app.db import db
 
