@@ -44,7 +44,7 @@ def register():
         return "User already exists", 400
 
     user = User(
-        id=1,
+        id=None,
         name=name,
         surname=surname,
         phone=phone,
@@ -52,7 +52,7 @@ def register():
     )
 
     user_credentials = UserCredentials(
-        id=1,
+        id=None,
         hashed_password=generate_password_hash(password),
         user=user,
     )

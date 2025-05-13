@@ -7,6 +7,8 @@ class ProductionConfig(Config):
     SECRET_KEY = 'production'
     SQLALCHEMY_DATABASE_URI = 'postgresql://admin:admin@salonique-database:5432/BD2-DB'     # noqa: E501
 
+    DEBUG = True
+
 
 class DevelopmentConfig(Config):
     SECRET_KEY = 'development'

@@ -17,9 +17,9 @@ services:
     container_name: salonique-backend
     build: services/backend
     image: salonique-backend
-    entrypoint: ["sh", "./entrypoint.sh"]
     environment:
       - SALONIQUE_MODE=production
+    entrypoint: ["sh", "./entrypoint.sh"]
     ports:
       - 8000:5000
     depends_on:
