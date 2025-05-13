@@ -59,6 +59,13 @@ docker compose up -d [--build]
 ```
 * opcja `--build` przebudowuje wszystkie obrazy (potrzebne podczas przeładowywania plików inicjalizacyjnych[`*.sql`](services/database/create-schema.sql))
 
+### Utworzenie i uruchomienie tylko jednej usługi
+```
+docker compose up -d [--build] <<usługa>>
+```
+
+* `<<usługa>>` - `database`, `backend`, `frontend`
+
 ### Zakmnięcie kontenera
 ```
 docker compose down [-v]
@@ -77,7 +84,7 @@ Przetestuj łącząc się przez dodatek `cweijan.vscode-postgresql-client2`
 ```
 server: localhost:8000
 ```
-Przetestuj: [`http://localhost:8000/members`](http://localhost:8000/members)
+Przetestuj: [`http://localhost:8000/members`](http://localhost:8000/hello)
 
 ### Frontend - React
 ```
