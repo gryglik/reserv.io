@@ -7,11 +7,11 @@ import LanguageSwitcher from "../LanguageSwitcher/LanguageSwitcher";
 
 
 function LogInButton({ children }) {
-    return (<NavLink className={classes.logInButton} to="/log-in" >{children}</NavLink>);
+    return (<NavLink className={classes.logInButton} to="/auth/log-in" >{children}</NavLink>);
 }
 
 function SignUpButton({ children }) {
-    return (<NavLink className={classes.signUpButton} to="/sign-up">{children}</NavLink>);
+    return (<NavLink className={classes.signUpButton} to="/auth/sign-up">{children}</NavLink>);
 }
 
 function Logo() {

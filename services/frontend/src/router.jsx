@@ -16,11 +16,16 @@ export function prepareRouter() {
             errorElement: <ErrorPage />,
             children: [
                 { index: true, element: <HomePage /> },
-                { path: "log-in", element: <LoginPage /> },
-                { path: "sign-up", element: <SignUpPage /> },
                 { path: "search", element: <SearchPage /> },
                 { path: "dashboard", element: <DashboardPage /> },
-                { path: "login", element: <LoginPage /> }
+            ]
+        },
+        {
+            path: '/auth/',
+            errorElement: <ErrorPage />,
+            children: [
+                { path: "log-in", element: <LoginPage /> },
+                { path: "sign-up", element: <SignUpPage /> },
             ]
         }
     ])
