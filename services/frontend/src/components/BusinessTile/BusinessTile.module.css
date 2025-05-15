@@ -7,16 +7,21 @@
 }
 
 .imageFrame {
-    height: 100%;
-    aspect-ratio: 4/3;
-    overflow: hidden;
+    width: fit-content;
+    flex-grow: 0;
 }
 
 .imageFrame>img {
     height: 100%;
+    aspect-ratio: 4/3;
     object-fit: cover;
 }
 
 .contentFrame {
     flex-grow: 1;
+}
+
+.modeSwitcher button {
+    border: var(--border);
+    border-radius: var(--border-radius);
 }

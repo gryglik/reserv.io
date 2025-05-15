@@ -44,7 +44,7 @@ function ModeSwitcher({ currentMode, setMode }) {
     const { t } = useTranslation("components");
 
     return (
-        <div>
+        <div className={classes.modeSwitcher}>
             <button disabled={currentMode === "services"} onClick={() => { setMode("services") }}>
                 {t("services")}
             </button>

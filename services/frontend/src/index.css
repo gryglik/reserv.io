@@ -13,9 +13,11 @@
 
     --light-button-color: black;
     --light-button-background: white;
+    --light-button-background-hover: rgb(223, 223, 223);
 
     --dark-button-color: white;
     --dark-button-background: black;
+    --dark-button-background-hover: rgb(56, 56, 56);
 }
 
 body {
@@ -37,10 +39,19 @@ a:hover {
 }
 
 button {
-    background: transparent;
+    background-color: var(--light-button-background);
     border: none;
     cursor: pointer;
 }
+
+button:hover {
+    background-color: var(--light-button-background-hover);
+}
+
+button:hover.dark {
+    background-color: var(--dark-button-background-hover);
+}
+
 
 .dark {
     color: var(--dark-button-color);
