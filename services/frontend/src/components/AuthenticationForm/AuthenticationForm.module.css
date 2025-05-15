@@ -1,0 +1,54 @@
+.authenticationForm {
+    height: 500px;
+    width: 500px;
+}
+
+.inputWithLabel {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+}
+
+.authenticationForm>* {
+    padding-inline: 0px;
+    margin-top: 10px;
+}
+
+.authenticationForm * {
+    width: 100%;
+    margin-top: 5px;
+
+}
+
+.authenticationForm p {
+    color: var(--lighter-text-color);
+    text-align: center;
+}
+
+.authenticationForm h1 {
+    text-align: center;
+}
+
+.authenticationForm input,
+.authenticationForm button {
+    height: 2rem;
+    box-sizing: border-box;
+
+}
+
+.authenticationForm a {
+    font-weight: 700;
+}
+
+.authenticationForm button {
+    border: var(--border);
+    border-radius: var(--border-radius);
+}
+
+.authenticationForm h1 {
+    color: var(--text-color)
+}
+
+.authenticationForm label {
+    color: var(--lighter-text-color);
+}

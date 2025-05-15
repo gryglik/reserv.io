@@ -1,10 +1,17 @@
+import classes from "./AuthenticationPage.module.css";
+
 import AuthenticationForm from "../../components/AuthenticationForm/AuthenticationForm";
+
 import { redirect } from "react-router-dom";
 import { StatusCodes } from "http-status-codes"
 import { sendLogInRequest, sendSignUpRequest } from "../../util/ApiCalls"
 
 export default function AuthenticationPage() {
-    return (<AuthenticationForm />);
+    return (
+        <div className={classes.authPage}>
+            <AuthenticationForm />
+        </div>
+    );
 }
 
 export async function action({ request }) {
