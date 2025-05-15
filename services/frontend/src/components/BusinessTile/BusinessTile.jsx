@@ -6,8 +6,10 @@ export default function BusinessTile({ businessData }) {
     const [mode, setMode] = useState("information")
 
     return <div className={classes.businessTile}>
-        <img src={businessData.imageSrc} />
-        <div>
+        <div className={classes.imageFrame}>
+            <img src={businessData.imageSrc} />
+        </div>
+        <div className={classes.contentFrame}>
             <h1>{businessData.title}</h1>
             <hr />
             <ModeSwitcher setMode={setMode} currentMode={mode} />

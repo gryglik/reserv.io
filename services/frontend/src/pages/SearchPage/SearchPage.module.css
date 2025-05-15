@@ -1,0 +1,27 @@
+.mainPanel {
+    text-align: right;
+    width: 100%;
+}
+
+.mainPanel * {
+    text-align: left;
+    flex-grow: 1;
+}
+
+.searchResults {
+    display: flex;
+    gap: 20px;
+    flex-direction: column;
+    align-items: center;
+}
+
+.filtersAndMainPanel {
+    display: flex;
+    flex-direction: row;
+}
+
+.filters {
+    flex-grow: 0;
+    border: var(--border);
+    border-radius: var(--border-radius);
+}

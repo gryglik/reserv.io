@@ -1,0 +1,22 @@
+.businessTile {
+    width: 800px;
+    height: 300px;
+    display: flex;
+    border: var(--border);
+    border-radius: var(--border-radius)
+}
+
+.imageFrame {
+    height: 100%;
+    aspect-ratio: 4/3;
+    overflow: hidden;
+}
+
+.imageFrame>img {
+    height: 100%;
+    object-fit: cover;
+}
+
+.contentFrame {
+    flex-grow: 1;
+}

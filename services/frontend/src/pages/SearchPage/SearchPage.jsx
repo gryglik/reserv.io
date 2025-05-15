@@ -4,31 +4,23 @@ import SearchBar from "../../components/SearchBar/SearchBar"
 import BusinessTile from "../../components/BusinessTile/BusinessTile";
 
 export default function SearchPage() {
-    const data = {
-        title: "Barber Bartek",
-        category: "Barber",
-        address: "warszawa",
-        services: ["golenie", "strzyzenie"],
-        description: "gole gole gole"
-    }
 
-    return <BusinessTile businessData={data} />
 
     return (
         <div className={classes.searchPage}>
             <SearchBar />
-            <div>
-                <Filters />
-                <main>
+            <div className={classes.filtersAndMainPanel}>
+                <Filters className={classes.filters} />
+                <div className={classes.mainPanel}>
                     <Sort />
                     <SearchResults />
-                </main>
+                </div>
             </div>
         </div>);
 }
 
-function Filters() {
-    return <h1>Filters</h1>;
+function Filters({ className }) {
+    return <div className={className}><h1>Filters</h1></div>;
 }
 
 function Sort() {
@@ -36,5 +28,19 @@ function Sort() {
 }
 
 function SearchResults() {
-    return <h1>results</h1>;
+    const data = {
+        imageSrc: "https://cdn.pixabay.com/photo/2018/04/05/02/52/room-3291779_1280.jpg",
+        title: "Barber Bartek",
+        category: "Barber",
+        address: "warszawa",
+        services: ["golenie", "strzyzenie"],
+        description: "gole gole gole"
+    }
+
+    return <div className={classes.searchResults}>
+        <BusinessTile businessData={data} />
+        <BusinessTile businessData={data} />
+        <BusinessTile businessData={data} />
+        <BusinessTile businessData={data} />
+    </div>;
 }
