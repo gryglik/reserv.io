@@ -1,3 +1,6 @@
+import { StatusCodes } from "http-status-codes";
+
+
 export async function fetchPopularCategories(signal) {
     const mockCategories = [
         {
@@ -93,4 +96,19 @@ export async function fetchTopBusinesses() {
 
 }
 
+export async function sendLogInRequest(logInData) {
+    console.log("loged in");
+    return new Response(JSON.stringify({ message: "ok" }), {
+        status: StatusCodes.OK,
+        headers: { "Content-Type": "application/json" }
+    });
 
+}
+
+export async function sendSignUpRequest(signUpData) {
+    console.log("signed up");
+    return new Response(JSON.stringify({ message: "ok" }), {
+        status: StatusCodes.OK,
+        headers: { "Content-Type": "application/json" }
+    });
+}

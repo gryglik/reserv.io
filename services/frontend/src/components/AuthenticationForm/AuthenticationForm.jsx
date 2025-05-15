@@ -10,7 +10,7 @@ export default function AuthenticationForm() {
     return (<div>
         <Link to="/">{t("backHomeButton")}</Link>
         <h1>{t("welcomeBackMessage")}</h1>
-        <Form>
+        <Form method="POST">
             {!isLogin && <div>
                 <div>
                     <label>{t("firstName")}</label>

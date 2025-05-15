@@ -5,7 +5,7 @@ import DashboardPage from "./pages/DashboardPage/DashboardPage"
 import SearchPage from "./pages/SearchPage/SearchPage"
 import AuthenticationPage from "./pages/AuthenticationPage/AuthenticationPage"
 import { createBrowserRouter } from "react-router-dom"
-
+import { action as authenticationAction } from "./pages/AuthenticationPage/AuthenticationPage"
 
 
 export function prepareRouter() {
@@ -23,7 +23,8 @@ export function prepareRouter() {
         {
             path: '/auth',
             errorElement: <ErrorPage />,
-            element: <AuthenticationPage />
+            element: <AuthenticationPage />,
+            action: authenticationAction
         }
     ])
 }
