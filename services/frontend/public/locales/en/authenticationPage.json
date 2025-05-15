@@ -1,0 +1,18 @@
+{
+    "backHomeButton": "Back to home",
+    "welcomeBackMessage": "Welcome Back",
+    "email": "Email",
+    "exampleEmail": "my.mail@example.com",
+    "password": "Password",
+    "examplePassword": "password",
+    "doNotHaveAccount": "Don't have an account?",
+    "doHaveAccount": "Already have an account?",
+    "signUp": "Sign up",
+    "logIn": "Log in",
+    "firstName": "First Name:",
+    "exampleFirstName": "John",
+    "exampleLastName": "Dough",
+    "lastName": "Last Name:",
+    "passwordConfirm": "Confirm Password:",
+    "promptText": "One last thing, before our journey begins!"
+}

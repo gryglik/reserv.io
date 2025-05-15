@@ -1,3 +1,6 @@
+import { StatusCodes } from "http-status-codes";
+
+
 export async function fetchPopularCategories(signal) {
     const mockCategories = [
         {
@@ -16,22 +19,22 @@ export async function fetchPopularCategories(signal) {
             imageURL: "https://cdn.pixabay.com/photo/2016/02/04/17/14/hairdresser-1179459_1280.jpg"
         },
         {
-            id: 2,
+            id: 4,
             title: "Manicure",
             imageURL: "https://cdn.pixabay.com/photo/2016/02/04/17/14/hairdresser-1179459_1280.jpg"
         },
         {
-            id: 2,
+            id: 5,
             title: "Manicure",
             imageURL: "https://cdn.pixabay.com/photo/2016/02/04/17/14/hairdresser-1179459_1280.jpg"
         },
         {
-            id: 2,
+            id: 6,
             title: "Manicure",
             imageURL: "https://cdn.pixabay.com/photo/2016/02/04/17/14/hairdresser-1179459_1280.jpg"
         },
         {
-            id: 2,
+            id: 7,
             title: "Manicure",
             imageURL: "https://cdn.pixabay.com/photo/2016/02/04/17/14/hairdresser-1179459_1280.jpg"
         },
@@ -93,4 +96,19 @@ export async function fetchTopBusinesses() {
 
 }
 
+export async function sendLogInRequest(logInData) {
+    console.log("loged in");
+    return new Response(JSON.stringify({ token: "ok" }), {
+        status: StatusCodes.OK,
+        headers: { "Content-Type": "application/json" }
+    });
 
+}
+
+export async function sendSignUpRequest(signUpData) {
+    console.log("signed up");
+    return new Response(JSON.stringify({ token: "ok" }), {
+        status: StatusCodes.OK,
+        headers: { "Content-Type": "application/json" }
+    });
+}

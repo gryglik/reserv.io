@@ -2,10 +2,10 @@ import RootLayout from "./layouts/RootLayout"
 import ErrorPage from "./pages/ErrorPage"
 import HomePage from "./pages/HomePage/HomePage"
 import DashboardPage from "./pages/DashboardPage/DashboardPage"
-import LoginPage from "./pages/LogInPage/LogInPage"
-import SignUpPage from "./pages/SignUpPage/SignUpPage"
 import SearchPage from "./pages/SearchPage/SearchPage"
+import AuthenticationPage from "./pages/AuthenticationPage/AuthenticationPage"
 import { createBrowserRouter } from "react-router-dom"
+import { action as authenticationAction } from "./pages/AuthenticationPage/AuthenticationPage"
 
 
 export function prepareRouter() {
@@ -16,12 +16,15 @@ export function prepareRouter() {
             errorElement: <ErrorPage />,
             children: [
                 { index: true, element: <HomePage /> },
-                { path: "log-in", element: <LoginPage /> },
-                { path: "sign-up", element: <SignUpPage /> },
                 { path: "search", element: <SearchPage /> },
                 { path: "dashboard", element: <DashboardPage /> },
-                { path: "login", element: <LoginPage /> }
             ]
+        },
+        {
+            path: '/auth',
+            errorElement: <ErrorPage />,
+            element: <AuthenticationPage />,
+            action: authenticationAction
         }
     ])
 }
