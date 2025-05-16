@@ -1,20 +1,34 @@
 import classes from "./BusinessTile.module.css"
 import { useState } from "react"
 import { useTranslation } from "react-i18next"
+import { Link } from "react-router-dom"
+import TabView from "../TabView/TabView"
 
 export default function BusinessTile({ businessData }) {
-    const [mode, setMode] = useState("information")
+    const { t } = useTranslation("components");
+
+    const tabsAndContents = [
+        {
+            tab: t("businessTile.informationTab"),
+            content: <InformationTab businessData={businessData} />
+        },
+        {
+            tab: t("businessTile.servicesTab"),
+            content: <ServicesTab businessData={businessData} />
+        }
+    ];
 
     return <div className={classes.businessTile}>
+
         <div className={classes.imageFrame}>
-            <img src={businessData.imageSrc} />
+            <Link to={`/business/${businessData.id}`}>
+                <img src={businessData.imageSrc} />
+            </Link>
         </div>
+
         <div className={classes.contentFrame}>
-            <h1>{businessData.title}</h1>
-            <hr />
-            <ModeSwitcher setMode={setMode} currentMode={mode} />
-            {mode === "services" && <ServicesTab businessData={businessData} />}
-            {mode === "information" && <InformationTab businessData={businessData} />}
+            <Link to={`/business/${businessData.id}`}><h1>{businessData.title}</h1></Link>
+            <TabView tabsAndContents={tabsAndContents} />
         </div>
     </div>
 }
@@ -36,21 +50,6 @@ function InformationTab({ businessData }) {
             <h2>{businessData.address}</h2>
             {/* <ServicesTags tags={businessData.services} /> */}
             <p>{businessData.description}</p>
-        </div>
-    );
-}
-
-function ModeSwitcher({ currentMode, setMode }) {
-    const { t } = useTranslation("components");
-
-    return (
-        <div className={classes.modeSwitcher}>
-            <button disabled={currentMode === "services"} onClick={() => { setMode("services") }}>
-                {t("services")}
-            </button>
-            <button disabled={currentMode === "information"} onClick={() => { setMode("information") }}>
-                {t("information")}
-            </button>
         </div>
     );
 }

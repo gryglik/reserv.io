@@ -2,9 +2,23 @@ import classes from "./SearchPage.module.css"
 
 import SearchBar from "../../components/SearchBar/SearchBar"
 import BusinessTile from "../../components/BusinessTile/BusinessTile";
+import { Link } from "react-router-dom";
+import TabView from "../../components/TabView/TabView";
 
 export default function SearchPage() {
 
+    // const tabData = [
+    //     {
+    //         tab: "informatoin",
+    //         content: <h1>this is a</h1>
+    //     },
+    //     {
+    //         tab: "services",
+    //         content: <h2>this is b</h2>
+    //     }
+    // ]
+
+    // return <TabView tabsAndContents={tabData} />
 
     return (
         <div className={classes.searchPage}>
@@ -29,6 +43,7 @@ function Sort() {
 
 function SearchResults() {
     const data = {
+        id: 1,
         imageSrc: "https://cdn.pixabay.com/photo/2018/04/05/02/52/room-3291779_1280.jpg",
         title: "Barber Bartek",
         category: "Barber",

@@ -1,5 +1,6 @@
 .tabs {
-    background-color: var(--second-layer-color);
+    /* background-color: var(--second-layer-color); */
+    border-top: var(--border);
     border-bottom: var(--border);
     display: flex;
     align-items: center;
@@ -7,19 +8,20 @@
 }
 
 .tabs button {
+    text-align: center;
     height: 1.5rem;
     background: transparent;
 }
 
 .tabs button:hover {
     text-decoration: underline;
-    text-decoration-thickness: 3px;
-    text-underline-offset: 0.3rem;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.2rem;
 }
 
 .tabs button.ActiveTabButton {
     text-decoration: underline;
     text-decoration-color: var(--accent-color);
-    text-decoration-thickness: 3px;
+    text-decoration-thickness: 2px;
     text-underline-offset: 0.3rem;
 }

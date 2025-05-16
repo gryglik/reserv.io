@@ -8,5 +8,9 @@
     },
     "footer": {
         "nothing": "nothing there yet"
+    },
+    "businessTile":{
+        "informationTab": "Information",
+        "servicesTab": "Services"
     }
 }
