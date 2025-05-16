@@ -1,0 +1,25 @@
+.tabs {
+    background-color: var(--second-layer-color);
+    border-bottom: var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-evenly;
+}
+
+.tabs button {
+    height: 1.5rem;
+    background: transparent;
+}
+
+.tabs button:hover {
+    text-decoration: underline;
+    text-decoration-thickness: 3px;
+    text-underline-offset: 0.3rem;
+}
+
+.tabs button.ActiveTabButton {
+    text-decoration: underline;
+    text-decoration-color: var(--accent-color);
+    text-decoration-thickness: 3px;
+    text-underline-offset: 0.3rem;
+}
