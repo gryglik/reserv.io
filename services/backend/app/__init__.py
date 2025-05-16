@@ -40,11 +40,17 @@ def create_app(test_config=None, instance_path=None):
 
     # register blueprints
     from .auth import bp as auth_bp
+    from .info import bp as service_bp
     app.register_blueprint(auth_bp)
+    app.register_blueprint(service_bp)
 
     # a simple page that says hello
     @app.route('/hello')
     def hello():
         return 'Hello'
+    
+    @app.route("/")
+    def index():
+        return "API is running"
 
     return app
