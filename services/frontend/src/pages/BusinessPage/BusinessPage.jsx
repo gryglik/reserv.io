@@ -3,12 +3,12 @@ import classes from "./BusinessPage.module.css";
 import { useParams } from "react-router-dom";
 import { useRouteLoaderData } from "react-router-dom";
 import { useIsScreenNarrow } from "../../hooks/useIsScreenNarrow";
+import ImageSlider from "../../components/ImageSlider/ImageSlider";
 
 
 
 export default function BusinessPage() {
     const isScreenNarrow = useIsScreenNarrow(800);
-    // const businessData = useRouteLoaderData("business");
 
     if (isScreenNarrow) {
         return <BusinessPageNarrow />;
@@ -17,10 +17,12 @@ export default function BusinessPage() {
 }
 
 function BusinessPageNormal() {
+    const businessData = useRouteLoaderData("business");
+
     return (
         <div className={classes.businessPageNormal}>
             <div>
-                <img />
+                <ImageSlider images={businessData.images} />
                 <ServicesPanel />
                 <ReviewsPanel />
             </div>
@@ -30,9 +32,11 @@ function BusinessPageNormal() {
 }
 
 function BusinessPageNarrow() {
+    const businessData = useRouteLoaderData("business");
+
     return (
         <div className={classes.businessPageNarrow}>
-            <img />
+            <ImageSlider images={businessData.images} />
             <ServicesPanel />
             <InformationPanel />
             <ReviewsPanel />
@@ -58,9 +62,7 @@ const MOCK_DATA = {
     id: 1,
     images: [
         "https://cdn.pixabay.com/photo/2018/04/05/02/52/room-3291779_1280.jpg",
-        "https://cdn.pixabay.com/photo/2018/04/05/02/52/room-3291779_1280.jpg",
-        "https://cdn.pixabay.com/photo/2018/04/05/02/52/room-3291779_1280.jpg",
-        "https://cdn.pixabay.com/photo/2018/04/05/02/52/room-3291779_1280.jpg",
+        "https://cdn.pixabay.com/photo/2018/04/13/07/14/furniture-3315726_1280.jpg",
     ],
     title: "Barber Bartek",
     category: "Barber",
