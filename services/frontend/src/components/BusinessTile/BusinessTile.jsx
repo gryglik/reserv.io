@@ -2,6 +2,7 @@ import classes from "./BusinessTile.module.css"
 import { useTranslation } from "react-i18next"
 import { Link } from "react-router-dom"
 import TabView from "../TabView/TabView"
+import ServicesTile from "../ServicesTile/ServicesTile"
 
 export default function BusinessTile({ businessData }) {
     const { t } = useTranslation("components");
@@ -13,7 +14,7 @@ export default function BusinessTile({ businessData }) {
         },
         {
             tab: t("businessTile.servicesTab"),
-            content: <ServicesTab businessData={businessData} />
+            content: <ServicesTile businessData={businessData} className={classes.tab} />
         }
     ];
 
@@ -27,26 +28,6 @@ export default function BusinessTile({ businessData }) {
             </Link>
             <TabView tabsAndContents={tabsAndContents} className={classes.servicesTabView} />
         </div>
-    </div>
-}
-
-function Service({ serviceData, businessId }) {
-    return (
-        <div className={classes.service}>
-            <span>{serviceData.title}</span>
-            <span>{serviceData.duration}</span>
-            <span>{serviceData.price} {serviceData.currency}</span>
-            <Link className={classes.bookLink} to={`/business/${businessId}/book?service=${serviceData.id}`}>Book</Link>
-        </div>
-    );
-}
-function ServicesTab({ businessData }) {
-    const { t } = useTranslation("components");
-
-    return <div className={classes.tab + " " + classes.servicesTab}>
-        {businessData.services.map((service) =>
-            <Service id={service.id} serviceData={service} businessId={businessData.id} />
-        )}
     </div>
 }
 

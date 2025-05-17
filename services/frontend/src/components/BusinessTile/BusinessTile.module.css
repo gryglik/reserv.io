@@ -65,16 +65,9 @@
     font-size: medium;
 }
 
-.service {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
 
-}
 
-.servicesTab {
-    overflow-y: auto;
-    /* height: fit-content; */
-}
+
 
 .servicesTabView {
     flex-grow: 1;

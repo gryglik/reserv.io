@@ -1,9 +1,111 @@
+import classes from "./BusinessPage.module.css";
+
 import { useParams } from "react-router-dom";
+import { useRouteLoaderData } from "react-router-dom";
+import { useIsScreenNarrow } from "../../hooks/useIsScreenNarrow";
+
 
 
 export default function BusinessPage() {
-    const { businessId } = useParams();
+    const isScreenNarrow = useIsScreenNarrow(800);
+    // const businessData = useRouteLoaderData("business");
+
+    if (isScreenNarrow) {
+        return <BusinessPageNarrow />;
+    }
+    return <BusinessPageNormal />;
+}
+
+function BusinessPageNormal() {
+    return (
+        <div className={classes.businessPageNormal}>
+            <div>
+                <img />
+                <ServicesPanel />
+                <ReviewsPanel />
+            </div>
+            <InformationPanel />
+        </div>
+    );
+}
+
+function BusinessPageNarrow() {
+    return (
+        <div className={classes.businessPageNarrow}>
+            <img />
+            <ServicesPanel />
+            <InformationPanel />
+            <ReviewsPanel />
+        </div>
+    );
+}
 
 
-    return <h1>business page businessId={businessId}</h1>;
+
+function ServicesPanel({ services }) {
+    return <h1>services panel</h1>;
+}
+
+function ReviewsPanel() {
+    return <h1>reviews panel</h1>;
+}
+
+function InformationPanel() {
+    return <h1>information panel</h1>;
+}
+
+const MOCK_DATA = {
+    id: 1,
+    images: [
+        "https://cdn.pixabay.com/photo/2018/04/05/02/52/room-3291779_1280.jpg",
+        "https://cdn.pixabay.com/photo/2018/04/05/02/52/room-3291779_1280.jpg",
+        "https://cdn.pixabay.com/photo/2018/04/05/02/52/room-3291779_1280.jpg",
+        "https://cdn.pixabay.com/photo/2018/04/05/02/52/room-3291779_1280.jpg",
+    ],
+    title: "Barber Bartek",
+    category: "Barber",
+    address: "warszawa",
+    description: "gole gole gole",
+    services: [
+        {
+            id: 3,
+            personelId: 1,
+            title: "Golenie",
+            duration: "1.5h",
+            price: 100,
+            currency: "zl"
+        },
+        {
+            id: 2,
+            personelId: 2,
+            title: "Masowanie",
+            duration: "1.5h",
+            price: 100,
+            currency: "zl"
+        }],
+    personel: [
+        {
+            id: 1,
+            name: "Jan Kowalski",
+            role: "Barber",
+            image: "https://cdn.pixabay.com/photo/2018/04/05/02/52/room-3291779_1280.jpg"
+        },
+        {
+            id: 2,
+            name: "Anna Nowak",
+            role: "Barber",
+            image: "https://cdn.pixabay.com/photo/2018/04/05/02/52/room-3291779_1280.jpg"
+        }
+    ]
+}
+
+export function loader({ request, params }) {
+    // const response = await fetch("https://api.github.com/users");   
+    // handle fetching data etc etc
+    console.log("loader did execute");
+
+
+    const businessId = params.businessId;
+    return MOCK_DATA;
+    // return new Response(MOCK_DATA, { status: 200 });
 }

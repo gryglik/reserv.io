@@ -9,6 +9,7 @@ import BusinessBookPage from "./pages/BusinessBookPage/BusinessBookPage"
 
 import { createBrowserRouter } from "react-router-dom"
 import { action as authenticationAction } from "./pages/AuthenticationPage/AuthenticationPage"
+import { loader as businessDataLoader } from "./pages/BusinessPage/BusinessPage"
 
 
 export function prepareRouter() {
@@ -22,7 +23,9 @@ export function prepareRouter() {
                 { path: "search", element: <SearchPage /> },
                 { path: "dashboard", element: <DashboardPage /> },
                 {
-                    path: "business/:businessId/",
+                    path: "business/:businessId",
+                    id: "business",
+                    loader: businessDataLoader,
                     children: [
                         { index: true, element: <BusinessPage /> },
                         { path: "book", element: <BusinessBookPage /> }
