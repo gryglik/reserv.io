@@ -1,5 +1,7 @@
 from flask_sqlalchemy import SQLAlchemy
 from flask import Flask
+import os
+from sqlalchemy import text
 
 # Create global db
 db = SQLAlchemy()
@@ -16,6 +18,23 @@ def init_db(app: Flask):
     else:
         with app.app_context():
             db.reflect()
+
+
+def run_insert_sql(app: Flask):
+    insert_path = os.path.join(app.root_path, "..", "..", "database/insert-data.sql")
+    insert_path = os.path.abspath(insert_path)
+    if os.path.exists(insert_path):
+        with open(insert_path, "r", encoding="utf-8") as f:
+            sql = f.read()
+            with app.app_context():
+                for statement in sql.split(";"):
+                    stmt = statement.strip()
+                    if stmt:
+                        db.session.execute(text(stmt))
+                db.session.commit()
+        print("[INFO] insert-data.sql został wykonany.")
+    else:
+        print("[INFO] insert-data.sql nie znaleziony. Pominięto.")
 
 
 def init_app(app: Flask):

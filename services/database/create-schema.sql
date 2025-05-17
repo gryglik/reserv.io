@@ -137,7 +137,8 @@ CREATE TABLE IF NOT EXISTS public.service
 CREATE TABLE IF NOT EXISTS public.service_type
 (
     id      bigint NOT NULL GENERATED ALWAYS AS IDENTITY,
-    name    bigint,
+    name    text NOT NULL,
+    image_path  text,
 
     PRIMARY KEY (id)
 );
