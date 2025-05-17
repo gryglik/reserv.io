@@ -48,7 +48,7 @@ def create_app(test_config=None, instance_path=None):
     @app.route('/hello')
     def hello():
         return 'Hello'
-    
+
     @app.route("/")
     def index():
         return "API is running"
