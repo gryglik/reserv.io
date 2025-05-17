@@ -58,6 +58,15 @@ function InformationPanel() {
     return <h1>information panel</h1>;
 }
 
+function mapServicesToPersonnel(services, personnel) {
+    return personnel.map(person => {
+        const personServices = services.filter(service =>
+            person.services.includes(service.id)
+        );
+        return { ...person, services: personServices };
+    });
+}
+
 const MOCK_DATA = {
     id: 1,
     images: [
