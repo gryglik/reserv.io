@@ -48,8 +48,23 @@ function SearchResults() {
         title: "Barber Bartek",
         category: "Barber",
         address: "warszawa",
-        services: ["golenie", "strzyzenie"],
-        description: "gole gole gole"
+        description: "gole gole gole",
+        services: [
+            {
+                id: 3,
+                title: "Golenie",
+                duration: "1.5h",
+                price: 100,
+                currency: "zl"
+            },
+            {
+                id: 2,
+                title: "Masowanie",
+                duration: "1.5h",
+                price: 100,
+                currency: "zl"
+            }
+        ]
     }
 
     return <div className={classes.searchResults}>

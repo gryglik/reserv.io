@@ -1,7 +1,7 @@
 :root {
     --text-color: black;
-    --lighter-text-color: rgb(60, 60, 60);
-    --border: 1px solid black;
+    --lighter-text-color: #777777;
+    --border: 1px solid rgb(166, 166, 166);
     --border-radius: 5px;
 
     --first-layer-color: #C4C4C4;

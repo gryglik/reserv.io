@@ -29,3 +29,35 @@
 .businessTile a:hover {
     text-decoration: none;
 }
+
+.tab {
+    margin: 10px;
+    width: 100%;
+}
+
+.tab * {
+    color: var(--lighter-text-color);
+    margin: 0px;
+}
+
+.tab h1 {
+    color: var(--text-color);
+    font-weight: 300;
+    font-size: larger;
+}
+
+.tab h2 {
+    font-weight: 200;
+    font-size: medium;
+}
+
+.tab p {
+    font-weight: 100;
+    font-size: medium;
+}
+
+.service {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    width: 100%;
+}

@@ -9,7 +9,7 @@ export default function TabView({ className, tabsAndContents }) {
     const [currentTabIndex, setCurrentTabIndex] = useState(0);
 
     return (
-        <div>
+        <div className={className}>
             <Tabs
                 tabs={tabs}
                 currentTabIndex={currentTabIndex}
@@ -28,7 +28,13 @@ function Tabs({ tabs, currentTabIndex, setCurrentTabIndex }) {
                     const isThisTabActive = (tabIdx === currentTabIndex);
                     const className = `${classes.tabButton}${isThisTabActive ? ` ${classes.ActiveTabButton}` : ""}`;
 
-                    return <button className={className} onClick={() => setCurrentTabIndex(tabIdx)}>{tabTitle}</button>
+                    return (
+                        <button
+                            className={className}
+                            onClick={() => setCurrentTabIndex(tabIdx)}
+                        >
+                            {tabTitle}
+                        </button>)
                 })
             }
         </div>

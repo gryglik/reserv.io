@@ -1,5 +1,4 @@
 import classes from "./BusinessTile.module.css"
-import { useState } from "react"
 import { useTranslation } from "react-i18next"
 import { Link } from "react-router-dom"
 import TabView from "../TabView/TabView"
@@ -19,13 +18,9 @@ export default function BusinessTile({ businessData }) {
     ];
 
     return <div className={classes.businessTile}>
-
         <div className={classes.imageFrame}>
-            <Link to={`/business/${businessData.id}`}>
-                <img src={businessData.imageSrc} />
-            </Link>
+            <Link to={`/business/${businessData.id}`}><img src={businessData.imageSrc} /></Link>
         </div>
-
         <div className={classes.contentFrame}>
             <Link to={`/business/${businessData.id}`}><h1>{businessData.title}</h1></Link>
             <TabView tabsAndContents={tabsAndContents} />
@@ -33,20 +28,33 @@ export default function BusinessTile({ businessData }) {
     </div>
 }
 
+function Service({ serviceData, businessId }) {
+    return (
+        <div className={classes.service}>
+            <span>{serviceData.title}</span>
+            <span>{serviceData.duration}</span>
+            <span>{serviceData.price} {serviceData.currency}</span>
+            <Link className={classes.bookLink} to={`/business/${businessId}/book?service=${serviceData.id}`}>Book</Link>
+        </div>
+    );
+}
 function ServicesTab({ businessData }) {
     const { t } = useTranslation("components");
 
-    return <div>
-        service A   100zl;
+    return <div className={classes.tab}>
+        {businessData.services.map((service) =>
+            <Service id={service.id} serviceData={service} businessId={businessData.id} />
+        )}
     </div>
 }
+
 
 function InformationTab({ businessData }) {
     const { t } = useTranslation("components");
 
     return (
-        <div className={classes.informationTab}>
-            <h2>{businessData.category}</h2>
+        <div className={classes.tab}>
+            <h1>{businessData.category}</h1>
             <h2>{businessData.address}</h2>
             {/* <ServicesTags tags={businessData.services} /> */}
             <p>{businessData.description}</p>
