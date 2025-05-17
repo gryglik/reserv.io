@@ -39,8 +39,8 @@ def create_app(test_config=None, instance_path=None):
     db.init_app(app)
 
     # register blueprints
-    from .auth import bp as auth_bp
-    from .info import bp as service_bp
+    from .routes.auth import bp as auth_bp
+    from .routes.info import bp as service_bp
     app.register_blueprint(auth_bp)
     app.register_blueprint(service_bp)
 
