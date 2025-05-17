@@ -63,7 +63,84 @@ function SearchResults() {
                 duration: "1.5h",
                 price: 100,
                 currency: "zl"
-            }
+            },
+            {
+                id: 3,
+                title: "Golenie",
+                duration: "1.5h",
+                price: 100,
+                currency: "zl"
+            },
+            {
+                id: 3,
+                title: "Golenie",
+                duration: "1.5h",
+                price: 100,
+                currency: "zl"
+            },
+            {
+                id: 3,
+                title: "Golenie",
+                duration: "1.5h",
+                price: 100,
+                currency: "zl"
+            },
+            {
+                id: 3,
+                title: "Golenie",
+                duration: "1.5h",
+                price: 100,
+                currency: "zl"
+            },
+            {
+                id: 3,
+                title: "Golenie",
+                duration: "1.5h",
+                price: 100,
+                currency: "zl"
+            },
+            {
+                id: 3,
+                title: "Golenie",
+                duration: "1.5h",
+                price: 100,
+                currency: "zl"
+            },
+            {
+                id: 3,
+                title: "Golenie",
+                duration: "1.5h",
+                price: 100,
+                currency: "zl"
+            },
+            {
+                id: 3,
+                title: "Golenie",
+                duration: "1.5h",
+                price: 100,
+                currency: "zl"
+            },
+            {
+                id: 3,
+                title: "Golenie",
+                duration: "1.5h",
+                price: 100,
+                currency: "zl"
+            },
+            {
+                id: 3,
+                title: "Golenie",
+                duration: "1.5h",
+                price: 100,
+                currency: "zl"
+            },
+            {
+                id: 3,
+                title: "Golenie",
+                duration: "1.5h",
+                price: 100,
+                currency: "zl"
+            },
         ]
     }
 

@@ -19,6 +19,13 @@
 
 .contentFrame {
     flex-grow: 1;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+.businessTitle {
+    flex-grow: 0;
 }
 
 .modeSwitcher button {
@@ -32,7 +39,9 @@
 
 .tab {
     margin: 10px;
-    width: 100%;
+    /* width: 100%; */
+    height: 100%;
+    overflow-y: auto;
 }
 
 .tab * {
@@ -59,5 +68,18 @@
 .service {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
-    width: 100%;
+
+}
+
+.servicesTab {
+    overflow-y: auto;
+    /* height: fit-content; */
+}
+
+.servicesTabView {
+    flex-grow: 1;
+    height: 100%;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
 }

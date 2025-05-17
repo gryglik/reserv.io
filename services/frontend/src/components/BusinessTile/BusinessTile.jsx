@@ -22,8 +22,10 @@ export default function BusinessTile({ businessData }) {
             <Link to={`/business/${businessData.id}`}><img src={businessData.imageSrc} /></Link>
         </div>
         <div className={classes.contentFrame}>
-            <Link to={`/business/${businessData.id}`}><h1>{businessData.title}</h1></Link>
-            <TabView tabsAndContents={tabsAndContents} />
+            <Link to={`/business/${businessData.id}`} className={classes.businessTitle}>
+                <h1>{businessData.title}</h1>
+            </Link>
+            <TabView tabsAndContents={tabsAndContents} className={classes.servicesTabView} />
         </div>
     </div>
 }
@@ -41,7 +43,7 @@ function Service({ serviceData, businessId }) {
 function ServicesTab({ businessData }) {
     const { t } = useTranslation("components");
 
-    return <div className={classes.tab}>
+    return <div className={classes.tab + " " + classes.servicesTab}>
         {businessData.services.map((service) =>
             <Service id={service.id} serviceData={service} businessId={businessData.id} />
         )}

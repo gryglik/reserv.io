@@ -9,7 +9,7 @@ export default function TabView({ className, tabsAndContents }) {
     const [currentTabIndex, setCurrentTabIndex] = useState(0);
 
     return (
-        <div className={className}>
+        <div className={classes.tabView + " " + className}>
             <Tabs
                 tabs={tabs}
                 currentTabIndex={currentTabIndex}
