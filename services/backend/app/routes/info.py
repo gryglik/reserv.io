@@ -4,6 +4,7 @@ from ..db import db
 
 bp = Blueprint("info", __name__, url_prefix="/info")
 
+
 @bp.route("/types", methods=["GET"])
 def get_service_types():
     types = db.session.query(ServiceType).all()
@@ -14,6 +15,7 @@ def get_service_types():
         }
         for t in types
     ])
+
 
 @bp.route("/images/<path:filename>")
 def serve_image(filename):

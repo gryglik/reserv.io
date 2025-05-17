@@ -4,6 +4,7 @@ from flask_talisman import Talisman
 
 from . import db
 from . import config
+from .db import run_insert_sql
 
 
 def create_app(test_config=None, instance_path=None):
@@ -18,6 +19,7 @@ def create_app(test_config=None, instance_path=None):
     # default config that should be overriden in config.py
     app.config.from_object(config.DefaultConfig)
 
+    mode = None
     if test_config is None:
         # load the instance config, if it exists, when not testing
         mode = os.environ.get("SALONIQUE_MODE")
@@ -28,15 +30,19 @@ def create_app(test_config=None, instance_path=None):
     else:
         # load the test config if passed in
         app.config.update(test_config)
+        mode = app.config.get("SALONIQUE_MODE", "test")
 
     # ensure the instance folder exists
     try:
         os.makedirs(app.instance_path)
     except OSError:
         pass
-
+    
     # initialise database
     db.init_app(app)
+    print(mode)
+    if mode == "development" and app.config.get("DB_DROP_CREATE_MODE", False):
+        run_insert_sql(app)
 
     # register blueprints
     from .routes.auth import bp as auth_bp

@@ -15,7 +15,6 @@ def init_db(app: Flask):
         with app.app_context():
             db.drop_all()
             db.create_all()
-            run_insert_sql(app)
     else:
         with app.app_context():
             db.reflect()
