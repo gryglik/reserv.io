@@ -14,7 +14,7 @@ export default function BusinessTile({ businessData }) {
         },
         {
             tab: t("businessTile.servicesTab"),
-            content: <ServicesTile businessData={businessData} className={classes.tab} />
+            content: <ServicesTile services={businessData.services} bookBaseURL={`/business/${businessData.id}/book`} className={classes.tab} />
         }
     ];
 

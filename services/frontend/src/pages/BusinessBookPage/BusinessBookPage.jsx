@@ -5,5 +5,5 @@ export default function BusinessBookPage() {
     const [searchParams, setSearchParams] = useSearchParams();
 
 
-    return <h1>BusinessBookPage service={searchParams.get("service")} businessId={businessId}</h1>;
+    return <h1>BusinessBookPage service={searchParams.get("service")} businessId={businessId} personnelId={searchParams.get("personnel")}</h1>;
 }

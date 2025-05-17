@@ -23,7 +23,7 @@ function BusinessPageNormal() {
         <div className={classes.businessPageNormal}>
             <div className={classes.mainPanel}>
                 <ImageSlider images={businessData.images} className={classes.imageSlider} />
-                <ServicesPanel services={businessData.services} personel={businessData.personel} />
+                <ServicesPanel services={businessData.services} personel={businessData.personel} businessId={businessData.id} />
                 <ReviewsPanel />
             </div>
             <InformationPanel />
@@ -37,32 +37,32 @@ function BusinessPageNarrow() {
     return (
         <div className={classes.businessPageNarrow}>
             <ImageSlider images={businessData.images} className={classes.imageSlider} />
-            <ServicesPanel services={businessData.services} personel={businessData.personel} />
+            <ServicesPanel services={businessData.services} personel={businessData.personel} businessId={businessData.id} />
             <InformationPanel />
             <ReviewsPanel />
         </div>
     );
 }
 
-function ServicesPanel({ personel, services }) {
+function ServicesPanel({ personel, services, businessId }) {
     const servicesPerPerson = mapServicesToPersonnel(services, personel);
 
     return (
         <div>
             {servicesPerPerson.map(person =>
-                <PersonelServices key={person.id} person={person} />
+                <PersonelServices key={person.id} person={person} businessId={businessId} />
             )}
         </div>
     );
 }
 
-function PersonelServices({ person }) {
+function PersonelServices({ person, businessId }) {
 
     // tu je błąd - ServicesTile bierze coś innego
     return (
         <div>
             <h1>{person.name}</h1>
-            <ServicesTile services={person.services} />
+            <ServicesTile services={person.services} bookBaseURL={`/business/${businessId}/book/?personnel=${person.id}`} />
         </div>
     );
 }
