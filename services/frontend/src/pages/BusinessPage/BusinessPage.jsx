@@ -4,7 +4,7 @@ import { useParams } from "react-router-dom";
 import { useRouteLoaderData } from "react-router-dom";
 import { useIsScreenNarrow } from "../../hooks/useIsScreenNarrow";
 import ImageSlider from "../../components/ImageSlider/ImageSlider";
-
+import ServicesTile from "../../components/ServicesTile/ServicesTile";
 
 
 export default function BusinessPage() {
@@ -21,9 +21,9 @@ function BusinessPageNormal() {
 
     return (
         <div className={classes.businessPageNormal}>
-            <div>
-                <ImageSlider images={businessData.images} />
-                <ServicesPanel />
+            <div className={classes.mainPanel}>
+                <ImageSlider images={businessData.images} className={classes.imageSlider} />
+                <ServicesPanel services={businessData.services} personel={businessData.personel} />
                 <ReviewsPanel />
             </div>
             <InformationPanel />
@@ -36,18 +36,35 @@ function BusinessPageNarrow() {
 
     return (
         <div className={classes.businessPageNarrow}>
-            <ImageSlider images={businessData.images} />
-            <ServicesPanel />
+            <ImageSlider images={businessData.images} className={classes.imageSlider} />
+            <ServicesPanel services={businessData.services} personel={businessData.personel} />
             <InformationPanel />
             <ReviewsPanel />
         </div>
     );
 }
 
+function ServicesPanel({ personel, services }) {
+    const servicesPerPerson = mapServicesToPersonnel(services, personel);
 
+    return (
+        <div>
+            {servicesPerPerson.map(person =>
+                <PersonelServices key={person.id} person={person} />
+            )}
+        </div>
+    );
+}
 
-function ServicesPanel({ services }) {
-    return <h1>services panel</h1>;
+function PersonelServices({ person }) {
+
+    // tu je błąd - ServicesTile bierze coś innego
+    return (
+        <div>
+            <h1>{person.name}</h1>
+            <ServicesTile services={person.services} />
+        </div>
+    );
 }
 
 function ReviewsPanel() {
@@ -79,8 +96,7 @@ const MOCK_DATA = {
     description: "gole gole gole",
     services: [
         {
-            id: 3,
-            personelId: 1,
+            id: 1,
             title: "Golenie",
             duration: "1.5h",
             price: 100,
@@ -88,7 +104,13 @@ const MOCK_DATA = {
         },
         {
             id: 2,
-            personelId: 2,
+            title: "Masowanie",
+            duration: "1.5h",
+            price: 100,
+            currency: "zl"
+        },
+        {
+            id: 3,
             title: "Masowanie",
             duration: "1.5h",
             price: 100,
@@ -99,13 +121,15 @@ const MOCK_DATA = {
             id: 1,
             name: "Jan Kowalski",
             role: "Barber",
-            image: "https://cdn.pixabay.com/photo/2018/04/05/02/52/room-3291779_1280.jpg"
+            image: "https://cdn.pixabay.com/photo/2018/04/05/02/52/room-3291779_1280.jpg",
+            services: [1, 2]
         },
         {
             id: 2,
             name: "Anna Nowak",
             role: "Barber",
-            image: "https://cdn.pixabay.com/photo/2018/04/05/02/52/room-3291779_1280.jpg"
+            image: "https://cdn.pixabay.com/photo/2018/04/05/02/52/room-3291779_1280.jpg",
+            services: [3]
         }
     ]
 }

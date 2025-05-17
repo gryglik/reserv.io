@@ -1,6 +1,4 @@
 .imageSlider {
-    height: 200px;
-    width: 200px;
     overflow: hidden;
     position: relative;
 }
@@ -15,8 +13,7 @@
 .prevButton,
 .nextButton {
     margin: 5px;
-    /* padding: 5px; */
-    border-radius: var(--light-button-background);
+    border-radius: var(--border-radius);
     opacity: 0.7;
 
 }
