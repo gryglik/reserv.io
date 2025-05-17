@@ -5,7 +5,7 @@ import BusinessTile from "../../components/BusinessTile/BusinessTile";
 import { useIsScreenNarrow } from "../../hooks/useIsScreenNarrow"
 
 export default function SearchPage() {
-    const isNarrow = useIsScreenNarrow();
+    const isNarrow = useIsScreenNarrow(1000);
 
     return (
         <div className={classes.searchPage}>
