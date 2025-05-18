@@ -1,0 +1,36 @@
+.businessPageNarrow,
+.businessPageNormal {
+    min-height: 100vh;
+    width: 100vw;
+    display: flex;
+    gap: 10px;
+}
+
+.businessPageNormal {
+    flex-direction: row;
+    justify-content: center;
+
+}
+
+.businessPageNarrow {
+    flex-direction: column;
+    align-items: center;
+}
+
+.mainPanel {
+    width: 70%;
+    max-width: 800px;
+}
+
+.imageSlider {
+    width: 100%;
+    aspect-ratio: 16/9;
+}
+
+.informationPanel {
+    width: 200px;
+}
+
+.map {
+    width: 100%;
+}

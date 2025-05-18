@@ -1,0 +1,14 @@
+{
+    "informationPanel":
+    {
+        "personnel": "Personnel"
+    },
+    "reviewsPannel":
+    {
+        "reviews": "Reviews"
+    },
+    "servicesPanel":
+    {
+        "services": "Services"
+    }
+}
