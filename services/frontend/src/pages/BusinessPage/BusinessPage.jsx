@@ -17,14 +17,14 @@ export default function BusinessPage() {
 }
 
 function BusinessPageNormal() {
-    const businessData = useRouteLoaderData("business");
+    const { businessData, reviews } = useRouteLoaderData("business");
 
     return (
         <div className={classes.businessPageNormal}>
             <div className={classes.mainPanel}>
                 <ImageSlider images={businessData.images} className={classes.imageSlider} />
                 <ServicesPanel services={businessData.services} personel={businessData.personel} businessId={businessData.id} />
-                <ReviewsPanel />
+                <ReviewsPanel reviews={reviews} />
             </div>
             <InformationPanel />
         </div>
@@ -32,14 +32,14 @@ function BusinessPageNormal() {
 }
 
 function BusinessPageNarrow() {
-    const businessData = useRouteLoaderData("business");
+    const { businessData, reviews } = useRouteLoaderData("business");
 
     return (
         <div className={classes.businessPageNarrow}>
             <ImageSlider images={businessData.images} className={classes.imageSlider} />
             <ServicesPanel services={businessData.services} personel={businessData.personel} businessId={businessData.id} />
             <InformationPanel />
-            <ReviewsPanel />
+            <ReviewsPanel reviews={reviews} />
         </div>
     );
 }
@@ -67,9 +67,25 @@ function PersonelServices({ person, businessId }) {
     );
 }
 
-function ReviewsPanel() {
-    return <h1>reviews panel</h1>;
+function ReviewsPanel({ reviews }) {
+    return (
+        <div>
+            <h1>Reviews</h1>
+            {reviews.map(review => <Review key={review.id} review={review} />)}
+        </div>
+    );
 }
+
+function Review({ review }) {
+    return (
+        <div>
+            <h1>{review.author}</h1>
+            <p>{review.comment}</p>
+            <p>{review.rating}</p>
+        </div>
+    );
+}
+
 
 function InformationPanel() {
     return <h1>information panel</h1>;
@@ -84,7 +100,7 @@ function mapServicesToPersonnel(services, personnel) {
     });
 }
 
-const MOCK_DATA = {
+const MOCK_DATA_BUSINESS_INFORMATION = {
     id: 1,
     images: [
         "https://cdn.pixabay.com/photo/2018/04/05/02/52/room-3291779_1280.jpg",
@@ -100,21 +116,32 @@ const MOCK_DATA = {
             title: "Golenie",
             duration: "1.5h",
             price: 100,
-            currency: "zl"
+            currency: "zl",
+            requiresPersonnel: true
         },
         {
             id: 2,
             title: "Masowanie",
             duration: "1.5h",
             price: 100,
-            currency: "zl"
+            currency: "zl",
+            requiresPersonnel: true
+        },
+        {
+            id: 2,
+            title: "Solariumn",
+            duration: "1.5h",
+            price: 100,
+            currency: "zl",
+            requiresPersonnel: false
         },
         {
             id: 3,
             title: "Masowanie",
             duration: "1.5h",
             price: 100,
-            currency: "zl"
+            currency: "zl",
+            requiresPersonnel: true
         }],
     personel: [
         {
@@ -134,13 +161,25 @@ const MOCK_DATA = {
     ]
 }
 
+const MOCK_DATA_REVIEWS = [
+    {
+        id: 1,
+        author: "Kowalski Jan",
+        rating: 5,
+        comment: "Świetna obsługa!"
+    },
+    {
+        id: 2,
+        author: "Nowak Anna",
+        rating: 4,
+        comment: "Bardzo zadowolona z usług."
+    }
+]
+
 export function loader({ request, params }) {
     // const response = await fetch("https://api.github.com/users");   
     // handle fetching data etc etc
     console.log("loader did execute");
 
-
-    const businessId = params.businessId;
-    return MOCK_DATA;
-    // return new Response(MOCK_DATA, { status: 200 });
+    return { businessData: MOCK_DATA_BUSINESS_INFORMATION, reviews: MOCK_DATA_REVIEWS };
 }
