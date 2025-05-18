@@ -2,12 +2,12 @@ import classes from "./PersonnelIcon.module.css";
 
 import { Link } from "react-router-dom";
 
-export default function PersonnelIcon({ person, url }) {
+export default function PersonnelIcon({ person, url, className }) {
     if (!url) {
-        return <ImageWithName image={person.image} name={person.name} surname={person.surname} />;
+        return <ImageWithName className={className} image={person.image} name={person.name} surname={person.surname} />;
     }
     return (
-        <Link to={url} className>
+        <Link to={url} className={className}>
             <ImageWithName image={person.image} name={person.name} surname={person.surname} />
         </Link>
     );
@@ -15,11 +15,11 @@ export default function PersonnelIcon({ person, url }) {
 
 function ImageWithName({ image, name, surname }) {
     return (
-        <figure>
+        <figure className={classes.imageWithName}>
             <div className={classes.personnelImageFrame}>
                 <img src={image} alt={name} />
             </div>
-            <figcaption>{name}<br />{surname}</figcaption>
+            <figcaption><span>{name}</span> <span>{surname}</span></figcaption>
         </figure>
     );
 }

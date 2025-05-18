@@ -15,9 +15,12 @@ function Service({ serviceData, bookBaseURL }) {
 export default function ServicesTile({ services, bookBaseURL, className }) {
     const { t } = useTranslation("components");
 
-    return <div className={classes.servicesTab + " " + className}>
-        {services.map((service) =>
-            <Service id={service.id} serviceData={service} bookBaseURL={bookBaseURL} />
+    return <div className={classes.servicesTile + " " + className}>
+        {services.map((service, index) =>
+            <>
+                <Service id={service.id} serviceData={service} bookBaseURL={bookBaseURL} />
+                {index !== services.length - 1 && <hr />}
+            </>
         )}
     </div>
 }
