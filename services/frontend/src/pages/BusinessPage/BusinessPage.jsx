@@ -6,6 +6,8 @@ import ImageSlider from "../../components/ImageSlider/ImageSlider";
 import ServicesTile from "../../components/ServicesTile/ServicesTile";
 import PersonnelIcon from "../../components/PersonnelIcon/PersonnelIcon";
 
+import { useTranslation } from "react-i18next";
+import Review from "../../components/Rewiev/Review";
 
 export default function BusinessPage() {
     const isScreenNarrow = useIsScreenNarrow(800);
@@ -76,17 +78,6 @@ function ReviewsPanel({ reviews }) {
     );
 }
 
-function Review({ review }) {
-    return (
-        <div>
-            <h1>{review.author}</h1>
-            <p>{review.comment}</p>
-            <p>{review.rating}</p>
-        </div>
-    );
-}
-
-
 function InformationPanel({ businessData }) {
     return (
         <div className={classes.informationPanel}>
@@ -134,9 +125,11 @@ function About({ description }) {
 }
 
 function Workers({ workers }) {
+    const { t } = useTranslation("businessPage");
+
     return (
         <div>
-            <h1>Workers</h1>
+            <h1>{t("informationPanel.personnel")}</h1>
             {workers.map(worker => <PersonnelIcon key={worker.id} person={worker} />)}
         </div>
     );
