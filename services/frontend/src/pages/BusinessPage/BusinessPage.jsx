@@ -48,31 +48,35 @@ function BusinessPageNarrow() {
 
 function ServicesPanel({ personel, services, businessId }) {
     const servicesPerPerson = mapServicesToPersonnel(services, personel);
+    const { t } = useTranslation("businessPage");
 
     return (
         <div>
+            <h1>{t("servicesPanel.services")}</h1>
             {servicesPerPerson.map(person =>
-                <PersonelServices key={person.id} person={person} businessId={businessId} />
+                <ServicesPerPerson key={person.id} person={person} businessId={businessId} />
             )}
         </div>
     );
 }
 
-function PersonelServices({ person, businessId }) {
+function ServicesPerPerson({ person, businessId }) {
 
     // tu je błąd - ServicesTile bierze coś innego
     return (
         <div>
-            <h1>{person.name}</h1>
+            <h1>{person.name} {person.surname}</h1>
             <ServicesTile services={person.services} bookBaseURL={`/business/${businessId}/book/?personnel=${person.id}`} />
         </div>
     );
 }
 
 function ReviewsPanel({ reviews }) {
+    const { t } = useTranslation("businessPage");
+
     return (
         <div>
-            <h1>Reviews</h1>
+            <h1>{t("reviewsPannel.reviews")}</h1>
             {reviews.map(review => <Review key={review.id} review={review} />)}
         </div>
     );
