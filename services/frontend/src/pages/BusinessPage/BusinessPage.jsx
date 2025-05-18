@@ -4,6 +4,7 @@ import { useRouteLoaderData } from "react-router-dom";
 import { useIsScreenNarrow } from "../../hooks/useIsScreenNarrow";
 import ImageSlider from "../../components/ImageSlider/ImageSlider";
 import ServicesTile from "../../components/ServicesTile/ServicesTile";
+import PersonnelIcon from "../../components/PersonnelIcon/PersonnelIcon";
 
 
 export default function BusinessPage() {
@@ -136,7 +137,7 @@ function Workers({ workers }) {
     return (
         <div>
             <h1>Workers</h1>
-            {workers.map(worker => <img key={worker.id} src={worker.image} className={classes.personnelImageFrame} />)}
+            {workers.map(worker => <PersonnelIcon key={worker.id} person={worker} />)}
         </div>
     );
 }
@@ -201,14 +202,16 @@ const MOCK_DATA_BUSINESS_INFORMATION = {
     personel: [
         {
             id: 1,
-            name: "Jan Kowalski",
+            name: "Jan",
+            surname: "Kowalski",
             role: "Barber",
             image: "https://cdn.pixabay.com/photo/2018/04/05/02/52/room-3291779_1280.jpg",
             services: [1, 2]
         },
         {
             id: 2,
-            name: "Anna Nowak",
+            name: "Anna",
+            surname: "Nowak",
             role: "Barber",
             image: "https://cdn.pixabay.com/photo/2018/04/05/02/52/room-3291779_1280.jpg",
             services: [3]
