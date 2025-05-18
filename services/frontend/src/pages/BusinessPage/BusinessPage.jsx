@@ -77,7 +77,7 @@ function ReviewsPanel({ reviews }) {
     return (
         <div>
             <h1>{t("reviewsPannel.reviews")}</h1>
-            {reviews.map(review => <Review key={review.id} review={review} />)}
+            {reviews.map((review, index) => <><Review key={review.id} review={review} />{index !== reviews.length - 1 && <hr />}</>)}
         </div>
     );
 }
@@ -221,13 +221,15 @@ const MOCK_DATA_REVIEWS = [
         id: 1,
         author: "Kowalski Jan",
         rating: 5,
-        comment: "Świetna obsługa!"
+        comment: "Świetna obsługa!",
+        date: "2023-10-01"
     },
     {
         id: 2,
         author: "Nowak Anna",
         rating: 4,
-        comment: "Bardzo zadowolona z usług."
+        comment: "Bardzo zadowolona z usług.",
+        date: "2023-10-02"
     }
 ]
 

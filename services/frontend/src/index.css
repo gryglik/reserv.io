@@ -1,5 +1,5 @@
 :root {
-    --text-color: black;
+    --text-color: rgb(48, 48, 48);
     --lighter-text-color: #777777;
     --border: 1px solid rgb(166, 166, 166);
     --border-radius: 5px;
@@ -28,12 +28,17 @@ body {
 
 * {
     font-family: Arial;
+    color: var(--text-color);
     transition: ease-in-out 0.2s;
 }
 
 a {
     text-decoration: none;
-    color: black;
+    color: var(--text-color);
+}
+
+br {
+    color: var(--lighter-text-color)
 }
 
 a:hover {
