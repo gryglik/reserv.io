@@ -25,3 +25,24 @@
     width: 100%;
     aspect-ratio: 16/9;
 }
+
+.informationPanel {
+    width: 200px;
+}
+
+.map {
+    width: 100%;
+}
+
+.personnelImageFrame {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    overflow: hidden;
+}
+
+.personnelImageFrame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
