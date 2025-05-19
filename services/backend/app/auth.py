@@ -1,4 +1,4 @@
-from flask import Blueprint, request
+from flask import Blueprint, request, session
 from werkzeug.security import check_password_hash, generate_password_hash
 
 from .db import db
@@ -22,9 +22,17 @@ def login():
         return "Invalid username or password", 401
 
     if check_password_hash(user.user_credentials.hashed_password, password):
+        session["user_id"] = user.id
+        session.permanent = True
         return "Login successful", 200
     else:
         return "Invalid username or password", 401
+
+
+@bp.route("/logout", methods=["POST"])
+def logout():
+    session.pop("user_id", None)
+    return "Logout successful", 200
 
 
 @bp.route("/register", methods=["POST"])

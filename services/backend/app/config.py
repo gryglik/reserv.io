@@ -15,6 +15,7 @@ class DevelopmentConfig(Config):
     SQLALCHEMY_DATABASE_URI = "sqlite:///development-database.db"
     SQLALCHEMY_TRACK_MODIFICATIONS = False
     DB_DROP_CREATE_MODE = True
+    PERMANENT_SESSION_LIFETIME = 60 * 60    # 1 hour
 
     DEBUG = True
 

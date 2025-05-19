@@ -42,6 +42,9 @@ def create_app(test_config=None, instance_path=None):
     from .auth import bp as auth_bp
     app.register_blueprint(auth_bp)
 
+    from .user import bp as user_bp
+    app.register_blueprint(user_bp)
+
     # a simple page that says hello
     @app.route('/hello')
     def hello():
