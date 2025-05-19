@@ -15,6 +15,18 @@ def test_login_successful(client):     # noqa: F811
     assert response.status_code == 200
 
 
+def test_login_successful_with_session(client):     # noqa: F811
+    response = client.post('/auth/login', json={
+        "email": "test@email.com",
+        "password": "testpass"
+    })
+
+    assert response.status_code == 200
+    assert response.data == b"Login successful"
+    assert response.headers.get("Set-Cookie", None) is not None
+    assert response.headers["Set-Cookie"].startswith("session=")
+
+
 def test_login_invalid_password(client):     # noqa: F811
     response = client.post('/auth/login', json={
         "email": "test@email.com",
@@ -23,6 +35,7 @@ def test_login_invalid_password(client):     # noqa: F811
 
     assert response.status_code == 401
     assert response.data == b"Invalid username or password"
+    assert response.headers.get("Set-Cookie", None) is None
 
 
 def test_login_invalid_email(client):     # noqa: F811

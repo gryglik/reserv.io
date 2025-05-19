@@ -43,8 +43,10 @@ def create_app(test_config=None, instance_path=None):
     # register blueprints
     from .routes.auth import bp as auth_bp
     from .routes.info import bp as service_bp
+    from .routes.user import bp as user_bp
     app.register_blueprint(auth_bp)
     app.register_blueprint(service_bp)
+    app.register_blueprint(user_bp)
 
     @app.route("/")
     def index():
