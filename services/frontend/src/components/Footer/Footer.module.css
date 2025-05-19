@@ -1,0 +1,38 @@
+.containerWithSections {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    /* 4 columns by default */
+    gap: 1rem;
+    padding: 1rem;
+}
+
+.containerWithSections h1 {
+    font-size: 1.5rem;
+}
+
+.containerWithLinks {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+@media (max-width: 768px) {
+    .containerWithSections {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 500px) {
+    .containerWithSections {
+        grid-template-columns: repeat(1, 1fr);
+
+    }
+}
+
+.containerWithCopyright {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 1rem;
+    gap: 2rem;
+}
