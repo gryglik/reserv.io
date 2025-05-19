@@ -7,22 +7,21 @@
     justify-content: space-evenly;
 }
 
-.tabs button {
+.tabButton {
     text-align: center;
     height: 1.5rem;
     background: transparent;
 }
 
-.tabs button:hover {
+.tabButton:hover {
     text-decoration: underline;
     text-decoration-thickness: 2px;
     text-underline-offset: 0.2rem;
 }
 
-.tabs button.ActiveTabButton {
+.tabButtonActive {
     text-decoration: underline;
     text-decoration-color: var(--accent-color);
     text-decoration-thickness: 2px;
     text-underline-offset: 0.3rem;
 }
-

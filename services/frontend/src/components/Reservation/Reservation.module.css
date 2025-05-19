@@ -1,0 +1,69 @@
+.reservation {
+    border: var(--border);
+    border-radius: var(--border-radius);
+    display: flex;
+    flex-direction: row;
+}
+
+.dateDisplay {
+    border: var(--border);
+    border-radius: var(--border-radius);
+    margin: var(--margin);
+    padding: var(--padding);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.dateDisplay h1 {
+    font-size: 4rem;
+    font-weight: lighter;
+}
+
+.dateDisplay h2 {
+    font-size: 1rem;
+    font-weight: 900;
+}
+
+.dateDisplay * {
+    margin: 0;
+    padding: 0;
+}
+
+.buttonPanel {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: var(--gap)
+}
+
+.informationPanel {
+    margin: var(--margin);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.informationPanel h1 {
+    font-size: 1.3rem;
+    font-weight: 500;
+}
+
+.informationPanel h2 {
+    font-size: 1.1rem;
+    font-weight: 500;
+    color: var(--lighter-text-color);
+}
+
+.informationPanel p {
+    font-size: 1rem;
+    font-weight: 100;
+    color: var(--lighter-text-color);
+}
+
+.informationPanel * {
+    margin: 0;
+    padding: 0;
+}
