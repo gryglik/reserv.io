@@ -40,8 +40,13 @@ def register():
     if not name or not surname or not email or not password:
         return "Missing required fields", 400
 
-    if db.session.query(User).filter_by(email=email).one_or_none() is not None:
-        return "User already exists", 400
+    if (
+        db.session.query(User).filter(
+            (User.email == email) | (User.phone == phone)
+        ).one_or_none()
+        is not None
+    ):
+        return "User with this email or phone already exists", 400
 
     user = User(
         id=None,

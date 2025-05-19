@@ -1,4 +1,3 @@
-from typing import Optional
 from ..db import db
 from sqlalchemy.orm import Mapped, mapped_column
 from sqlalchemy import Text
