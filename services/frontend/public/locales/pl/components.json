@@ -7,6 +7,26 @@
         "signUp": "Zarejestruj się"
     },
     "footer": {
-        "nothing": "nothing there yet"
+        "allRightsReserved": "Wszelkie prawa zastrzeżone",
+        "forCustomers": "Dla klientów",
+        "customerService": "Obsługa klienta",
+        "downloadApp": "Pobierz aplikację",
+        "referralProgram": "Program poleceń",
+        "forBusinesses": "Dla biznesu",
+        "joinUs": "Dołącz do nas",
+        "successStories": "Historie sukcesu",
+        "seeHowEasyItIs": "Zobacz jak to proste",
+        "company": "Firma",
+        "aboutUs": "O nas",
+        "career": "Kariera",
+        "contactUs": "Kontakt",
+        "legal": "Prawo",
+        "termsOfService": "Warunki korzystania",
+        "privacyPolicy": "Polityka prywatności",
+        "cookiesPolicy": "Polityka cookies"
+    },
+    "businessTile": {
+        "informationTab": "Informacje",
+        "servicesTab": "Usługi"
     }
 }

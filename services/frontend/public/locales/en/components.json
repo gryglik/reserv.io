@@ -7,7 +7,23 @@
         "signUp": "sign up"
     },
     "footer": {
-        "nothing": "nothing there yet"
+        "allRightsReserved": "All rights reserved",
+        "forCustomers": "For Customers",
+        "customerService": "Customer Service",
+        "downloadApp": "Download App",
+        "referralProgram": "Referral Program",
+        "forBusinesses": "For Businesses",
+        "joinUs": "Join Us",
+        "successStories": "Success Stories",
+        "seeHowEasyItIs": "See How Easy It Is",
+        "company": "Company",
+        "aboutUs": "About Us",
+        "career": "Career",
+        "contactUs": "Contact Us",
+        "legal": "Legal",
+        "termsOfService": "Terms of Service",
+        "privacyPolicy": "Privacy Policy",
+        "cookiesPolicy": "Cookies Policy"
     },
     "businessTile":{
         "informationTab": "Information",
