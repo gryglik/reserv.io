@@ -1,6 +1,6 @@
 import { useState } from "react";
 
-export default function TabView({ tabsClassName, tabViewClassName, buttonClass, buttonActiveClass, tabsAndContents }) {
+export default function TabView({ tabsClassName, tabViewClassName, tabsHeaderContent, tabsWithHeaderClassName, buttonClass, buttonActiveClass, tabsAndContents }) {
     const tabs = tabsAndContents.map(item => item.tab);
     const contents = tabsAndContents.map(item => item.content);
 
@@ -8,14 +8,18 @@ export default function TabView({ tabsClassName, tabViewClassName, buttonClass, 
 
     return (
         <div className={tabViewClassName}>
-            <Tabs
-                tabs={tabs}
-                currentTabIndex={currentTabIndex}
-                setCurrentTabIndex={setCurrentTabIndex}
-                tabsClassName={tabsClassName}
-                buttonActiveClass={buttonActiveClass}
-                buttonClass={buttonClass}
-            />
+            <div className={tabsWithHeaderClassName}>
+                {tabsHeaderContent}
+                <Tabs
+                    tabs={tabs}
+                    currentTabIndex={currentTabIndex}
+                    setCurrentTabIndex={setCurrentTabIndex}
+                    tabsClassName={tabsClassName}
+                    buttonActiveClass={buttonActiveClass}
+                    buttonClass={buttonClass}
+                />
+
+            </div>
             {contents[currentTabIndex]}
         </div>
     );

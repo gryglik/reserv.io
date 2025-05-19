@@ -1,3 +1,10 @@
+import Dashboard from "../../components/Dashboard/Dashboard";
+
+import classes from "./DashboardPage.module.css";
 export default function DashboardPage() {
-    return <h1>DashboardPage</h1>;
+    return (
+        <div className={classes.dashboardPage}>
+            <Dashboard />
+        </div>
+    );
 }
