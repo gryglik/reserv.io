@@ -1,6 +1,6 @@
-
 .tabView {
     display: flex;
+    flex-wrap: wrap;
     gap: 1rem;
 }
 
@@ -11,8 +11,9 @@
 }
 
 .tab {
-    width: 100%;
+    width: 400px;
     flex-grow: 1;
+    flex-shrink: 0;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -28,5 +29,33 @@
     border-bottom-right-radius: var(--border-radius);
     aspect-ratio: 1/1;
     width: 100%;
+    max-width: 200px;
     text-align: center;
 }
+
+.reservationsTab {
+    flex-direction: column;
+}
+
+/* 
+.tabsWithHeader {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+}
+
+.tabsWithHeader>* {
+    margin-bottom: 10px;
+}
+
+@media screen and (max-width: 800px) {
+    .tab {
+        width: 100%;
+    }
+
+    .tabsWithHeader {
+        width: 100%;
+    }
+
+} */
