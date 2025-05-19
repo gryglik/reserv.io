@@ -20,6 +20,9 @@
     --dark-button-background-hover: rgb(56, 56, 56);
 
     --accent-color: rgb(58, 58, 208);
+    --margin: 10px;
+    --padding: 10px;
+    --gap: 10px;
 }
 
 body {
