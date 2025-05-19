@@ -37,6 +37,10 @@
     flex-direction: column;
 }
 
+.reviewsTab {
+    flex-direction: column;
+}
+
 /* 
 .tabsWithHeader {
     display: flex;

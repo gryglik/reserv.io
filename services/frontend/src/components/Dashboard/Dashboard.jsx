@@ -95,6 +95,13 @@ const MOCK_REVIEWS = [
 
 function ReviewsTab() {
     return <div className={`${classes.tab} ${classes.reviewsTab}`}>
+        <h1>Appointments To Review</h1>
+        <div>
+            {MOCK_RESERVATIONS.map(reservation => (
+                <Reservation reservationDetails={reservation} key={reservation.reservationId} />
+            ))}
+        </div>
+
         <h1>My Reviews</h1>
         <div className={classes.reviewsList}>
             {MOCK_REVIEWS.map(review => (
