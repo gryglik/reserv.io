@@ -24,11 +24,14 @@ export default function BookingForm() {
     const [selectedHour, setSelectedHour] = useState("12:00");
 
 
+
     return (
         <Form>
             <DateSelector selectedDate={selectedDate} onDateChange={setSelectedDate} />
-            <TimeOfDaySelector availableTimeSlots={MOCK_TIME_DATA} timeOfDay={timeOfDay} onTimeOfDayChange={setTimeOfDay} />
-            <HourSelector selectedHour={selectedHour} onHourChange={setSelectedHour} />
+            <TimeOfDaySelector timeOfDay={timeOfDay} onTimeOfDayChange={setTimeOfDay} />
+            <HourSelector availableTimeSlots={MOCK_TIME_DATA} selectedHour={selectedHour} onHourChange={setSelectedHour} />
+            <BookingSummary />
+            <button>Book now</button>
         </Form>
     );
 
@@ -91,13 +94,58 @@ function DayButton({ date, isSelected, onClick }) {
 }
 
 function TimeOfDaySelector() {
-
+    return <div>
+        <button>Morning</button>
+        <button>Afternoon</button>
+        <button>Evening</button>
+    </div>
 }
 
-function HourSelector() {
 
+function HourSelector({ availableTimeSlots, selectedHour, onHourChange }) {
+    if (!availableTimeSlots || availableTimeSlots.length === 0) {
+        return <div>No available time slots</div>;
+    }
+
+    return (
+        <div>
+            <h2>Select a Time</h2>
+            <div>
+                {availableTimeSlots.map((timeData, index) => {
+                    const isSelected = selectedHour === timeData.time;
+                    return (
+                        <TimeButton
+                            key={index}
+                            time={timeData.time}
+                            isSelected={isSelected}
+                            onClick={() => onHourChange(timeData.time)}
+                        />
+                    );
+                })}
+            </div>
+        </div>
+    );
+
+}
+function TimeButton({ time, isSelected, onClick }) {
+
+
+    return (
+        <button
+            className={classes.timeButton + (isSelected ? " " + classes.selected : "")}
+            onClick={onClick}
+        >
+            {time}
+        </button>
+    );
 }
 
 function BookingSummary() {
+    return (
+        <div>
+            <h2>Booking Summary</h2>
+
+        </div>
+    );
 
 }

@@ -1,4 +1,4 @@
-.dayButton.selected {
+.selected {
     background-color: var(--accent-color);
     color: var(--accent-text-color);
 }
