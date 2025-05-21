@@ -19,4 +19,5 @@ class Specialist(db.Model):
 
     # TODO: appointment
     # TODO: availabilty
+    # TODO: photo
     offers: Mapped[List["Offer"]] = relationship("Offer", back_populates="specialist", cascade="all, delete-orphan")

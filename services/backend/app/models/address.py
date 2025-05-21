@@ -12,3 +12,9 @@ class Address(db.Model):
     postcode: Mapped[str] = mapped_column(Text, nullable=False)
     city: Mapped[str] = mapped_column(Text, nullable=False)
     country: Mapped[str] = mapped_column(Text, nullable=False)
+
+    def __repr__(self) -> str:
+        return (
+            f"{self.street_name} {self.street_number}"
+            f"{self.postcode} {self.city}"
+        )
