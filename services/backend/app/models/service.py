@@ -18,5 +18,4 @@ class Service(db.Model):
     salon_id: Mapped[int] = mapped_column(ForeignKey("salon.id"), nullable=False)
     salon = relationship("Salon", back_populates="services")
 
-    # station_id: Mapped[int] = mapped_column(ForeignKey("station.id"), nullable=False)
-    # station = relationship("Station", back_populates="services")
+    # TODO: station

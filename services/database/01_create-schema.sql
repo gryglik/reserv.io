@@ -126,6 +126,7 @@ CREATE TABLE IF NOT EXISTS public.service
     description     text NOT NULL,
     cost            text NOT NULL,
     "time"          text NOT NULL,
+
     service_type_id bigint NOT NULL,
     salon_id        bigint NOT NULL,
     station_id      bigint NOT NULL,

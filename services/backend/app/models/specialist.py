@@ -1,6 +1,10 @@
 from ..db import db
 from sqlalchemy.orm import Mapped, mapped_column, relationship
-from .user import User
+from typing import TYPE_CHECKING, List
+
+if TYPE_CHECKING:
+    from .user import User
+    from .offer import Offer
 
 
 class Specialist(db.Model):
@@ -15,4 +19,4 @@ class Specialist(db.Model):
 
     # TODO: appointment
     # TODO: availabilty
-    # TODO: specialist services
+    offers: Mapped[List["Offer"]] = relationship("Offer", back_populates="specialist", cascade="all, delete-orphan")

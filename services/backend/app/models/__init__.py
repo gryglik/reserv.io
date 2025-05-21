@@ -5,3 +5,4 @@ from . import owner  # noqa: F401
 from . import address  # noqa: F401
 from . import service  # noqa: F401
 from . import specialist  # noqa: F401
+from . import offer  # noqa: F401
