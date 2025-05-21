@@ -31,6 +31,6 @@ INSERT INTO "service" (name, description, cost, "time", service_type_id, salon_i
 ('Strzyżenie damskie Włosy do linii łopatek', 'Mycie/pielęgnacja dobrana do rodzaju włosów/strzyżenie/stylizacja', 190, '1g', 1, 1),
 ('Strzyżenie damskie Włosy do linii brody', 'Mycie/pielęgnacja dobrana do rodzaju włosów/strzyżenie/stylizacja', 150, '1g', 1, 1);
 
-INSERT INTO "specialist" (user_id, salon_id) VALUES (2, 1);
+INSERT INTO "specialist" (user_id, salon_id) VALUES (1, 1);
 
 INSERT INTO "offer" (specialist_id, service_id) VALUES (1, 1);

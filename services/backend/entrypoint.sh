@@ -3,7 +3,7 @@
 echo "Waiting for database..."
 
 while ! nc -z database 5432; do
-  sleep 0.1
+  sleep 3
 done
 
 echo "Database detected"
