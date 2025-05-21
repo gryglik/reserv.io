@@ -1,5 +1,8 @@
-from flask import Blueprint, jsonify, url_for, send_from_directory
+from flask import Blueprint, jsonify, url_for, send_from_directory, Response
 from ..models.service_type import ServiceType
+from ..models.salon import Salon
+import json
+
 from ..db import db
 
 bp = Blueprint("info", __name__, url_prefix="/info")
@@ -20,3 +23,39 @@ def get_service_types():
 @bp.route("/images/<path:filename>")
 def serve_image(filename):
     return send_from_directory("images", filename)
+
+
+@bp.route("/salon/<int:id>")
+def get_salon_info(id):
+    salon = db.session.get(Salon, id)
+
+    if salon is None:
+        return {"error": "Salon not found"}, 404
+
+    data = {
+        "id": salon.id,
+        "image_paths": salon.image_paths or [],
+        "name": salon.name,
+        "phone": salon.phone,
+        "type": salon.type,
+        "address": f"{salon.address.street_name} {salon.address.street_number} {salon.address.postcode} {salon.address.city}",
+        "services": [
+            {
+                "id": s.id,
+                "name": s.name,
+                "description": s.description,
+                "cost": s.cost,
+                "time": s.time,
+            } for s in salon.services
+        ],
+        "personel": [
+            {
+                "id": sp.id,
+                "name": sp.user.name,
+                "surname": sp.user.surname,
+                "offers": [{"service_id": o.service_id} for o in sp.offers],
+            } for sp in salon.personel
+        ]
+    }
+
+    return Response(json.dumps(data, ensure_ascii=False, indent=2), mimetype='application/json')

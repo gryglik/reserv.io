@@ -99,10 +99,10 @@ CREATE TABLE IF NOT EXISTS public.salon
 (
     id              bigint NOT NULL GENERATED ALWAYS AS IDENTITY,
     name            text NOT NULL,
+    image_paths     JSON,  
     type            text NOT NULL,
     description     text NOT NULL,
     phone           text NOT NULL,
-    foundation_date date NOT NULL,
     owner_id        bigint NOT NULL,
     address_id      bigint NOT NULL,
 
@@ -126,10 +126,10 @@ CREATE TABLE IF NOT EXISTS public.service
     description     text NOT NULL,
     cost            text NOT NULL,
     "time"          text NOT NULL,
-    foundation_date date NOT NULL,
+
     service_type_id bigint NOT NULL,
     salon_id        bigint NOT NULL,
-    station_id      bigint NOT NULL,
+    station_id      bigint,
 
     PRIMARY KEY (id)
 );
