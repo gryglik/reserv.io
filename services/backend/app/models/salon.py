@@ -9,6 +9,7 @@ if TYPE_CHECKING:
     from .owner import Owner
     from .address import Address
     from .service import Service
+    from .specialist import Specialist
 
 
 class Salon(db.Model):
@@ -28,4 +29,5 @@ class Salon(db.Model):
     address: Mapped["Address"] = db.relationship("Address")
 
     services: Mapped[List["Service"]] = db.relationship("Service", back_populates="salon")
-    # personel
+
+    personel: Mapped[List["Specialist"]] = db.relationship("Specialist", back_populates="salon")
