@@ -99,10 +99,10 @@ CREATE TABLE IF NOT EXISTS public.salon
 (
     id              bigint NOT NULL GENERATED ALWAYS AS IDENTITY,
     name            text NOT NULL,
+    image_paths     text[],  
     type            text NOT NULL,
     description     text NOT NULL,
     phone           text NOT NULL,
-    foundation_date date NOT NULL,
     owner_id        bigint NOT NULL,
     address_id      bigint NOT NULL,
 
