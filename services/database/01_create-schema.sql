@@ -51,7 +51,7 @@ CREATE TABLE IF NOT EXISTS public.appointment
 CREATE TABLE IF NOT EXISTS public.timeslot
 (
     id              bigint NOT NULL GENERATED ALWAYS AS IDENTITY,
-    name            text NOT NULL,
+    -- name            text NOT NULL,
     start_hour      timestamp with time zone NOT NULL DEFAULT now(),
     end_hour        timestamp with time zone NOT NULL,
     appointment_id  bigint NOT NULL,
@@ -260,12 +260,12 @@ ALTER TABLE IF EXISTS public.appointment
     NOT VALID;
 
 
-ALTER TABLE IF EXISTS public.timeslot
-    ADD FOREIGN KEY (appointment_id)
-    REFERENCES public.appointment (id) MATCH SIMPLE
-    ON UPDATE NO ACTION
-    ON DELETE NO ACTION
-    NOT VALID;
+-- ALTER TABLE IF EXISTS public.timeslot
+--     ADD FOREIGN KEY (appointment_id)
+--     REFERENCES public.appointment (id) MATCH SIMPLE
+--     ON UPDATE NO ACTION
+--     ON DELETE NO ACTION
+--     NOT VALID;
 
 
 ALTER TABLE IF EXISTS public.availability
