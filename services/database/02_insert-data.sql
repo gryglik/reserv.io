@@ -1,12 +1,35 @@
 -- Active: 1747319992060@@127.0.0.1@5432@BD2-DB
 BEGIN;
-INSERT INTO service_type (name, image_path) VALUES ('Fryzjer', 'fryzjer.jpg');
-INSERT INTO service_type (name, image_path) VALUES ('Barber', 'barber.jpg');
-INSERT INTO service_type (name, image_path) VALUES ('Paznokcie', 'paznokcie.jpg');
-INSERT INTO service_type (name, image_path) VALUES ('Brwi i rzęsy', 'brwi-rzesy.jpg');
-INSERT INTO service_type (name, image_path) VALUES ('Salon kosmetyczny', 'salon.jpg');
-INSERT INTO service_type (name, image_path) VALUES ('Masaż', 'masaz.jpg');
-INSERT INTO service_type (name, image_path) VALUES ('Inne', 'inne.jpg');
+
+INSERT INTO images DEFAULT VALUES RETURNING id; 
+INSERT INTO image (path, images_id) VALUES ('fryzjer.jpg', 1);
+
+INSERT INTO images DEFAULT VALUES RETURNING id;
+INSERT INTO image (path, images_id) VALUES ('barber.jpg', 2);
+
+INSERT INTO images DEFAULT VALUES RETURNING id; 
+INSERT INTO image (path, images_id) VALUES ('paznokcie.jpg', 3);
+
+INSERT INTO images DEFAULT VALUES RETURNING id;  
+INSERT INTO image (path, images_id) VALUES ('brwi-rzesy.jpg', 4);
+
+INSERT INTO images DEFAULT VALUES RETURNING id;
+INSERT INTO image (path, images_id) VALUES ('salon.jpg', 5);
+
+INSERT INTO images DEFAULT VALUES RETURNING id; 
+INSERT INTO image (path, images_id) VALUES ('masaz.jpg', 6);
+
+INSERT INTO images DEFAULT VALUES RETURNING id; 
+INSERT INTO image (path, images_id) VALUES ('inne.jpg', 7);
+
+INSERT INTO service_type (name, images_id) VALUES
+('Fryzjer', 1),
+('Barber', 2),
+('Paznokcie', 3),
+('Brwi i rzęsy', 4),
+('Salon kosmetyczny', 5),
+('Masaż', 6),
+('Inne', 7);
 
 INSERT INTO "user"(name, surname, phone, email) VALUES ('testname', 'testsurname', 'testphone', 'test@email.com');
 
@@ -18,8 +41,8 @@ INSERT INTO "owner" (user_id) VALUES (1);
 
 INSERT INTO "address" (street_name, street_number, postcode, city, country) VALUES('Kwiatowa', '12A', '00-001', 'Warszawa', 'Polska');
 
-INSERT INTO "salon" (name, image_paths, type, description, phone, owner_id, address_id) VALUES
-('Wolę kręcone', '["wole_krecone.jpg"]', 'fryzjer', 'Specjalizuję się w strzyżeniu oraz dbaniu o włosy kręcone', '+48 123 456 789', 1, 1);
+INSERT INTO "salon" (name, images_id, type, description, phone, owner_id, address_id) VALUES
+('Wolę kręcone', 1, 'fryzjer', 'Specjalizuję się w strzyżeniu oraz dbaniu o włosy kręcone', '+48 123 456 789', 1, 1);
 
 INSERT INTO "service" (name, description, cost, "time", service_type_id, salon_id) VALUES
 ('Strzyżenie damskie Włosy do linii łopatek', 'Mycie/pielęgnacja dobrana do rodzaju włosów/strzyżenie/stylizacja', 190, '1g', 1, 1),

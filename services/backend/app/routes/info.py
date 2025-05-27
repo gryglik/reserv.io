@@ -14,7 +14,7 @@ def get_service_types():
     return jsonify([
         {
             "name": t.name,
-            "image_url": url_for("info.serve_image", filename=t.image_path, _external=True)
+            "image_url": url_for("info.serve_image", filename=t.images.images[0].path, _external=True)
         }
         for t in types
     ])
@@ -34,7 +34,8 @@ def get_salon_info(id):
 
     data = {
         "id": salon.id,
-        "image_paths": salon.image_paths or [],
+        "image_paths": [url_for("info.serve_image", filename=image.path, _external=True)
+                        for image in salon.images.images],
         "name": salon.name,
         "phone": salon.phone,
         "type": salon.type,
