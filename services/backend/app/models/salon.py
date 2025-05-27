@@ -10,6 +10,7 @@ if TYPE_CHECKING:
     from .address import Address
     from .service import Service
     from .specialist import Specialist
+    from .images import Images
 
 
 class Salon(db.Model):
@@ -17,10 +18,12 @@ class Salon(db.Model):
 
     id: Mapped[int] = mapped_column(primary_key=True, autoincrement=True)
     name: Mapped[str] = mapped_column(Text, nullable=False)
-    image_paths: Mapped[List[str]] = mapped_column(MutableList.as_mutable(JSON), nullable=True)  # TODO: make image path table
     type: Mapped[str] = mapped_column(Text, nullable=False)
     description: Mapped[str] = mapped_column(Text, nullable=False)
     phone: Mapped[str] = mapped_column(Text, nullable=False)
+
+    images_id: Mapped[int] = mapped_column(db.ForeignKey("images.id"), nullable=False)
+    images: Mapped["Images"] = db.relationship("Images", foreign_keys=[images_id])
 
     owner_id: Mapped[int] = mapped_column(db.ForeignKey("owner.id"))
     owner: Mapped["Owner"] = db.relationship("Owner", back_populates="salons")
