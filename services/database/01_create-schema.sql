@@ -38,7 +38,7 @@ CREATE TABLE IF NOT EXISTS public.appointment
     id              bigint NOT NULL GENERATED ALWAYS AS IDENTITY,
     status          text NOT NULL,
     deposit_status  text NOT NULL,
-    review_id       bigint NOT NULL,
+    review_id       bigint,
     client_id       bigint NOT NULL,
     timeslot_id     bigint NOT NULL,
     specialist_id   bigint NOT NULL,
