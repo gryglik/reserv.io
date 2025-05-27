@@ -47,7 +47,7 @@ def test_specialist_insert(app):  # noqa: F811
         address=address
     )
 
-    specialist = Specialist(user=user, salon=salon)
+    specialist = Specialist(user=user, salon=salon, images=folder)
 
     with app.app_context():
         db.session.add(user)
@@ -57,3 +57,4 @@ def test_specialist_insert(app):  # noqa: F811
 
         assert specialist.user.id is not None
         assert specialist.user.name == "John"
+        assert specialist.images.images[0].path == "fryzjer.jpg"

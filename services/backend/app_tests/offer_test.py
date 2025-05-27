@@ -77,7 +77,7 @@ def test_owner_insert(app):  # noqa: F811
         salon=salon
     )
 
-    specialist = Specialist(user=u_specialist, salon=salon)
+    specialist = Specialist(user=u_specialist, salon=salon, images=folder)
 
     offer = Offer(specialist=specialist, service=service1)
 

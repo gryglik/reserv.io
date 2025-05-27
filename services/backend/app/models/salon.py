@@ -2,8 +2,6 @@ from ..db import db
 from sqlalchemy.orm import Mapped, mapped_column
 from sqlalchemy import Text
 from typing import List, TYPE_CHECKING
-from sqlalchemy.ext.mutable import MutableList
-from sqlalchemy import JSON
 
 if TYPE_CHECKING:
     from .owner import Owner
