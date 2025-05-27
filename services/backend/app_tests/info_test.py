@@ -1,15 +1,22 @@
 import pytest  # noqa: F401
 from .app_test import client, app  # noqa: F401
 from backend.app.models.service_type import ServiceType
+from backend.app.models.image import Image
+from backend.app.models.images import Images
 from backend.app.db import db
 
 
 def test_get_service_types(client, app):  # noqa: F811
+    image1 = Image(path="haircut.jpg")
+    images1 = Images(images=[image1])
+    image2 = Image(path="massage.jpg")
+    images2 = Images(images=[image2])
+
     with app.app_context():
         db.session.query(ServiceType).delete()
 
-        service1 = ServiceType(name="Haircut", image_path="haircut.jpg")
-        service2 = ServiceType(name="Massage", image_path="massage.jpg")
+        service1 = ServiceType(name="Haircut", images=images1)
+        service2 = ServiceType(name="Massage", images=images2)
         db.session.add_all([service1, service2])
         db.session.commit()
 

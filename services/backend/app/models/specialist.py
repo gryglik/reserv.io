@@ -5,6 +5,7 @@ from typing import TYPE_CHECKING, List
 if TYPE_CHECKING:
     from .user import User
     from .offer import Offer
+    from .images import Images
 
 
 class Specialist(db.Model):
@@ -19,5 +20,8 @@ class Specialist(db.Model):
 
     # TODO: appointment
     # TODO: availabilty
-    # TODO: photo
+
+    images_id: Mapped[int] = mapped_column(db.ForeignKey("images.id"), nullable=False)
+    images: Mapped["Images"] = db.relationship("Images", foreign_keys=[images_id])
+
     offers: Mapped[List["Offer"]] = relationship("Offer", back_populates="specialist", cascade="all, delete-orphan")

@@ -7,6 +7,8 @@ from backend.app.models.user import User
 from backend.app.models.owner import Owner
 from backend.app.models.salon import Salon
 from backend.app.models.address import Address
+from backend.app.models.image import Image
+from backend.app.models.images import Images
 
 from backend.app.db import db
 
@@ -39,17 +41,22 @@ def test_owner_insert(app):  # noqa: F811
 
     owner = Owner(user=u_owner)
 
+    folder = Images()
+    image = Image(path="fryzjer.jpg")
+    image2 = Image(path="barber.jpg")
+    folder.images.append(image)
+    folder.images.append(image2)
+
     salon = Salon(
         id=None,
         name="Wolę kręcone",
-        image_paths=["wole_krecone.jpg"],
+        images=folder,
         type="fryzjer",
         description="Specjalizuję się w strzyżeniu oraz dbaniu o włosy kręcone",
         phone="+48 123 456 789",
         owner=owner,
         address=address
     )
-
     service1 = Service(
         id=None,
         name="Strzyżenie damskie Włosy do linii łopatek",
@@ -70,7 +77,7 @@ def test_owner_insert(app):  # noqa: F811
         salon=salon
     )
 
-    specialist = Specialist(user=u_specialist, salon=salon)
+    specialist = Specialist(user=u_specialist, salon=salon, images=folder)
 
     offer = Offer(specialist=specialist, service=service1)
 
