@@ -97,7 +97,7 @@ CREATE TABLE IF NOT EXISTS public."user"
     id              bigint NOT NULL GENERATED ALWAYS AS IDENTITY,
     name            text NOT NULL,
     surname         text NOT NULL,
-    phone           text,
+    phone           text NOT NULL UNIQUE,
     email           text NOT NULL UNIQUE,
     permissions_id  bigint,
 
