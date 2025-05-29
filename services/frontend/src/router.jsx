@@ -1,4 +1,5 @@
 import RootLayout from "./layouts/RootLayout"
+import BizLayout from "./layouts/BizLayout"
 import ErrorPage from "./pages/ErrorPage"
 import HomePage from "./pages/HomePage/HomePage"
 import DashboardPage from "./pages/DashboardPage/DashboardPage"
@@ -6,6 +7,8 @@ import SearchPage from "./pages/SearchPage/SearchPage"
 import AuthenticationPage from "./pages/AuthenticationPage/AuthenticationPage"
 import BusinessPage from "./pages/BusinessPage/BusinessPage"
 import BusinessBookPage from "./pages/BusinessBookPage/BusinessBookPage"
+import BizHomePage from "./pages/BizHomePage/BizHomePage"
+
 
 import { createBrowserRouter } from "react-router-dom"
 import { action as authenticationAction } from "./pages/AuthenticationPage/AuthenticationPage"
@@ -38,6 +41,13 @@ export function prepareRouter() {
             errorElement: <ErrorPage />,
             element: <AuthenticationPage />,
             action: authenticationAction
+        },
+        {
+            path: '/biz',
+            element: <BizLayout />,
+            children: [
+                { index: true, element: <BizHomePage /> },
+            ]
         }
     ])
 }
