@@ -4,7 +4,8 @@
         "logIn": "log in",
         "search": "search",
         "dashboard": "dashboard",
-        "signUp": "sign up"
+        "signUp": "sign up",
+        "mybusinesses": "my businesses"
     },
     "footer": {
         "allRightsReserved": "All rights reserved",

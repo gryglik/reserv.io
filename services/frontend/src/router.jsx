@@ -8,7 +8,7 @@ import AuthenticationPage from "./pages/AuthenticationPage/AuthenticationPage"
 import BusinessPage from "./pages/BusinessPage/BusinessPage"
 import BusinessBookPage from "./pages/BusinessBookPage/BusinessBookPage"
 import BizHomePage from "./pages/BizHomePage/BizHomePage"
-
+import BizMyBusinesses from "./pages/BizMyBusinesses/BizMyBusinesses"
 
 import { createBrowserRouter } from "react-router-dom"
 import { action as authenticationAction } from "./pages/AuthenticationPage/AuthenticationPage"
@@ -47,6 +47,7 @@ export function prepareRouter() {
             element: <BizLayout />,
             children: [
                 { index: true, element: <BizHomePage /> },
+                { path: "mybusinesses", element: <BizMyBusinesses /> }
             ]
         }
     ])

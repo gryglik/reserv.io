@@ -18,6 +18,7 @@ export default function BizNavigation() {
         <div className={classes.divOfLinks}>
             <LanguageSwitcher />
             <NavigationLink path="/biz" end>{t("navigation.home")}</NavigationLink>
+            <NavigationLink path="/biz/mybusinesses" end>{t("navigation.mybusinesses")}</NavigationLink>
             <LogInButton >{t("navigation.logIn")}</LogInButton>
             <SignUpButton >{t("navigation.signUp")}</SignUpButton>
         </div>
