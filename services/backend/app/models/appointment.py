@@ -2,7 +2,7 @@ from typing import Optional
 
 from ..db import db
 
-from sqlalchemy.orm import Mapped, mapped_column
+from sqlalchemy.orm import Mapped, mapped_column, relationship
 from sqlalchemy import ForeignKey
 from typing import TYPE_CHECKING
 
@@ -20,24 +20,14 @@ class Appointment(db.Model):
     status: Mapped[str] = mapped_column(nullable=False)
     deposit_status: Mapped[str] = mapped_column(nullable=False)
 
-    review_id: Mapped[Optional[int]] = mapped_column(
-        ForeignKey("review.id"), unique=True
-    )
-    review: Mapped[Optional["Review"]] = mapped_column(
-        ForeignKey("review.id"), nullable=True
-    )
+    client_id: Mapped[int] = mapped_column(ForeignKey("client.id"), nullable=False)
+    client: Mapped["Client"] = relationship("Client")
 
-    client_id: Mapped[int] = mapped_column(ForeignKey("client_id"), nullable=False)
-    client: Mapped["Client"] = mapped_column(ForeignKey("client.id"), nullable=False)
+    specialist_id: Mapped[int] = mapped_column(ForeignKey("specialist.id"), nullable=False)
+    specialist: Mapped["Specialist"] = relationship("Specialist")
 
     timeslot_id: Mapped[int] = mapped_column(ForeignKey("timeslot.id"), nullable=False)
-    timeslot: Mapped["Timeslot"] = mapped_column(
-        ForeignKey("timeslot.id"), nullable=False
-    )
-    
-    specialist_id: Mapped[int] = mapped_column(
-        ForeignKey("specialist.id"), nullable=False
-    )
-    specialist: Mapped["Specialist"] = mapped_column(
-        ForeignKey("specialist.id"), nullable=False
-    )
+    timeslot: Mapped["Timeslot"] = relationship("Timeslot", back_populates="appointment")
+
+    review_id: Mapped[Optional[int]] = mapped_column(ForeignKey("review.id"), unique=True, nullable=True)
+    review: Mapped[Optional["Review"]] = relationship("Review", back_populates="appointment")

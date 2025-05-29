@@ -17,7 +17,7 @@ class Timeslot(db.Model):
 
     # Not sure if name is neccesary
     # name: Mapped[str] = mapped_column(nullable=False, unique=True)
-    
+
     start_hourtime: Mapped[str] = mapped_column(nullable=False)
     end_hourtime: Mapped[str] = mapped_column(nullable=False)
 

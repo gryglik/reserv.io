@@ -51,4 +51,6 @@ INSERT INTO "service" (name, description, cost, "time", service_type_id, salon_i
 INSERT INTO "specialist" (user_id, salon_id, images_id) VALUES (1, 1, 1);
 
 INSERT INTO "offer" (specialist_id, service_id) VALUES (1, 1);
+
+INSERT INTO "perrmissions" (manages_appointments, manages_salons, search) VALUES (true, true, true);
 COMMIT;

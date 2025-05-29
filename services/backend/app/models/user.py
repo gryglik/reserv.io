@@ -1,7 +1,6 @@
-
 from ..db import db
 from sqlalchemy.orm import Mapped, mapped_column
-from typing import TYPE_CHECKING, Optional
+from typing import Optional
 
 
 class User(db.Model):
@@ -12,11 +11,12 @@ class User(db.Model):
     surname: Mapped[str] = mapped_column(nullable=False)
     phone: Mapped[str] = mapped_column(unique=True, nullable=True)
     email: Mapped[str] = mapped_column(unique=True, nullable=False)
-    permissions_id: Mapped[Optional[int]] = mapped_column(
-        db.ForeignKey("permissions.id"), nullable=False)
 
-    user_credentials: Mapped["UserCredentials"] = db.relationship(
-        "UserCredentials", back_populates="user")
+    # permissions_id: Mapped[Optional[int]] = mapped_column(db.ForeignKey("permissions.id"), nullable=False)
+    # TODO: Uncomment and update
+    # permissions_id: Mapped[int] = mapped_column(db.ForeignKey("permissions.id"), nullable=False)
+
+    user_credentials: Mapped["UserCredentials"] = db.relationship("UserCredentials", back_populates="user")
 
 
 class UserCredentials(db.Model):
@@ -24,6 +24,6 @@ class UserCredentials(db.Model):
 
     id: Mapped[int] = mapped_column(primary_key=True, autoincrement=True)
     hashed_password: Mapped[str] = mapped_column()
-    user_id: Mapped[int] = mapped_column(db.ForeignKey("user.id"))
 
+    user_id: Mapped[int] = mapped_column(db.ForeignKey("user.id"))
     user: Mapped[User] = db.relationship(back_populates="user_credentials")
