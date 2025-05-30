@@ -8,7 +8,7 @@ from backend.app.db import db
 
 def test_availability_insert(app):
     timeslot = Timeslot(start_hourtime="09:00", end_hourtime="10:00")
-    specialist = Specialist(user_id=2, salon_id=1)
+    specialist = Specialist(user_id=2, salon_id=1, images_id=1)
 
     with app.app_context():
         db.session.add(timeslot)

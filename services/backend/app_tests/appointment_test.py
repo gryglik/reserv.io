@@ -9,7 +9,7 @@ from backend.app.db import db
 
 def test_appointment_insert(app):
     client_obj = Client(user_id=2, address_id=2)
-    specialist = Specialist(user_id=2, salon_id=1)
+    specialist = Specialist(user_id=2, salon_id=1, images_id=1)
     timeslot = Timeslot(start_hourtime="10:00", end_hourtime="11:00")
 
     with app.app_context():
