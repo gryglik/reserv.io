@@ -20,15 +20,16 @@ def test_owner_insert(app):  # noqa: F811
         surname="Doe",
         phone="1234567890",
         email="",
-        # permissions_id=1
+        permissions_id=1
     )
 
     u_specialist = User(
         id=None,
         name="Maria",
         surname="Smert",
-        phone="1234567890",
-        email="maria@wp.pl"
+        phone="1234567891",
+        email="maria@wp.pl",
+        permissions_id=1
     )
 
     address = Address(

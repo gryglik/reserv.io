@@ -12,7 +12,7 @@ def test_client_insert(app):
         surname="Kowalski",
         email="jan.kowalski@example.com",
         phone="123456789",
-        # permissions_id=1,
+        permissions_id=1,
     )
     address = Address(street_name="Kwiatowa", street_number="12A", postcode="00-001", city="Warszawa", country="Polska")
 

@@ -1,6 +1,9 @@
 from ..db import db
 from sqlalchemy.orm import Mapped, mapped_column
-from typing import Optional
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from .permissions import Permissions  # noqa: F401
 
 
 class User(db.Model):
@@ -12,9 +15,8 @@ class User(db.Model):
     phone: Mapped[str] = mapped_column(unique=True, nullable=True)
     email: Mapped[str] = mapped_column(unique=True, nullable=False)
 
-    # permissions_id: Mapped[Optional[int]] = mapped_column(db.ForeignKey("permissions.id"), nullable=False)
-    # TODO: Uncomment and update
-    # permissions_id: Mapped[int] = mapped_column(db.ForeignKey("permissions.id"), nullable=False)
+    permissions_id: Mapped[int] = mapped_column(db.ForeignKey("permissions.id"), nullable=False)
+    permissions: Mapped["Permissions"] = db.relationship("Permissions")
 
     user_credentials: Mapped["UserCredentials"] = db.relationship("UserCredentials", back_populates="user")
 

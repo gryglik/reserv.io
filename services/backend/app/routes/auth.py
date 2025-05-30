@@ -56,6 +56,7 @@ def register():
         surname=surname,
         phone=phone,
         email=email,
+        permissions_id=1,  # Assuming default permissions ID is 1
     )
 
     user_credentials = UserCredentials(

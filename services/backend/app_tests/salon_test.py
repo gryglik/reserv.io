@@ -16,7 +16,7 @@ def test_salon_owner_insert(app):  # noqa: F811
         surname="Doe",
         phone="1234567890",
         email="",
-        # permissions_id=1
+        permissions_id=1
     )
 
     address = Address(

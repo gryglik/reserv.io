@@ -1,6 +1,6 @@
-INSERT INTO user(name, surname, phone, email)
+INSERT INTO user(name, surname, phone, email, permissions_id)
 VALUES
-  ('testname', 'testsurname', 'testphone', 'test@email.com');
+  ('testname', 'testsurname', 'testphone', 'test@email.com', 1);
 
 INSERT INTO user_credentials(user_id, hashed_password)
 VALUES

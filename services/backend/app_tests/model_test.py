@@ -15,7 +15,7 @@ def test_user_insert(app):  # noqa: F811
         surname="Doe",
         phone="1234567890",
         email="",
-        # permissions_id=1
+        permissions_id=1
     )
 
     with app.app_context():
@@ -33,7 +33,7 @@ def test_user_credentials_insert(app):  # noqa: F811
         surname="Doe",
         phone="1234567890",
         email="example@example.com",
-        # permissions_id=1
+        permissions_id=1
     )
 
     user_credentials = UserCredentials(
