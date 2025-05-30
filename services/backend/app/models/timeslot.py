@@ -1,13 +1,6 @@
-from typing import Optional
-
 from ..db import db
 
 from sqlalchemy.orm import Mapped, mapped_column
-from sqlalchemy import ForeignKey
-from typing import TYPE_CHECKING
-
-if TYPE_CHECKING:
-    from .appointment import Appointment
 
 
 class Timeslot(db.Model):
@@ -21,7 +14,9 @@ class Timeslot(db.Model):
     start_hourtime: Mapped[str] = mapped_column(nullable=False)
     end_hourtime: Mapped[str] = mapped_column(nullable=False)
 
-    # I think there shouldnt be a appointment here, lets reuse one timeslot for different specialists, and apointments in different salons
+    # I think there shouldnt be a appointment associated for timeslot
+    # lets reuse one timeslot for different specialists, apointments and salons
+
     # appointment_id: Mapped[Optional[int]] = mapped_column()
     # appointment: Mapped[Optional["Appointment"]] = mapped_column(
     #     ForeignKey("appointment.id"), nullable=True

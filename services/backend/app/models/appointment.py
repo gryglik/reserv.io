@@ -7,10 +7,11 @@ from sqlalchemy import ForeignKey
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
-    from .review import Review
     from .client import Client
     from .timeslot import Timeslot
     from .specialist import Specialist
+    # TODO: after adding review uncomment the code
+    # from .review import Review
 
 
 class Appointment(db.Model):
@@ -27,7 +28,8 @@ class Appointment(db.Model):
     specialist: Mapped["Specialist"] = relationship("Specialist")
 
     timeslot_id: Mapped[int] = mapped_column(ForeignKey("timeslot.id"), nullable=False)
-    timeslot: Mapped["Timeslot"] = relationship("Timeslot", back_populates="appointment")
+    timeslot: Mapped["Timeslot"] = relationship("Timeslot")
 
-    review_id: Mapped[Optional[int]] = mapped_column(ForeignKey("review.id"), unique=True, nullable=True)
-    review: Mapped[Optional["Review"]] = relationship("Review", back_populates="appointment")
+    # TODO: after adding review uncomment the code
+    # review_id: Mapped[Optional[int]] = mapped_column(ForeignKey("review.id"), unique=True, nullable=True)
+    # review: Mapped[Optional["Review"]] = relationship("Review", back_populates="appointment")

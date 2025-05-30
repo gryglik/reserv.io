@@ -1,5 +1,5 @@
 import pytest  # noqa: F401
-from .app_test import app  # noqa: F401
+from .app_test import client, app  # noqa: F401
 from backend.app.models.user import User
 from backend.app.models.address import Address
 from backend.app.models.client import Client
@@ -21,10 +21,10 @@ def test_client_insert(app):
         db.session.add(address)
         db.session.commit()
 
-        client = Client(user_id=user.id, address_id=address.id)
-        db.session.add(client)
+        new_client = Client(user_id=user.id, address_id=address.id)
+        db.session.add(new_client)
         db.session.commit()
 
-        assert client.id is not None
-        assert client.user_id == user.id
-        assert client.address_id == address.id
+        assert new_client.id is not None
+        assert new_client.user_id == user.id
+        assert new_client.address_id == address.id
