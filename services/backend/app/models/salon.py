@@ -15,6 +15,7 @@ class Salon(db.Model):
     __tablename__ = "salon"
 
     id: Mapped[int] = mapped_column(primary_key=True, autoincrement=True)
+
     name: Mapped[str] = mapped_column(Text, nullable=False)
     type: Mapped[str] = mapped_column(Text, nullable=False)
     description: Mapped[str] = mapped_column(Text, nullable=False)
@@ -32,3 +33,6 @@ class Salon(db.Model):
     services: Mapped[List["Service"]] = db.relationship("Service", back_populates="salon")
 
     personel: Mapped[List["Specialist"]] = db.relationship("Specialist", back_populates="salon")
+    image_paths: Mapped[List[str]] = mapped_column(
+        MutableList.as_mutable(JSON), nullable=True
+    )  # TODO: make image path table
