@@ -19,6 +19,7 @@ export default function BizNavigation() {
             <LanguageSwitcher />
             <NavigationLink path="/biz" end>{t("navigation.home")}</NavigationLink>
             <NavigationLink path="/biz/mybusinesses" end>{t("navigation.mybusinesses")}</NavigationLink>
+            <NavigationLink path="/biz/timetable" end>{t("navigation.timetable")}</NavigationLink>
             <LogInButton >{t("navigation.logIn")}</LogInButton>
             <SignUpButton >{t("navigation.signUp")}</SignUpButton>
         </div>
