@@ -1,69 +1,144 @@
-import React, { useState } from 'react';
-import Timetable from '../../components/Timetable/Timetable';
-import styles from './BizTimetable.module.css';
+import { useState, useEffect } from "react";
+import Timetable from "../../components/Timetable/Timetable";
+import styles from "./BizTimetable.module.css";
+
+const salons = [
+  { id: "salon1", name: "Salon Piękności Kraków" },
+  { id: "salon2", name: "Salon Fryzjerski Warszawa" },
+];
+
+const allAppointments = {
+  salon1: [
+    { id: "a1", client: "Anna Kowalska", start: "2025-06-02T09:00:00", end: "2025-06-02T10:30:00", employee: "Marta" },
+    { id: "a2", client: "Jan Nowak", start: "2025-06-03T11:00:00", end: "2025-06-03T12:00:00", employee: "Marta" },
+    { id: "a3", client: "Ewa Zielińska", start: "2025-06-05T14:00:00", end: "2025-06-05T15:00:00", employee: "Tomek" },
+  ],
+  salon2: [
+    { id: "b1", client: "Paweł Wiśniewski", start: "2025-06-02T08:30:00", end: "2025-06-02T09:30:00", employee: "Kasia" },
+    { id: "b2", client: "Magda Kaczmarek", start: "2025-06-04T13:00:00", end: "2025-06-04T14:30:00", employee: "Kasia" },
+    { id: "b3", client: "Tomasz Lis", start: "2025-06-06T10:00:00", end: "2025-06-06T11:00:00", employee: "Łukasz" },
+    { id: "b4", client: "Ewa Zielińska", start: "2025-06-06T09:00:00", end: "2025-06-06T15:00:00", employee: "Tomek" },
+  ],
+};
+
+function getWeekStart(date) {
+  const d = new Date(date);
+  const day = d.getDay();
+  const diff = (day === 0 ? -6 : 1) - day;
+  d.setHours(0, 0, 0, 0);
+  d.setDate(d.getDate() + diff);
+  return d;
+}
+
+function formatDate(date) {
+  return date.toLocaleDateString("pl-PL", { day: "2-digit", month: "2-digit", year: "numeric" });
+}
 
 export default function BizTimetable() {
-    const [appointments, setAppointments] = useState([
-        {
-            id: 1,
-            client: 'Anna',
-            start: '2025-06-02T10:00:00',
-            end: '2025-06-02T11:30:00',
-        }
-    ]);
+  const [selectedSalon, setSelectedSalon] = useState("");
+  const [selectedEmployee, setSelectedEmployee] = useState("");
+  const [weekStart, setWeekStart] = useState(getWeekStart(new Date()));
+  const [appointments, setAppointments] = useState([]);
+  const [employees, setEmployees] = useState([]);
 
-    const [weekStart, setWeekStart] = useState(getStartOfWeek(new Date()));
+  useEffect(() => {
+    if (selectedSalon) {
+      const salonAppointments = allAppointments[selectedSalon] || [];
+      setAppointments(salonAppointments);
 
-    function getStartOfWeek(date) {
-        const d = new Date(date);
-        const day = d.getDay();
-        const diff = d.getDate() - (day === 0 ? 6 : day - 1); // Poniedziałek
-        d.setDate(diff);
-        d.setHours(0, 0, 0, 0);
-        return d;
+      const uniqueEmployees = Array.from(new Set(salonAppointments.map(a => a.employee)));
+      setEmployees(uniqueEmployees);
+      setSelectedEmployee("");
+    } else {
+      setAppointments([]);
+      setEmployees([]);
+      setSelectedEmployee("");
     }
+  }, [selectedSalon]);
 
-    const goToPreviousWeek = () => {
-        const newDate = new Date(weekStart);
-        newDate.setDate(newDate.getDate() - 7);
-        setWeekStart(newDate);
-    };
+  const filteredAppointments = selectedEmployee
+    ? appointments.filter(a => a.employee === selectedEmployee)
+    : [];
 
-    const goToNextWeek = () => {
-        const newDate = new Date(weekStart);
-        newDate.setDate(newDate.getDate() + 7);
-        setWeekStart(newDate);
-    };
+  function changeWeek(delta) {
+    setWeekStart(prev => {
+      const next = new Date(prev);
+      next.setDate(next.getDate() + delta * 7);
+      return getWeekStart(next);
+    });
+  }
 
-    const formatDateRange = (start) => {
-        const end = new Date(start);
-        end.setDate(end.getDate() + 6);
+  const weekEnd = new Date(weekStart);
+  weekEnd.setDate(weekEnd.getDate() + 6);
 
-        const format = (date) =>
-            date.toLocaleDateString('pl-PL', {
-                day: 'numeric',
-                month: 'long',
-                year: 'numeric',
-            });
+  return (
+    <div className={styles.container}>
+      <h1 className={styles.title}>Terminarz salonu</h1>
 
-        return `${format(start)} – ${format(end)}`;
-    };
-
-    return (
-        <div className={styles.container}>
-            <h1>Grafik wizyt</h1>
-
-            <div className={styles.header}>
-                <button onClick={goToPreviousWeek}>← Poprzedni tydzień</button>
-
-                <h2 className={styles.title}>
-                    Tydzień: {formatDateRange(weekStart)}
-                </h2>
-
-                <button onClick={goToNextWeek}>Następny tydzień →</button>
-            </div>
-
-            <Timetable appointments={appointments} weekStart={weekStart} />
+      <div className={styles.controls}>
+        <div className={styles.controlGroup}>
+          <label htmlFor="salon-select" className={styles.label}>Wybierz salon:</label>
+          <select
+            id="salon-select"
+            className={styles.select}
+            value={selectedSalon}
+            onChange={(e) => setSelectedSalon(e.target.value)}
+          >
+            <option value="">-- wybierz salon --</option>
+            {salons.map((salon) => (
+              <option key={salon.id} value={salon.id}>{salon.name}</option>
+            ))}
+          </select>
         </div>
-    );
+
+        <div className={styles.controlGroup}>
+          <label htmlFor="employee-select" className={styles.label}>Wybierz pracownika:</label>
+          <select
+            id="employee-select"
+            className={styles.select}
+            value={selectedEmployee}
+            onChange={(e) => setSelectedEmployee(e.target.value)}
+            disabled={!selectedSalon}
+          >
+            <option value="">-- wybierz pracownika --</option>
+            {employees.map((emp) => (
+              <option key={emp} value={emp}>{emp}</option>
+            ))}
+          </select>
+        </div>
+      </div>
+
+      <div className={styles.buttons}>
+        <button
+          className={styles.button}
+          onClick={() => changeWeek(-1)}
+          disabled={!selectedSalon || !selectedEmployee}
+        >
+          « Poprzedni tydzień
+        </button>
+
+        <span className={styles.weekLabel}>
+          {formatDate(weekStart)} – {formatDate(weekEnd)}
+        </span>
+
+        <button
+          className={styles.button}
+          onClick={() => changeWeek(1)}
+          disabled={!selectedSalon || !selectedEmployee}
+        >
+          Następny tydzień »
+        </button>
+      </div>
+
+      {!selectedSalon ? (
+        <p className={styles.message}>Proszę wybrać salon, aby wyświetlić terminarz.</p>
+      ) : !selectedEmployee ? (
+        <p className={styles.message}>Proszę wybrać pracownika, aby wyświetlić terminarz.</p>
+      ) : (
+        <div className={styles.fullWidthCalendarWrapper}>
+          <Timetable appointments={filteredAppointments} weekStart={weekStart} />
+        </div>
+      )}
+    </div>
+  );
 }

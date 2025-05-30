@@ -10,11 +10,17 @@
 
 .headerCell {
   flex: 1;
-  padding: 6px;
-  border: 1px solid #ddd;
+  padding: 8px 4px;
   text-align: center;
+  border-left: 1px solid #ccc;
   font-weight: bold;
-  background-color: #f5f5f5;
+  font-size: 14px;
+  box-sizing: border-box;
+  height: 60px;
+  line-height: 60px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
 }
 
 .body {
@@ -30,12 +36,19 @@
 
 .hourCell {
   height: 60px;
-  border: 1px solid #ddd;
+  line-height: 60px;
+  border-bottom: 1px solid #eee;
+  text-align: center;
+  padding-right: 0;
+  font-size: 12px;
+  color: #666;
   box-sizing: border-box;
-  text-align: right;
-  padding-right: 6px;
-  font-size: 0.85em;
+  flex-shrink: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
 }
+
 
 .dayColumn {
   flex: 1;
@@ -45,16 +58,26 @@
 
 .appointment {
   position: absolute;
-  left: 4px;
-  right: 4px;
-  background-color: #bee3f8;
-  border: 1px solid #3182ce;
-  border-radius: 4px;
-  font-size: 0.8em;
-  padding: 4px 6px;
+  left: 0;
+  right: 0;
+  padding: 6px 8px;
+  background-color: #5a9bf6;
+  color: white;
+  border-radius: 5px;
   box-sizing: border-box;
+  font-size: 13px;
+  cursor: pointer;
   overflow: hidden;
+  transition: background-color 0.3s ease, box-shadow 0.3s ease;
+  z-index: 1;
 }
+
+.appointment:hover {
+  background-color: #3b7ddd;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+  z-index: 10;
+}
+
 
 .time {
   font-size: 0.75em;

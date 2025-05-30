@@ -5,7 +5,8 @@
         "search": "search",
         "dashboard": "dashboard",
         "signUp": "sign up",
-        "mybusinesses": "my businesses"
+        "mybusinesses": "my businesses",
+        "timetable": "timetable"
     },
     "footer": {
         "allRightsReserved": "All rights reserved",
