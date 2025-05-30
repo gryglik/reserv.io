@@ -1,0 +1,62 @@
+.calendar {
+  display: flex;
+  flex-direction: column;
+  font-family: Arial, sans-serif;
+}
+
+.header {
+  display: flex;
+}
+
+.headerCell {
+  flex: 1;
+  padding: 6px;
+  border: 1px solid #ddd;
+  text-align: center;
+  font-weight: bold;
+  background-color: #f5f5f5;
+}
+
+.body {
+  display: flex;
+  flex-direction: row;
+}
+
+.timeCol {
+  width: 60px;
+  display: flex;
+  flex-direction: column;
+}
+
+.hourCell {
+  height: 60px;
+  border: 1px solid #ddd;
+  box-sizing: border-box;
+  text-align: right;
+  padding-right: 6px;
+  font-size: 0.85em;
+}
+
+.dayColumn {
+  flex: 1;
+  position: relative;
+  border-left: 1px solid #ddd;
+}
+
+.appointment {
+  position: absolute;
+  left: 4px;
+  right: 4px;
+  background-color: #bee3f8;
+  border: 1px solid #3182ce;
+  border-radius: 4px;
+  font-size: 0.8em;
+  padding: 4px 6px;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+.time {
+  font-size: 0.75em;
+  color: #333;
+}
