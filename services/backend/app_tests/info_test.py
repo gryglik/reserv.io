@@ -3,6 +3,10 @@ from .app_test import client, app  # noqa: F401
 from backend.app.models.service_type import ServiceType
 from backend.app.models.image import Image
 from backend.app.models.images import Images
+from backend.app.models.user import User
+from backend.app.models.owner import Owner
+from backend.app.models.salon import Salon
+from backend.app.models.address import Address
 from backend.app.db import db
 
 
