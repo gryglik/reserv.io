@@ -6,11 +6,11 @@ import classes from "./Navigation.module.css"
 import LanguageSwitcher from "../LanguageSwitcher/LanguageSwitcher";
 
 
-function LogInButton({ children }) {
+export function LogInButton({ children }) {
     return (<NavLink className={classes.logInButton} to="/auth?mode=login" >{children}</NavLink>);
 }
 
-function SignUpButton({ children }) {
+export function SignUpButton({ children }) {
     return (<NavLink className={classes.signUpButton} to="/auth?mode=signup">{children}</NavLink>);
 }
 

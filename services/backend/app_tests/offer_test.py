@@ -27,8 +27,9 @@ def test_owner_insert(app):  # noqa: F811
         id=None,
         name="Maria",
         surname="Smert",
-        phone="1234567890",
-        email="maria@wp.pl"
+        phone="1234567891",
+        email="maria@wp.pl",
+        permissions_id=1
     )
 
     address = Address(

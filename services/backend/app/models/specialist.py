@@ -18,9 +18,6 @@ class Specialist(db.Model):
     salon_id: Mapped[int] = mapped_column(db.ForeignKey("salon.id"), nullable=False)
     salon = relationship("Salon", back_populates="personel")
 
-    # TODO: appointment
-    # TODO: availabilty
-
     images_id: Mapped[int] = mapped_column(db.ForeignKey("images.id"), nullable=False)
     images: Mapped["Images"] = db.relationship("Images", foreign_keys=[images_id])
 

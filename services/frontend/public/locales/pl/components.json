@@ -4,7 +4,9 @@
         "logIn": "Zaloguj się",
         "search": "Szukaj",
         "dashboard": "Panel",
-        "signUp": "Zarejestruj się"
+        "signUp": "Zarejestruj się",
+        "mybusinesses": "Moje biznesy",
+        "timetable": "Terminarz"
     },
     "footer": {
         "allRightsReserved": "Wszelkie prawa zastrzeżone",
