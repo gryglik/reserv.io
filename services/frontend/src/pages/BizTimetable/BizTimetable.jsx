@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import Timetable from "../../components/Timetable/Timetable";
-import styles from "./BizTimetable.module.css";
+import classes from "./BizTimetable.module.css";
 
 const salons = [
   { id: "salon1", name: "Salon Piękności Kraków" },
@@ -72,15 +72,15 @@ export default function BizTimetable() {
   weekEnd.setDate(weekEnd.getDate() + 6);
 
   return (
-    <div className={styles.container}>
-      <h1 className={styles.title}>Terminarz salonu</h1>
+    <div className={classes.container}>
+      <h1 className={classes.title}>Terminarz salonu</h1>
 
-      <div className={styles.controls}>
-        <div className={styles.controlGroup}>
-          <label htmlFor="salon-select" className={styles.label}>Wybierz salon:</label>
+      <div className={classes.controls}>
+        <div className={classes.controlGroup}>
+          <label htmlFor="salon-select" className={classes.label}>Wybierz salon:</label>
           <select
             id="salon-select"
-            className={styles.select}
+            className={classes.select}
             value={selectedSalon}
             onChange={(e) => setSelectedSalon(e.target.value)}
           >
@@ -91,11 +91,11 @@ export default function BizTimetable() {
           </select>
         </div>
 
-        <div className={styles.controlGroup}>
-          <label htmlFor="employee-select" className={styles.label}>Wybierz pracownika:</label>
+        <div className={classes.controlGroup}>
+          <label htmlFor="employee-select" className={classes.label}>Wybierz pracownika:</label>
           <select
             id="employee-select"
-            className={styles.select}
+            className={classes.select}
             value={selectedEmployee}
             onChange={(e) => setSelectedEmployee(e.target.value)}
             disabled={!selectedSalon}
@@ -108,21 +108,21 @@ export default function BizTimetable() {
         </div>
       </div>
 
-      <div className={styles.buttons}>
+      <div className={classes.buttons}>
         <button
-          className={styles.button}
+          className={classes.button}
           onClick={() => changeWeek(-1)}
           disabled={!selectedSalon || !selectedEmployee}
         >
           « Poprzedni tydzień
         </button>
 
-        <span className={styles.weekLabel}>
+        <span className={classes.weekLabel}>
           {formatDate(weekStart)} – {formatDate(weekEnd)}
         </span>
 
         <button
-          className={styles.button}
+          className={classes.button}
           onClick={() => changeWeek(1)}
           disabled={!selectedSalon || !selectedEmployee}
         >
@@ -131,11 +131,11 @@ export default function BizTimetable() {
       </div>
 
       {!selectedSalon ? (
-        <p className={styles.message}>Proszę wybrać salon, aby wyświetlić terminarz.</p>
+        <p className={classes.message}>Proszę wybrać salon, aby wyświetlić terminarz.</p>
       ) : !selectedEmployee ? (
-        <p className={styles.message}>Proszę wybrać pracownika, aby wyświetlić terminarz.</p>
+        <p className={classes.message}>Proszę wybrać pracownika, aby wyświetlić terminarz.</p>
       ) : (
-        <div className={styles.fullWidthCalendarWrapper}>
+        <div className={classes.fullWidthCalendarWrapper}>
           <Timetable appointments={filteredAppointments} weekStart={weekStart} />
         </div>
       )}
