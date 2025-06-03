@@ -1,0 +1,93 @@
+.linkWrapper {
+  text-decoration: none;
+  color: inherit;
+  display: block;
+}
+
+.linkWrapper:hover {
+  text-decoration: none;
+  color: inherit;
+}
+
+.tile {
+  display: flex;
+  border: 1px solid #ddd;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  background: white;
+  height: 400px;
+}
+
+.imageSection {
+  flex: 1;
+  max-width: 300px;
+  overflow: hidden;
+}
+
+.image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.infoSection {
+  flex: 2;
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.title {
+  font-size: 1.5rem;
+  margin: 0 0 0.5rem;
+}
+
+.address {
+  font-size: 1rem;
+  color: #666;
+  margin-bottom: 1rem;
+}
+
+.tabs {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.tabButton {
+  background: none;
+  border: none;
+  padding: 0.5rem 1rem;
+  cursor: pointer;
+  font-weight: bold;
+  border-bottom: 2px solid transparent;
+  transition: all 0.3s ease;
+}
+
+.tabButton:hover {
+  border-bottom: 2px solid #ccc;
+}
+
+.active {
+  border-bottom: 2px solid #000;
+}
+
+.tabContent {
+  overflow-y: auto;
+  flex-grow: 1;
+  padding-right: 0.5rem;
+}
+
+.tabContent ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.serviceItem,
+.personItem {
+  margin-bottom: 1rem;
+  line-height: 1.4;
+}
