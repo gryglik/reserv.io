@@ -72,3 +72,12 @@ button:hover.dark {
     color: var(--light-button-color);
     background-color: var(--light-button-background);
 }
+
+.ant-btn-primary {
+    color: var(--light-button-color);
+    background-color: var(--light-button-background);
+}
+
+.ant-btn-primary:hover {
+    background-color: var(--light-button-background-hover) !important;
+}
