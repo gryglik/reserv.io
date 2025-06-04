@@ -32,5 +32,7 @@ services:
     entrypoint: ["sh", "./entrypoint.sh"]
     ports:
       - 8001:3000
+    volumes:
+      - ./services/frontend:/salonique/app
 volumes:
   db-data:
