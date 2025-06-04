@@ -3,9 +3,6 @@
     --text-color: rgb(48, 48, 48);
     --lighter-text-color: #777777;
 
-    --border: 1px solid rgb(58, 58, 58);
-    --border-radius: 10px;
-
     --first-layer-color: #C4C4C4;
     --second-layer-color: #E2E5E6;
     --third-layer-color: #F8FAFC;
@@ -35,9 +32,16 @@
     --dark-button-background-hover: rgb(56, 56, 56); */
 
     --accent-color: rgb(58, 58, 208);
+
+    --xs-margin: 5px;
     --margin: 10px;
+
+    --border: 1px solid rgb(58, 58, 58);
+    --border-radius: 10px;
+
     --padding: 10px;
     --xs-padding: 5px;
+
     --gap: 10px;
 }
 
@@ -75,6 +79,23 @@ button {
     cursor: pointer;
 }
 
+input
+{
+    min-width: 150px;
+
+    margin: var(--xs-margin);
+
+    padding: var(--xs-padding);
+
+    border: none;
+    background-color: transparent;
+    color: var(--text-color);
+}
+
+input:focus {
+    outline: none;
+}
+
 button.primary {
     background-color: var(--first-color);
 }
@@ -90,7 +111,6 @@ button:hover.primary {
 button:hover.dark {
     background-color: var(--dark-button-background-hover);
 }
-
 
 
 .dark {

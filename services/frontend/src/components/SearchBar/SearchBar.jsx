@@ -11,7 +11,7 @@ function SearchBar({ className }) {
             <input type="text" placeholder={"what?"}></input>
             <input type="text" placeholder={"where?"}></input>
             <input type="date" placeholder={"when?"}></input>
-            <button type="submit">Search</button>
+            <button className="primary" type="submit">Search</button>
         </form>
     );
 }
