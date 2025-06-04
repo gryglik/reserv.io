@@ -8,7 +8,7 @@ export default function SearchPanel() {
     return (
         <div className={classes.searchPanel}>
             <ImageView className images={[noImage, noImage, noImage]} fade />
-            <div className={classes.foreground}>
+            <div className={classes.searchBar}>
                 <SearchBar/>
             </div>
         </div>

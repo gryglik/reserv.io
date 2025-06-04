@@ -7,15 +7,6 @@ function SearchBar({ className }) {
         console.log("submitted")
     }
 
-    // return (
-    //     <form onSubmit={handleSubmit} className={classes.searchBar + " " + className}>
-    //         <input type="text" placeholder={"what?"}></input>
-    //         <input type="text" placeholder={"where?"}></input>
-    //         <input type="date" placeholder={"when?"}></input>
-    //         <button type="submit">Search</button>
-    //     </form>
-    // );
-
     return (
         <Form name="horizontal_login" layout="inline">
             <Form.Item name="search">
