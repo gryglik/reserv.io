@@ -5,5 +5,5 @@ __pycache__
 
 instance
 
-kamil_stuff
 .vscode/settings.json
+restart-db-and-backend.sh
