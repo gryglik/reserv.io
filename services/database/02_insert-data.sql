@@ -31,7 +31,7 @@ INSERT INTO service_type (name, images_id) VALUES
 ('Masaż', 6),
 ('Inne', 7);
 
-INSERT INTO "permissions" (manages_appointments, manages_salons, search) VALUES (true, true, true);
+INSERT INTO "permissions" (manages_appointments, manages_salon, search) VALUES (true, true, true);
 
 INSERT INTO "user" (name, surname, phone, email, permissions_id) VALUES
     ('testname', 'testsurname', 'testphone', 'test@email.com', 1),
@@ -44,8 +44,8 @@ INSERT INTO "owner" (user_id) VALUES (1);
 
 INSERT INTO "address" (street_name, street_number, postcode, city, country) VALUES('Kwiatowa', '12A', '00-001', 'Warszawa', 'Polska');
 
-INSERT INTO "salon" (name, image_paths, type, description, phone, owner_id, address_id) VALUES
-('Wolę kręcone', '["wole_krecone.jpg"]', 'fryzjer', 'Specjalizuję się w strzyżeniu oraz dbaniu o włosy kręcone', '+48 223 456 789', 1, 1);
+INSERT INTO "salon" (name, type, description, phone, owner_id, address_id, images_id) VALUES
+('Wolę kręcone', 'fryzjer', 'Specjalizuję się w strzyżeniu oraz dbaniu o włosy kręcone', '+48 223 456 789', 1, 1, 1);
 
 INSERT INTO "service" (name, description, cost, "time", service_type_id, salon_id) VALUES
 ('Strzyżenie damskie Włosy do linii łopatek', 'Mycie/pielęgnacja dobrana do rodzaju włosów/strzyżenie/stylizacja', 190, '1g', 1, 1),
