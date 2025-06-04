@@ -39,8 +39,9 @@
     --border: 1px solid rgb(58, 58, 58);
     --border-radius: 10px;
 
-    --padding: 10px;
     --xs-padding: 5px;
+    --padding: 10px;
+    --xl-padding: 20px;
 
     --gap: 10px;
 }
@@ -74,7 +75,7 @@ button {
     border-radius: var(--border-radius);
 
     padding: 7px;
-    background-color: var(--second-color);
+    background-color: transparent;
 
     cursor: pointer;
 }

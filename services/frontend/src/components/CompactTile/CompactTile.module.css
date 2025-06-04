@@ -1,6 +1,7 @@
 .compactTile {
-    background-color: var(--second-layer-color);
+    background-color: transparent;
     border: none;
+    border-radius: var(--border-radius);
     height: 200px;
     width: 200px;
     min-width: 200px;
@@ -29,9 +30,6 @@
 }
 
 .compactTile:hover {
-    transform: translateY(-5px);
+    /* transform: translateY(-5px); */
     box-shadow: var(--hover-shadow);
-
-
-
 }

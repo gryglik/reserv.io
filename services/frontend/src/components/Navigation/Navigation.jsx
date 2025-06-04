@@ -28,10 +28,10 @@ export default function Navigation() {
             <NavigationLink path="/" end>{t("navigation.home")}</NavigationLink>
             <NavigationLink path="/search">{t("navigation.search")}</NavigationLink>
             <NavigationLink path="/dashboard">{t("navigation.dashboard")}</NavigationLink>
-            <NavLink path="/auth?mode=signup">
+            <NavLink to="/auth?mode=signup">
                 <button>{t("navigation.signUp")}</button>
             </NavLink>
-            <NavLink path="/auth?mode=login" >
+            <NavLink to="/auth?mode=login" >
                 <button className="primary" >{t("navigation.logIn")}</button>
             </NavLink>
         </div>

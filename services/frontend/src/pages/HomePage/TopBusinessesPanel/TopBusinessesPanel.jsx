@@ -10,7 +10,7 @@ export default function TopBusinessesPanel() {
         fetchTopBusinesses, [undefined, undefined, undefined]);
 
     return (
-        <div>
+        <div className={classes.topBusinessesPanel}>
             <h1>Top Businesses</h1>
             <div className={classes.businessesGrid}>
                 {businesses.map((business, index) => (
