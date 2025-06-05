@@ -2,8 +2,6 @@ from ..db import db
 from sqlalchemy.orm import Mapped, mapped_column
 from sqlalchemy import Text
 from typing import List, TYPE_CHECKING
-from sqlalchemy.ext.mutable import MutableList
-from sqlalchemy.dialects.postgresql import JSON
 
 
 if TYPE_CHECKING:
@@ -36,6 +34,3 @@ class Salon(db.Model):
     services: Mapped[List["Service"]] = db.relationship("Service", back_populates="salon")
 
     personel: Mapped[List["Specialist"]] = db.relationship("Specialist", back_populates="salon")
-    image_paths: Mapped[List[str]] = mapped_column(
-        MutableList.as_mutable(JSON), nullable=True
-    )  # TODO: make image path table

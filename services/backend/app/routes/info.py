@@ -1,6 +1,7 @@
 from flask import Blueprint, jsonify, url_for, send_from_directory, Response
 from ..models.service_type import ServiceType
 from ..models.salon import Salon
+from ..serializers.salon_seralizer import SalonSerializer
 import json
 
 from ..db import db
@@ -32,32 +33,7 @@ def get_salon_info(id):
     if salon is None:
         return {"error": "Salon not found"}, 404
 
-    data = {
-        "id": salon.id,
-        "image_paths": [url_for("info.serve_image", filename=image.path, _external=True)
-                        for image in salon.images.images],
-        "name": salon.name,
-        "phone": salon.phone,
-        "type": salon.type,
-        "address": f"{salon.address.street_name} {salon.address.street_number} {salon.address.postcode} {salon.address.city}",
-        "services": [
-            {
-                "id": s.id,
-                "name": s.name,
-                "description": s.description,
-                "cost": s.cost,
-                "time": s.time,
-            } for s in salon.services
-        ],
-        "personel": [
-            {
-                "id": sp.id,
-                "name": sp.user.name,
-                "surname": sp.user.surname,
-                "offers": [{"service_id": o.service_id} for o in sp.offers],
-            } for sp in salon.personel
-        ]
-    }
+    data = SalonSerializer.serialize(salon)
 
     return Response(json.dumps(data, ensure_ascii=False, indent=2), mimetype='application/json')
 
@@ -72,32 +48,7 @@ def get_salons_by_owner(owner_id):
     result = []
 
     for salon in salons:
-        data = {
-            "id": salon.id,
-            "image_paths": [url_for("info.serve_image", filename=image.path, _external=True)
-                            for image in salon.images.images],
-            "name": salon.name,
-            "phone": salon.phone,
-            "type": salon.type,
-            "address": f"{salon.address.street_name} {salon.address.street_number} {salon.address.postcode} {salon.address.city}",
-            "services": [
-                {
-                    "id": s.id,
-                    "name": s.name,
-                    "description": s.description,
-                    "cost": s.cost,
-                    "time": s.time,
-                } for s in salon.services
-            ],
-            "personel": [
-                {
-                    "id": sp.id,
-                    "name": sp.user.name,
-                    "surname": sp.user.surname,
-                    "offers": [{"service_id": o.service_id} for o in sp.offers],
-                } for sp in salon.personel
-            ]
-        }
+        data = SalonSerializer.serialize(salon)
         result.append(data)
 
     return Response(json.dumps(result, ensure_ascii=False, indent=2), mimetype='application/json')
