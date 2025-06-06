@@ -1,13 +1,13 @@
 from flask import Blueprint
 
 from ..db import db
-from ..models import Specialist, Timeslot, Appointment, Availability, Offer
+from ..models import Specialist, Timeslot, Appointment, Availability, Offer, Client
 from datetime import datetime, timedelta
 
 bp = Blueprint("schedule", __name__, url_prefix="/schedule")
 
 
-@bp.route("/salon/<int:salon_id>/service/<int:service_id>", methods=["GET"])
+@bp.route("/get-timeslots/salon/<int:salon_id>/service/<int:service_id>", methods=["GET"])
 def get_timeslots_for_service(salon_id, service_id):
     staff = (
         db.session.query(Specialist)
@@ -49,7 +49,10 @@ def get_timeslots_for_service(salon_id, service_id):
     return response_data
 
 
-@bp.route("/specialist/<int:specialist_id>/start-date/<string:start_date>/end-date/<string:end_date>", methods=["GET"])
+@bp.route(
+    "/get-timeslots/specialist/<int:specialist_id>/start-date/<string:start_date>/end-date/<string:end_date>",
+    methods=["GET"],
+)
 def get_timeslots_for_specialist(specialist_id: int, start_date: str, end_date: str):
     """
     ISO 8601 format for date strings
@@ -91,3 +94,40 @@ def get_timeslots_for_specialist(specialist_id: int, start_date: str, end_date: 
         )
 
     return availability
+
+
+@bp.route(
+    "/make-appointment/specialist/<int:specialist_id>/user/<int:user_id>/start-time/<string:start_time>/end-time/<string:end_time>",
+    methods=["POST"],
+)
+def make_appointment(specialist_id, user_id, start_time, end_time):
+    """
+    Create an appointment for a specialist.
+    """
+    timeslot_id = (
+        db.session.query(Timeslot.id)
+        .filter(
+            Timeslot.start_time == start_time,
+            Timeslot.end_time == end_time,
+        )
+        .first()
+    )
+
+    if not timeslot_id:
+        return "Timeslot not found", 404
+
+    client_id = db.session.query(Client.id).filter(Client.user_id == user_id).first()
+    if not client_id:
+        return "Client not found", 404
+
+    appointment = Appointment(
+        status="to_be_realized",
+        deposit_status="not_paid",
+        client_id=client_id,
+        specialist_id=specialist_id,
+        timeslot_id=timeslot_id,
+    )
+    db.session.add(appointment)
+    db.session.commit()
+
+    return "Appointment created successfully", 201
