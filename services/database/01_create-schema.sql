@@ -136,7 +136,7 @@ CREATE TABLE IF NOT EXISTS public.permissions
 (
     id                      bigint NOT NULL GENERATED ALWAYS AS IDENTITY,
     manages_appointments    boolean NOT NULL,
-    manages_salons          boolean NOT NULL,
+    manages_salon           boolean NOT NULL,
     search                  boolean NOT NULL,
 
     PRIMARY KEY (id)

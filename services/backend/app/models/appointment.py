@@ -1,5 +1,3 @@
-from typing import Optional
-
 from ..db import db
 
 from sqlalchemy.orm import Mapped, mapped_column, relationship
@@ -10,6 +8,7 @@ if TYPE_CHECKING:
     from .client import Client
     from .timeslot import Timeslot
     from .specialist import Specialist
+
     # TODO: after adding review uncomment the code
     # from .review import Review
 
@@ -18,7 +17,7 @@ class Appointment(db.Model):
     __tablename__ = "appointment"
 
     id: Mapped[int] = mapped_column(primary_key=True, autoincrement=True)
-    status: Mapped[str] = mapped_column(nullable=False)
+    status: Mapped[str] = mapped_column(nullable=False)  # Lets do "realized", "cancelled", "confirmed", "pending"
     deposit_status: Mapped[str] = mapped_column(nullable=False)
 
     client_id: Mapped[int] = mapped_column(ForeignKey("client.id"), nullable=False)

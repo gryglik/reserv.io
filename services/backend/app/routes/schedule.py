@@ -1,0 +1,93 @@
+from flask import Blueprint
+
+from ..db import db
+from ..models import Specialist, Timeslot, Appointment, Availability, Offer
+from datetime import datetime, timedelta
+
+bp = Blueprint("schedule", __name__, url_prefix="/schedule")
+
+
+@bp.route("/salon/<int:salon_id>/service/<int:service_id>", methods=["GET"])
+def get_timeslots_for_service(salon_id, service_id):
+    staff = (
+        db.session.query(Specialist)
+        .join(Offer, Specialist.id == Offer.specialist_id)
+        .filter(Specialist.salon_id == salon_id, Offer.service_id == service_id)
+        .all()
+    )
+    if not staff:
+        return "No specialists found for this salon or service", 404
+
+    response_data = []
+    for s in staff:
+        booked_timeslot_ids = (
+            db.session.query(Appointment.timeslot_id)
+            .filter(Appointment.specialist_id == s.id, Appointment.status != "cancelled")
+            .all()
+        )
+        available_timeslots = (
+            db.session.query(Timeslot)
+            .join(Availability, Timeslot.id == Availability.timeslot_id)
+            .filter(Availability.specialist_id == s.id, ~Timeslot.id.in_(booked_timeslot_ids))
+            .all()
+        )
+
+        response_data.append(
+            {
+                "specialist_id": s.id,
+                "timeslots": [
+                    {
+                        "id": timeslot.id,
+                        "start_time": timeslot.start_time.isoformat(),
+                        "end_time": timeslot.end_time.isoformat(),
+                    }
+                    for timeslot in available_timeslots
+                ],
+            }
+        )
+
+    return response_data
+
+
+@bp.route("/specialist/<int:specialist_id>/start-date/<string:start_date>/end-date/<string:end_date>", methods=["GET"])
+def get_timeslots_for_specialist(specialist_id: int, start_date: str, end_date: str):
+    """
+    ISO 8601 format for date strings
+    """
+    booked_timeslots = (
+        db.session.query(Appointment.timeslot_id)
+        .filter(
+            Appointment.specialist_id == specialist_id,
+            Appointment.status != "cancelled",
+        )
+        .all()
+    )
+
+    start_date = datetime.strptime(start_date, "%Y-%m-%d")
+    end_date = datetime.strptime(end_date, "%Y-%m-%d")
+    specialist_timeslots = (
+        db.session.query(Timeslot)
+        .join(Availability, Timeslot.id == Availability.timeslot_id)
+        .filter(Availability.specialist_id == specialist_id)
+    )
+
+    availability = []
+    for date in (start_date + timedelta(days=i) for i in range((end_date - start_date).days + 1)):
+        open_timeslots = specialist_timeslots.filter(Timeslot.id.notin_(booked_timeslots))
+        slots = []
+        for timeslot in open_timeslots:
+            slots.append(
+                {
+                    "start_hour": timeslot.start_time.isoformat(),
+                    "end_hour": timeslot.end_time.isoformat(),
+                }
+            )
+
+        availability.append(
+            {
+                "date": date.date().isoformat(),
+                "slots": slots,
+            }
+        )
+
+    return availability
