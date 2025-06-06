@@ -38,10 +38,12 @@ CREATE TABLE IF NOT EXISTS public.appointment
     id              bigint NOT NULL GENERATED ALWAYS AS IDENTITY,
     status          text NOT NULL,
     deposit_status  text NOT NULL,
+    date            DATE NOT NULL DEFAULT now(),
     review_id       bigint,
     client_id       bigint NOT NULL,
     timeslot_id     bigint NOT NULL,
     specialist_id   bigint NOT NULL,
+    service_id      bigint NOT NULL,
 
     PRIMARY KEY (id),
     UNIQUE (review_id),
@@ -97,8 +99,8 @@ CREATE TABLE IF NOT EXISTS public."user"
     id              bigint NOT NULL GENERATED ALWAYS AS IDENTITY,
     name            text NOT NULL,
     surname         text NOT NULL,
-    phone           text NOT NULL UNIQUE,
-    email           text NOT NULL UNIQUE,
+    phone           text NOT NULL,
+    email           text NOT NULL,
     permissions_id  bigint,
 
     PRIMARY KEY (id)
@@ -135,9 +137,10 @@ CREATE TABLE IF NOT EXISTS public.salon
 CREATE TABLE IF NOT EXISTS public.permissions
 (
     id                      bigint NOT NULL GENERATED ALWAYS AS IDENTITY,
-    manages_appointments    boolean NOT NULL,
-    manages_salon           boolean NOT NULL,
-    search                  boolean NOT NULL,
+    salon_management        boolean NOT NULL,
+    availability_management boolean NOT NULL,
+    booking                 boolean NOT NULL,
+    searching               boolean NOT NULL,
 
     PRIMARY KEY (id)
 );
@@ -402,6 +405,13 @@ ALTER TABLE IF EXISTS public.offer
 
 
 ALTER TABLE IF EXISTS public.offer
+    ADD FOREIGN KEY (service_id)
+    REFERENCES public.service (id) MATCH SIMPLE
+    ON UPDATE NO ACTION
+    ON DELETE NO ACTION
+    NOT VALID;
+
+ALTER TABLE IF EXISTS public.appointment
     ADD FOREIGN KEY (service_id)
     REFERENCES public.service (id) MATCH SIMPLE
     ON UPDATE NO ACTION

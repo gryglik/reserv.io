@@ -6,6 +6,7 @@ class Permissions(db.Model):
     __tablename__ = "permissions"
 
     id: Mapped[int] = mapped_column(primary_key=True, autoincrement=True)
-    search: Mapped[bool] = mapped_column("search")
-    manages_salon: Mapped[bool] = mapped_column("manages_salon")
-    manages_appointments: Mapped[bool] = mapped_column("manages_appointments")
+    salon_managment: Mapped[bool] = mapped_column("salon_management")
+    availability_management: Mapped[bool] = mapped_column("availability_management")
+    booking: Mapped[bool] = mapped_column("booking")
+    searching: Mapped[bool] = mapped_column("searching")
