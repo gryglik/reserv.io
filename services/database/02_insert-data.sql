@@ -117,6 +117,7 @@ INSERT INTO "specialist" (user_id, salon_id, images_id) VALUES
     (7, 2, 2),
     (8, 2, 2);
 
+
 -- Offered services
 INSERT INTO "offer" (specialist_id, service_id) VALUES 
     -- Salon 1
@@ -127,6 +128,7 @@ INSERT INTO "offer" (specialist_id, service_id) VALUES
     (4, 3), (4, 4), (4, 5), (4, 6),
     (5, 7),
     (6, 5), (6, 8);
+
 
 -- Timeslots
 INSERT INTO "timeslot" (id, start_hourtime, end_hourtime) VALUES
@@ -162,6 +164,7 @@ INSERT INTO "timeslot" (id, start_hourtime, end_hourtime) VALUES
     (27, '12:00', '14:00'),
     (28, '14:00', '16:00');
 
+
 -- Availability
 INSERT INTO "availability" (specialist_id, timeslot_id) VALUES
     -- Salon 1
@@ -179,4 +182,22 @@ INSERT INTO "availability" (specialist_id, timeslot_id) VALUES
     -- Specialist 6 30 minute slots from 8:00 to 16:00 (mustache or hair with machine)
     (6, 1), (6, 2), (6, 3), (6, 4), (6, 5), (6, 6), (6, 7), (6, 8),
     (6, 9), (6, 10), (6, 11), (6, 12), (6, 13), (6, 14), (6, 15), (6, 16);
+
+-- Reviews
+-- TODO: Add reviews
+
+
+-- Appointments
+-- TODO: Add review id
+INSERT INTO "appointment" (status, deposit_status, date, client_id, specialist_id, service_id, timeslot_id) VALUES
+    -- Client 1 appointments
+    ('confirmed', 'paid', '2025-01-01', 1, 1, 1, 17), -- Damskie włosy długie: strzyżenie
+    ('pending', 'not_paid', '2025-01-01', 1, 2, 2, 25), -- Damskie włosy długie: strzyżenie i stylizacja
+    ('cancelled', 'not_paid', '2025-01-01', 1, 3, 1, 18), -- Damskie włosy długie: strzyżenie
+    -- Client 2 appointments
+    ('confirmed', 'paid', '2025-01-01', 2, 4, 4, 26), -- Strzyżenie włosów
+    ('pending', 'not_paid', '2025-01-01', 2, 5, 4, 1), -- Strzyżenie brody
+    ('cancelled', 'not_paid', '2025-01-01', 2, 6, 5, 2); -- Strzyżenie wąsów
+
+
 COMMIT;

@@ -8,6 +8,7 @@ if TYPE_CHECKING:
     from .client import Client
     from .timeslot import Timeslot
     from .specialist import Specialist
+    from .service import Service
 
     # TODO: after adding review uncomment the code
     # from .review import Review
@@ -19,12 +20,16 @@ class Appointment(db.Model):
     id: Mapped[int] = mapped_column(primary_key=True, autoincrement=True)
     status: Mapped[str] = mapped_column(nullable=False)  # Lets do "realized", "cancelled", "confirmed", "pending"
     deposit_status: Mapped[str] = mapped_column(nullable=False)
+    date: Mapped[str] = mapped_column(nullable=False)
 
     client_id: Mapped[int] = mapped_column(ForeignKey("client.id"), nullable=False)
     client: Mapped["Client"] = relationship("Client")
 
     specialist_id: Mapped[int] = mapped_column(ForeignKey("specialist.id"), nullable=False)
     specialist: Mapped["Specialist"] = relationship("Specialist")
+
+    service_id: Mapped[int] = mapped_column(ForeignKey("service.id"), nullable=False)
+    service: Mapped["Service"] = relationship("Service")
 
     timeslot_id: Mapped[int] = mapped_column(ForeignKey("timeslot.id"), nullable=False)
     timeslot: Mapped["Timeslot"] = relationship("Timeslot")
