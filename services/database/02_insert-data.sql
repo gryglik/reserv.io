@@ -35,9 +35,9 @@ INSERT INTO service_type (name, images_id) VALUES
 
 
 -- Permission dictionary
-INSERT INTO "permissions" (salon_managment, availibility_managment, booking, searching) VALUES 
-    (true, true, true, true);   -- Owner permissions
-    (false, true, true, true);  -- Specialist permissions
+INSERT INTO "permissions" (salon_management, availability_management, booking, searching) VALUES 
+    (true, true, true, true),   -- Owner permissions
+    (false, true, true, true),  -- Specialist permissions
     (false, false, true, true); -- Client permissions
 
 
@@ -79,11 +79,11 @@ INSERT INTO "address" (street_name, street_number, postcode, city, country) VALU
     ('Kwiatowa', '12A', '00-001', 'Warszawa', 'Polska'), 
     ('Słoneczna', '34', '00-002', 'Warszawa', 'Polska'),
     ('Leśna', '56B', '00-003', 'Warszawa', 'Polska'),
-    ('Wiosenna', '78C', '00-004', 'Warszawa', 'Polska'),
+    ('Wiosenna', '78C', '00-004', 'Warszawa', 'Polska');
 
 
 -- Clients
-INSERT INTO "clients" (user_id, address_id) VALUES (9, 1), (10, 2);
+INSERT INTO "client" (user_id, address_id) VALUES (9, 1), (10, 2);
 
 
 -- Salons
@@ -96,7 +96,7 @@ INSERT INTO "salon" (name, type, description, phone, owner_id, address_id, image
 INSERT INTO "service" (name, description, cost, "time", service_type_id, salon_id) VALUES
     -- Services for salon 1
     ('Strzyżenie damskie Włosy do linii łopatek', 'Mycie/pielęgnacja dobrana do rodzaju włosów/strzyżenie/stylizacja', 190, '1g', 1, 1),
-    ('Strzyżenie damskie Włosy do linii brody', 'Mycie/pielęgnacja dobrana do rodzaju włosów/strzyżenie/stylizacja', 150, '1g', 1, 1);
+    ('Strzyżenie damskie Włosy do linii brody', 'Mycie/pielęgnacja dobrana do rodzaju włosów/strzyżenie/stylizacja', 150, '1g', 1, 1),
     -- Services for salon 2
     ('Strzyżenie włosów', 'Brak opisu', 120, '1g', 2, 2),
     ('Strzyżenie brody', 'Brak opisu', 100, '1g', 2, 2),
@@ -126,6 +126,6 @@ INSERT INTO "offer" (specialist_id, service_id) VALUES
     -- Salon 2
     (4, 3), (4, 4), (4, 5), (4, 6),
     (5, 7),
-    (5, 8),
+    (5, 8);
 
 COMMIT;
