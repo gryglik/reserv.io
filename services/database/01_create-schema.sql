@@ -38,10 +38,12 @@ CREATE TABLE IF NOT EXISTS public.appointment
     id              bigint NOT NULL GENERATED ALWAYS AS IDENTITY,
     status          text NOT NULL,
     deposit_status  text NOT NULL,
+    date            DATE NOT NULL DEFAULT now(),
     review_id       bigint,
     client_id       bigint NOT NULL,
     timeslot_id     bigint NOT NULL,
     specialist_id   bigint NOT NULL,
+    service_id      bigint NOT NULL,
 
     PRIMARY KEY (id),
     UNIQUE (review_id),
@@ -403,6 +405,13 @@ ALTER TABLE IF EXISTS public.offer
 
 
 ALTER TABLE IF EXISTS public.offer
+    ADD FOREIGN KEY (service_id)
+    REFERENCES public.service (id) MATCH SIMPLE
+    ON UPDATE NO ACTION
+    ON DELETE NO ACTION
+    NOT VALID;
+
+ALTER TABLE IF EXISTS public.appointment
     ADD FOREIGN KEY (service_id)
     REFERENCES public.service (id) MATCH SIMPLE
     ON UPDATE NO ACTION
