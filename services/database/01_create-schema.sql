@@ -135,9 +135,10 @@ CREATE TABLE IF NOT EXISTS public.salon
 CREATE TABLE IF NOT EXISTS public.permissions
 (
     id                      bigint NOT NULL GENERATED ALWAYS AS IDENTITY,
-    manages_appointments    boolean NOT NULL,
-    manages_salon           boolean NOT NULL,
-    search                  boolean NOT NULL,
+    salon_management        boolean NOT NULL,
+    availability_management boolean NOT NULL,
+    booking                 boolean NOT NULL,
+    searching               boolean NOT NULL,
 
     PRIMARY KEY (id)
 );
