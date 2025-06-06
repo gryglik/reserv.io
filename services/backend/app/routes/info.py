@@ -21,12 +21,12 @@ def get_service_types():
     ])
 
 
-@bp.route("/images/<path:filename>")
+@bp.route("/images/<path:filename>", methods=["GET"])
 def serve_image(filename):
     return send_from_directory("images", filename)
 
 
-@bp.route("/salon/<int:id>")
+@bp.route("/salon/<int:id>", methods=["GET"])
 def get_salon_info(id):
     salon = db.session.get(Salon, id)
 
@@ -38,9 +38,9 @@ def get_salon_info(id):
     return Response(json.dumps(data, ensure_ascii=False, indent=2), mimetype='application/json')
 
 
-@bp.route("/owner/<int:owner_id>/salons")
-def get_salons_by_owner(owner_id):
-    salons = db.session.query(Salon).filter_by(owner_id=owner_id).all()
+@bp.route("/owner/<int:id>/salons", methods=["GET"])
+def get_salons_by_owner(id):
+    salons = db.session.query(Salon).filter_by(owner_id=id).all()
 
     if not salons:
         return {"error": "No salons found for this owner"}, 404

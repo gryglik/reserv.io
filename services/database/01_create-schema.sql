@@ -132,6 +132,7 @@ CREATE TABLE IF NOT EXISTS public.salon
     UNIQUE (images_id)
 );
 
+
 CREATE TABLE IF NOT EXISTS public.permissions
 (
     id                      bigint NOT NULL GENERATED ALWAYS AS IDENTITY,
