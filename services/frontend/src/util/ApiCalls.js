@@ -112,3 +112,25 @@ export async function sendSignUpRequest(signUpData) {
         headers: { "Content-Type": "application/json" }
     });
 }
+
+export async function fetchAvailabilityForWeek(businessId, personnelId, weekStartDate) {
+    console.log("fetchAvailabilityForWeek", businessId, personnelId, weekStartDate);
+    return new Promise((resolve) => {
+        setTimeout(() => {
+            resolve({
+                businessId,
+                personnelId,
+                weekStartDate,
+                availability: [
+                    { date: new Date(), slots: ["09:00", "10:00", "11:00"] },
+                    { date: new Date(Date.now() + 24 * 60 * 60 * 1000), slots: ["09:00", "10:00", "11:00"] },
+                    { date: new Date(Date.now() + 2 * 24 * 60 * 60 * 1000), slots: ["09:00", "10:00", "11:00"] },
+                    { date: new Date(Date.now() + 3 * 24 * 60 * 60 * 1000), slots: ["09:00", "10:00", "11:00"] },
+                    { date: new Date(Date.now() + 4 * 24 * 60 * 60 * 1000), slots: ["09:00", "10:00", "11:00"] },
+                    { date: new Date(Date.now() + 5 * 24 * 60 * 60 * 1000), slots: ["09:00", "10:00", "11:00"] },
+                    { date: new Date(Date.now() + 6 * 24 * 60 * 60 * 1000), slots: ["09:00", "10:00", "11:00"] }
+                ]
+            });
+        }, 1000);
+    });
+}

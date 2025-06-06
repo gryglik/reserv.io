@@ -1,4 +1,19 @@
+.bookingForm {
+    height: 400px;
+    width: 400px;
+
+
+}
+
 .selected {
     background-color: var(--accent-color);
     color: var(--accent-text-color);
+}
+
+.dayButton {
+    width: 50px;
+    height: 80px;
+    border: var(--border);
+    border-radius: var(--border-radius);
+    margin-left: var(--margin);
 }

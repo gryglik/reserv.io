@@ -1,8 +1,11 @@
 import { useSearchParams, useParams } from "react-router-dom";
 import BookingForm from "../../components/BookingForm/BookingForm";
+import BookingContextProvider from "../../../store/BookingContextProvider";
 
 export default function BusinessBookPage() {
-    return <BookingForm />;
+    return <BookingContextProvider>
+        <BookingForm />
+    </BookingContextProvider>
     // const { businessId } = useParams();
     // const [searchParams, setSearchParams] = useSearchParams();
 

@@ -1,10 +1,13 @@
+import React, { createContext, useState } from 'react';
 
 export const BookingContext = createContext({
 
-    selectedServiceId: null,
-    selectedPersonnelId: null,
-    selectedDate: null,
-    selectedTime: null,
+    selectedValues: {
+        serviceId: undefined,
+        personnelId: undefined,
+        date: undefined,
+        time: undefined
+    },
 
     dateSelected: () => { },
     timeSelected: () => { },
@@ -12,32 +15,44 @@ export const BookingContext = createContext({
 });
 
 export default function BookingContextProvider({ children }) {
-    const [selectedServiceId, setSelectedServiceId] = useState(null);
-    const [selectedPersonnelId, setSelectedPersonnelId] = useState(null);
-    const [selectedDate, setSelectedDate] = useState(null);
-    const [selectedTime, setSelectedTime] = useState(null);
+    const [selectedValues, setSelectedValues] = useState({
+        serviceId: undefined,
+        personnelId: undefined,
+        date: undefined,
+        time: undefined
+    });
 
-    function dateSelected(date) {
-        setSelectedDate(date);
+    function handleDateSelected(date) {
+        setSelectedValues((prevValues) => ({
+            ...prevValues,
+            date: date,
+            time: undefined,
+        }));
     }
 
-    function timeSelected(time) {
-        setSelectedTime(time);
+    function handleTimeSelected(time) {
+        setSelectedValues((prevValues) => ({
+            ...prevValues,
+            time: time
+        }));
     }
 
-    function serviceSelected(serviceId, personnelId) {
-        setSelectedPersonnelId(personnelId);
-        setSelectedServiceId(serviceId);
+    function handleServiceSelected(serviceId, personnelId) {
+        setSelectedValues((prevValues) => ({
+            serviceId: serviceId,
+            personnelId: personnelId,
+            date: undefined,
+            time: undefined
+        }));
     }
+
+
 
     const contextValue = {
-        selectedServiceId,
-        selectedPersonnelId,
-        selectedDate,
-        selectedTime,
-        dateSelected,
-        timeSelected,
-        serviceSelected
+        selectedValues,
+        handleDateSelected,
+        handleTimeSelected,
+        handleServiceSelected
     };
 
     return <BookingContext.Provider value={contextValue} >
