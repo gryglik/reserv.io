@@ -78,14 +78,14 @@ def get_timeslots_for_specialist(specialist_id: int, start_date: str, end_date: 
         for timeslot in open_timeslots:
             slots.append(
                 {
-                    "start_hour": timeslot.start_time.isoformat(),
-                    "end_hour": timeslot.end_time.isoformat(),
+                    "start_hour": timeslot.start_hourtime,
+                    "end_hour": timeslot.end_hourtime
                 }
             )
 
         availability.append(
             {
-                "date": date.date().isoformat(),
+                "date": date.isoformat(),
                 "slots": slots,
             }
         )

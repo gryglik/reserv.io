@@ -95,13 +95,13 @@ INSERT INTO "salon" (name, type, description, phone, owner_id, address_id, image
 -- Services 
 INSERT INTO "service" (name, description, cost, "time", service_type_id, salon_id) VALUES
     -- Services for salon 1
-    ('Strzyżenie damskie Włosy do linii łopatek', 'Mycie/pielęgnacja dobrana do rodzaju włosów/strzyżenie/stylizacja', 190, '1g', 1, 1),
-    ('Strzyżenie damskie Włosy do linii brody', 'Mycie/pielęgnacja dobrana do rodzaju włosów/strzyżenie/stylizacja', 150, '1g', 1, 1),
+    ('Damskie włosy długie: strzyżenie', 'Mycie włosów i strzyżenie', 150, '1h', 1, 1),
+    ('Damskie włosy długie: strzyżenie i stylizacja', 'Mycie włosów, strzyżenie i stylizacja', 250, '1.5h', 1, 1),
     -- Services for salon 2
-    ('Strzyżenie włosów', 'Brak opisu', 120, '1g', 2, 2),
-    ('Strzyżenie brody', 'Brak opisu', 100, '1g', 2, 2),
+    ('Strzyżenie włosów', 'Brak opisu', 120, '1h', 2, 2),
+    ('Strzyżenie brody', 'Brak opisu', 100, '1h', 2, 2),
     ('Strzyżenie wąsów', 'Brak opisu', 50, '30m', 2, 2),
-    ('Strzyżenie pakiet: włosy + broda + wąs', 'Brak opisu', 100, '1g', 2, 2),
+    ('Strzyżenie pakiet: włosy + broda + wąs', 'Brak opisu', 100, '1.5h', 2, 2),
     ('Stylizacja', 'Brak opisu', 50, '30m', 2, 2),
     ('Golenie maszynką', 'Brak opisu', 30, '30m', 2, 2);
 
@@ -120,12 +120,63 @@ INSERT INTO "specialist" (user_id, salon_id, images_id) VALUES
 -- Offered services
 INSERT INTO "offer" (specialist_id, service_id) VALUES 
     -- Salon 1
-    (1, 1), (1, 2),
-    (2, 1), (2, 2),
+    (1, 1),
+    (2, 2),
     (3, 1), (3, 2),
     -- Salon 2
     (4, 3), (4, 4), (4, 5), (4, 6),
     (5, 7),
-    (5, 8);
+    (6, 5), (6, 8);
 
+-- Timeslots
+INSERT INTO "timeslot" (id, start_hourtime, end_hourtime) VALUES
+    -- 30 minute timeslots 
+    (1, '8:00', '8:30'),
+    (2, '8:30', '9:00'),
+    (3, '9:00', '9:30'),
+    (4, '9:30', '10:00'),
+    (5, '10:00', '10:30'),
+    (6, '10:30', '11:00'),
+    (7, '11:00', '11:30'),
+    (8, '11:30', '12:00'),
+    (9, '12:00', '12:30'),
+    (10, '12:30', '13:00'),
+    (11, '13:00', '13:30'),
+    (12, '13:30', '14:00'),
+    (13, '14:00', '14:30'),
+    (14, '14:30', '15:00'),
+    (15, '15:00', '15:30'),
+    (16, '15:30', '16:00'),
+    -- 1 hour timeslots
+    (17, '8:00', '9:00'),
+    (18, '9:00', '10:00'),
+    (19, '10:00', '11:00'),
+    (20, '11:00', '12:00'),
+    (21, '12:00', '13:00'),
+    (22, '13:00', '14:00'),
+    (23, '14:00', '15:00'),
+    (24, '15:00', '16:00'),
+    -- 2 hour timeslots
+    (25, '8:00', '10:00'),
+    (26, '10:00', '12:00'),
+    (27, '12:00', '14:00'),
+    (28, '14:00', '16:00');
+
+-- Availability
+INSERT INTO "availability" (specialist_id, timeslot_id) VALUES
+    -- Salon 1
+    -- Specialist 1 1 hours slots from 8:00 to 16:00
+    (1, 17), (1, 18), (1, 19), (1, 20), (1, 21), (1, 22), (1, 23), (1, 24),
+    -- Specialist 2&3 2 hours slots from 8:00 to 16:00
+    (2, 25), (2, 26), (2, 27), (2, 28), 
+    (3, 25), (3, 26), (3, 27), (3, 28),
+    -- Salon 2
+    -- Specialist 4 2 hour slots from 8:00 to 16:00 (haircut, beard or pack of all)
+    (4, 25), (4, 26), (4, 27), (4, 28),
+    -- Specialist 5 30 minute slots from 8:00 to 16:00 (stylizing)
+    (5, 1), (5, 2), (5, 3), (5, 4), (5, 5), (5, 6), (5, 7), (5, 8),
+    (5, 9), (5, 10), (5, 11), (5, 12), (5, 13), (5, 14), (5, 15), (5, 16),
+    -- Specialist 6 30 minute slots from 8:00 to 16:00 (mustache or hair with machine)
+    (6, 1), (6, 2), (6, 3), (6, 4), (6, 5), (6, 6), (6, 7), (6, 8),
+    (6, 9), (6, 10), (6, 11), (6, 12), (6, 13), (6, 14), (6, 15), (6, 16);
 COMMIT;
