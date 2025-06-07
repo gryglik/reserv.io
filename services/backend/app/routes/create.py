@@ -10,10 +10,10 @@ bp = Blueprint("create", __name__, url_prefix="/create")
 
 
 @bp.route("/salon", methods=["POST"])
-def login():
+def create_salon():
     request_data = request.get_json()
     name = request_data.get("name")
-    type = request_data.get("type")
+    stype = request_data.get("type")
     description = request_data.get("description")
     street_name = request_data.get("street_name")
     street_number = request_data.get("street_number")
@@ -25,7 +25,7 @@ def login():
     if user_id is None:
         return "You are not logged in", 401
 
-    if not name or not type or not description or not street_number or not postcode or not city or not country:
+    if not name or not stype or not description or not street_number or not postcode or not city or not country:
         return "Missing required fields", 400
 
     user = db.session.query(User).filter(User.id == session["user_id"]).one_or_none()
