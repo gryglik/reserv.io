@@ -190,3 +190,16 @@ export async function fetchAvailabilityForWeek(businessId, personnelId, weekStar
         }, 1000);
     });
 }
+
+export async function sendBookingRequest(personnelId, businessId, serviceId, date, time) {
+    console.log("sendBookingRequest", personnelId, businessId, serviceId, date, time);
+    return new Promise((resolve) => {
+        setTimeout(() => {
+            resolve(new Response(JSON.stringify({ success: true }), {
+                status: StatusCodes.OK,
+                headers: { "Content-Type": "application/json" }
+            }));
+        }, 2000);
+    });
+
+}

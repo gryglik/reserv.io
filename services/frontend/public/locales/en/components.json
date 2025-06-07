@@ -30,5 +30,10 @@
     "businessTile":{
         "informationTab": "Information",
         "servicesTab": "Services"
+    },
+    "bookingForm":{
+        "selectService": "Select Service",
+        "selectDate": "Select Date",
+        "selectTime": "Select Time"
     }
 }
