@@ -30,7 +30,7 @@ def login():
 
     user = db.session.query(User).filter(User.id == session["user_id"]).one_or_none()
     if user is None:
-        return "You are not logged in", 400
+        return "Your user is not registered ", 401
 
     owner = db.session.query(Owner).filter(Owner.user == user).one_or_none()
     if owner is None:

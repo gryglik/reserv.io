@@ -71,7 +71,7 @@ def test_get_salon_info(client, app):  # noqa: F811
         assert salon.id is not None
         assert salon.owner.user.surname == "Doe"
 
-    response = client.get('/info/salon/1')
+    response = client.get('/info/salon/2')
 
     assert response.status_code == 200
     data = response.get_json()
@@ -83,7 +83,7 @@ def test_get_salon_info(client, app):  # noqa: F811
 
 
 def test_get_salon_nonexesitent_salon(client, app):  # noqa: F811
-    response = client.get('/info/salon/1')
+    response = client.get('/info/salon/2')
 
     assert response.status_code == 404
 
