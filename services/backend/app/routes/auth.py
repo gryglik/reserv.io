@@ -88,3 +88,14 @@ def register(choice):
     db.session.commit()
 
     return "User registered successfully", 201
+
+
+@bp.route("/logout", methods=["POST"])
+def logout():
+    user_id = session.get("user_id")
+
+    if not user_id:
+        return "Already logged out", 400
+
+    session.pop("user_id", None)
+    return "Logged out successfully", 200

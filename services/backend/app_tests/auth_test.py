@@ -147,3 +147,31 @@ def test_register_missing_fields(client):     # noqa: F811
 
     assert response.status_code == 400
     assert response.data == b"Missing required fields"
+
+
+def test_logout_successful(client):     # noqa: F811
+    response = client.post('/auth/login', json={
+        "email": "test@email.com",
+        "password": "testpass"
+    })
+
+    assert response.status_code == 200
+
+    response = client.post('/auth/logout')
+    assert response.status_code == 200
+
+    response = client.get('user/details')
+    assert response.status_code == 401
+
+
+def test_already_logged_out(client):     # noqa: F811
+    response = client.post('/auth/login', json={
+        "email": "test@email.com",
+        "password": "testpass"
+    })
+
+    assert response.status_code == 200
+
+    response = client.post('/auth/logout')
+    response = client.post('/auth/logout')
+    assert response.status_code == 400

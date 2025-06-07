@@ -43,12 +43,14 @@ Domyślnie: `False`
   - [POST /auth/register/specialist]
   - [POST /auth/register/client] ? with default address
   - [POST /auth/login](#post-login)
+  - [POST /auth/logout](#post-logout)
 
 - [Endpoints](#endpoints)
   - [GET /info/types](#get-types)
   - [GET /info/salon/id](#get-salon)
   - [GET /info/owner/id/salons](#get-owner-salons)
   - [POST /create/salon](#post-create-salon)
+  - [GET /user/details](#get-user-details)
 
 ---
 
@@ -83,6 +85,19 @@ Domyślnie: `False`
   "password": "securePassword"
 }
 ```
+### 🔐 POST `/auth/logout`
+<a id="post-logout"></a>
+
+**Opis:** 
+Wylogowuje aktualnie zalogowanego użytkownika, usuwając `user_id` z sesji.
+
+
+- **200 OK**  
+  Zwraca wiadomość potwierdzającą pomyślne wylogowanie:  
+Logged out successfully
+
+- **400 Bad Request**  
+Jeśli użytkownik nie jest zalogowany (brak `user_id` w sesji), zwraca komunikat:  Already logged out
 
 ## Endpointy
 
@@ -200,7 +215,7 @@ Domyślnie: `False`
 
 #### 🧾 Body (JSON)
 
-```json
+```
 {
   "name": "string",
   "type": "string",
@@ -212,3 +227,99 @@ Domyślnie: `False`
   "country": "string"
 }
 ```
+### 🔹 GET `/user/details`  
+<a id="get-user-details"></a>
+
+**Opis:** Pobiera szczegóły aktualnie zalogowanego użytkownika.
+
+**Authentication:** Wymagane — sprawdzane przez sesję (`session["user_id"]`)
+
+**Response (200):** 
+  ```json
+  {
+    "name": "Jan",
+    "surname": "Kowalski",
+    "phone": "123456789",
+    "email": "jan.kowalski@example.com"
+  }
+```
+
+### 401 Unauthorized
+
+Jeśli użytkownik nie jest zalogowany (brak `user_id` w sesji).
+
+
+### 404 Not Found
+
+Jeśli użytkownik o podanym `user_id` nie istnieje w bazie.
+
+
+### 📅 Harmonogram
+
+#### 🔹 GET /schedule/salon/:salon_id/service/:service_id/start-date/:start_date/end-date/:end_date
+
+**Opis:** Zwraca dostępne sloty czasowe dla danego salonu i usługi w wybranym zakresie dat.
+
+**Parametry:**
+- `salon_id`: ID salonu
+- `service_id`: ID usługi
+- `start_date`, `end_date`: daty w formacie `YYYY-MM-DD`
+
+**Przykładowa odpowiedź (200):**
+```
+[
+  {
+    "date": "2025-06-10",
+    "slots": [
+      {
+        "specialist_id": 1,
+        "start_hour": "10:00",
+        "end_hour": "11:00"
+      }
+    ]
+  }
+]
+```
+
+---
+
+#### 🔹 GET /schedule/get-timeslots/specialist/:specialist_id/start-date/:start_date/end-date/:end_date
+
+**Opis:** Zwraca dostępne sloty czasowe dla danego specjalisty w określonym zakresie dat.
+
+**Parametry:**
+- `specialist_id`: ID specjalisty
+- `start_date`, `end_date`: daty w formacie `YYYY-MM-DD`
+
+**Przykładowa odpowiedź (200):**
+```
+[
+  {
+    "date": "2025-06-10",
+    "slots": [
+      {
+        "start_hour": "10:00",
+        "end_hour": "11:00"
+      }
+    ]
+  }
+]
+```
+
+---
+
+#### 🔹 🆕 POST /schedule/make-appointment/specialist/:specialist_id/user/:user_id/start-time/:start_time/end-time/:end_time
+
+**Opis:** Tworzy nowe spotkanie (wizytę) dla danego specjalisty i użytkownika w podanym przedziale czasu.
+
+**Parametry:**
+- `specialist_id`: ID specjalisty
+- `user_id`: ID użytkownika
+- `start_time`, `end_time`: w formacie ISO `YYYY-MM-DDTHH:MM:SS`
+
+**Odpowiedzi:**
+- `201 Created` – Spotkanie zostało utworzone
+- `404 Not Found` – Brak klienta lub wolnego slotu
+
+**Przykład odpowiedzi (201):**
+"Appointment created successfully"
