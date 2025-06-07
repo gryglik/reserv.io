@@ -200,7 +200,7 @@ Domyślnie: `False`
 
 #### 🧾 Body (JSON)
 
-```json
+```
 {
   "name": "string",
   "type": "string",
@@ -212,3 +212,74 @@ Domyślnie: `False`
   "country": "string"
 }
 ```
+
+
+### 📅 Harmonogram
+
+#### 🔹 GET /schedule/salon/:salon_id/service/:service_id/start-date/:start_date/end-date/:end_date
+
+**Opis:** Zwraca dostępne sloty czasowe dla danego salonu i usługi w wybranym zakresie dat.
+
+**Parametry:**
+- `salon_id`: ID salonu
+- `service_id`: ID usługi
+- `start_date`, `end_date`: daty w formacie `YYYY-MM-DD`
+
+**Przykładowa odpowiedź (200):**
+```
+[
+  {
+    "date": "2025-06-10",
+    "slots": [
+      {
+        "specialist_id": 1,
+        "start_hour": "10:00",
+        "end_hour": "11:00"
+      }
+    ]
+  }
+]
+```
+
+---
+
+#### 🔹 GET /schedule/get-timeslots/specialist/:specialist_id/start-date/:start_date/end-date/:end_date
+
+**Opis:** Zwraca dostępne sloty czasowe dla danego specjalisty w określonym zakresie dat.
+
+**Parametry:**
+- `specialist_id`: ID specjalisty
+- `start_date`, `end_date`: daty w formacie `YYYY-MM-DD`
+
+**Przykładowa odpowiedź (200):**
+```
+[
+  {
+    "date": "2025-06-10",
+    "slots": [
+      {
+        "start_hour": "10:00",
+        "end_hour": "11:00"
+      }
+    ]
+  }
+]
+```
+
+---
+
+#### 🔹 🆕 POST /schedule/make-appointment/specialist/:specialist_id/user/:user_id/start-time/:start_time/end-time/:end_time
+
+**Opis:** Tworzy nowe spotkanie (wizytę) dla danego specjalisty i użytkownika w podanym przedziale czasu.
+
+**Parametry:**
+- `specialist_id`: ID specjalisty
+- `user_id`: ID użytkownika
+- `start_time`, `end_time`: w formacie ISO `YYYY-MM-DDTHH:MM:SS`
+
+**Odpowiedzi:**
+- `201 Created` – Spotkanie zostało utworzone
+- `404 Not Found` – Brak klienta lub wolnego slotu
+
+**Przykład odpowiedzi (201):**
+"Appointment created successfully"
