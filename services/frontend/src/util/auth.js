@@ -5,5 +5,5 @@ export async function logout() {
     if (response.status !== 200) {
         console.error("Logout failed:", response);
         throw new Error("Logout failed");
-    };
+    }
 }
