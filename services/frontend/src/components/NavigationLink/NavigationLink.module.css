@@ -1,7 +1,17 @@
 .navigationLink {
-    text-decoration: none;
+    box-sizing: border-box;
+    justify-content: center; /* Horizontal */
+    align-items: center;     /* Vertical */
+    padding: var(--xs-padding);
+    border: 5px solid transparent;
+    border-radius: var(--border-radius);
+}
+
+.navigationLink:hover {
+    border-bottom: 5px solid var(--first-color-hover);
+    box-shadow: var(--hover-shadow);
 }
 
 .active {
-    text-decoration: underline;
+    border-bottom: 5px solid var(--first-color);
 }

@@ -1,0 +1,10 @@
+.searchBar {
+    padding: var(--padding);
+    background-color: var(--second-color);
+    border-radius: var(--border-radius);
+}
+
+.input {
+    display: inline;
+    min-width: 100px;
+}

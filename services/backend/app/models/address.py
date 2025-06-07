@@ -7,7 +7,7 @@ class Address(db.Model):
     __tablename__ = "address"
 
     id: Mapped[int] = mapped_column(primary_key=True, autoincrement=True)
-    street_name: Mapped[str] = mapped_column(Text, nullable=False)
+    street_name: Mapped[str] = mapped_column(Text)
     street_number: Mapped[str] = mapped_column(Text, nullable=False)
     postcode: Mapped[str] = mapped_column(Text, nullable=False)
     city: Mapped[str] = mapped_column(Text, nullable=False)

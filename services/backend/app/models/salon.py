@@ -3,6 +3,7 @@ from sqlalchemy.orm import Mapped, mapped_column
 from sqlalchemy import Text
 from typing import List, TYPE_CHECKING
 
+
 if TYPE_CHECKING:
     from .owner import Owner
     from .address import Address
@@ -15,6 +16,7 @@ class Salon(db.Model):
     __tablename__ = "salon"
 
     id: Mapped[int] = mapped_column(primary_key=True, autoincrement=True)
+
     name: Mapped[str] = mapped_column(Text, nullable=False)
     type: Mapped[str] = mapped_column(Text, nullable=False)
     description: Mapped[str] = mapped_column(Text, nullable=False)

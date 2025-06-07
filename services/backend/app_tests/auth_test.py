@@ -58,8 +58,34 @@ def test_login_missing_fields(client):     # noqa: F811
     assert response.data == b"Missing username or password"
 
 
-def test_register_successful(client):     # noqa: F811
-    response = client.post('/auth/register', json={
+def test_register_successful_owner(client):     # noqa: F811
+    response = client.post('/auth/register/owner', json={
+        "name": "testuser2",
+        "surname": "testsurname2",
+        "phone": "testphone2",
+        "email": "test@email2.com",
+        "password": "testpass2"
+    })
+
+    assert response.status_code == 201
+    assert response.data == b"User registered successfully"
+
+
+def test_register_successful_specialist(client):     # noqa: F811
+    response = client.post('/auth/register/specialist', json={
+        "name": "testuser2",
+        "surname": "testsurname2",
+        "phone": "testphone2",
+        "email": "test@email2.com",
+        "password": "testpass2"
+    })
+
+    assert response.status_code == 201
+    assert response.data == b"User registered successfully"
+
+
+def test_register_successful_client(client):     # noqa: F811
+    response = client.post('/auth/register/client', json={
         "name": "testuser2",
         "surname": "testsurname2",
         "phone": "testphone2",
@@ -72,7 +98,7 @@ def test_register_successful(client):     # noqa: F811
 
 
 def test_register_user_already_exists(client):     # noqa: F811
-    response = client.post('/auth/register', json={
+    response = client.post('/auth/register/owner', json={
         "name": "testuser",
         "surname": "testsurname",
         "phone": "testphone",
@@ -85,7 +111,7 @@ def test_register_user_already_exists(client):     # noqa: F811
 
 
 def test_register_phone_already_exists(client):     # noqa: F811
-    response = client.post('/auth/register', json={
+    response = client.post('/auth/register/owner', json={
         "name": "newtestuser",
         "surname": "newtestsurname",
         "phone": "testphone",
@@ -98,7 +124,7 @@ def test_register_phone_already_exists(client):     # noqa: F811
 
 
 def test_register_email_already_exists(client):     # noqa: F811
-    response = client.post('/auth/register', json={
+    response = client.post('/auth/register/owner', json={
         "name": "newtestuser",
         "surname": "newtestsurname",
         "phone": "newtestphone",
@@ -111,7 +137,7 @@ def test_register_email_already_exists(client):     # noqa: F811
 
 
 def test_register_missing_fields(client):     # noqa: F811
-    response = client.post('/auth/register', json={
+    response = client.post('/auth/register/owner', json={
         "name": "",
         "surname": "",
         "phone": "",

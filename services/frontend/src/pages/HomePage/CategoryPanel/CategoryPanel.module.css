@@ -1,4 +1,11 @@
+.categoriesPanel {
+    padding: var(--xl-padding);
+    width: 100%;
+    height: 100%;
+}
+
 .category {
+    border: none;
     width: 100%;
     height: 100%;
     display: flex;
@@ -7,6 +14,8 @@
     align-items: center;
     box-sizing: border-box;
     padding: 10px;
+
+    background-color: var(--second-color);
 }
 
 .category>img {

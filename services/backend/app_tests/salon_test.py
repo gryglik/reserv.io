@@ -53,6 +53,7 @@ def test_salon_owner_insert(app):  # noqa: F811
         db.session.add(salon)
         db.session.commit()
 
+        assert salon.id is not None
         assert salon.owner.user.id is not None
         assert salon.owner.user.surname == "Doe"
         assert salon.type == "fryzjer"
