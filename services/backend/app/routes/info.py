@@ -78,3 +78,7 @@ def get_salons_by_owner(id):
 @bp.route("/images/<path:filename>", methods=["GET"])
 def serve_image(filename):
     return send_from_directory("images", filename)
+@bp.route('/images/<filename>', methods=["GET"])
+def get_image(filename):
+    obj = s3.get_object(Bucket='images', Key=filename)
+    return Response(obj['Body'].read(), mimetype='image/jpeg')
