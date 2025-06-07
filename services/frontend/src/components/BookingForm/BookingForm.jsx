@@ -1,10 +1,16 @@
 import HorizontalScroll from "../HorizontalScroll/HorizontalScroll";
 import { useState, useRef } from "react";
-import { fetchAvailabilityForWeek } from "../../util/ApiCalls";
+import { fetchAvailabilityForWeek, sendBookingRequest } from "../../util/ApiCalls";
+import { StatusCodes } from "http-status-codes";
 
-export default function BookingForm({ businessId, serviceId, personelId }) {
+export default function BookingForm({ businessId, serviceId, personnelId }) {
+    const [isBookingBeingSent, setIsBookingBeingSent] = useState(false);
+    const [isBookingFinishedSuccessfully, setIsBookingFinishedSuccessfully] = useState(false);
+    const [errorMessage, setErrorMessage] = useState(null);
+
     const [selectedDate, setSelectedDate] = useState(new Date());
     const [selectedTime, setSelectedTime] = useState(null);
+    const wasFirstWeekFetched = useRef(false);
 
     const todaysDate = new Date();
     const fetchedWeeksAvailabitlity = useRef([]);
@@ -16,6 +22,19 @@ export default function BookingForm({ businessId, serviceId, personelId }) {
 
     function handleTimeSelected(time) {
         setSelectedTime(time);
+    }
+
+    async function handleConfirm() {
+        setIsBookingBeingSent(true);
+        const response = await sendBookingRequest(personnelId, businessId, serviceId, selectedDate, selectedTime);
+        if (response.status !== StatusCodes.OK) {
+            console.error("Booking failed:", response);
+            setIsBookingBeingSent(false);
+            setErrorMessage("Booking failed");
+            return;
+        }
+        setIsBookingBeingSent(false);
+        setIsBookingFinishedSuccessfully(true);
     }
 
     async function handleLoadMoreWeeks(page) {
@@ -32,8 +51,9 @@ export default function BookingForm({ businessId, serviceId, personelId }) {
 
         try {
             const startDate = todaysDate.getTime() + fetchedWeeksAvailabitlity.current.length * 7 * 24 * 60 * 60 * 1000;
-            const response = await fetchAvailabilityForWeek(businessId, personelId, startDate);
+            const response = await fetchAvailabilityForWeek(businessId, personnelId, startDate);
             fetchedWeeksAvailabitlity.current.push(response.availability);
+            wasFirstWeekFetched.current = true;
 
             return convertAvailabilityToDateButtons(response.availability);
         } catch (error) {
@@ -44,36 +64,84 @@ export default function BookingForm({ businessId, serviceId, personelId }) {
     function convertAvailabilityToDateButtons(availability) {
         return availability.map((daysAvailability) => <DayButton date={daysAvailability.date} onClick={() => handleDateSelected(daysAvailability.date)} percentageBooked={daysAvailability.percentageBooked} />)
     }
+    function daysBetween(date1, date2) {
+        const msPerDay = 1000 * 60 * 60 * 24;
+        const timeDiff = Math.abs(date2 - date1);
+        return Math.round(timeDiff / msPerDay);
+    }
 
-    const isAllSelected = selectedDate && selectedTime;
-    return (
-        <div>
+    function getTimeSlotsPerSelectedDate() {
+        const indexIdFetchedWeeksAvailability = Math.floor(daysBetween(todaysDate, selectedDate) / 7);
+
+        return fetchedWeeksAvailabitlity.current[indexIdFetchedWeeksAvailability].find(day => day.date.toDateString() === selectedDate.toDateString()).slots;
+    }
+
+    function convertArrayToArrayOfSubArrays(array, subArraySize) {
+        const result = [];
+        for (let i = 0; i < array.length; i += subArraySize) {
+            result.push(array.slice(i, i + subArraySize));
+        }
+        return result;
+    }
+
+    let conditionalContent = [];
+
+    if (isBookingBeingSent) {
+        conditionalContent.push(<div>Sending booking request...</div>);
+    }
+    else if (isBookingFinishedSuccessfully) {
+        conditionalContent.push(<div>Booking successful!</div>);
+    }
+    else if (errorMessage) {
+        conditionalContent.push(<div>Error: {errorMessage}</div>);
+    }
+    else {
+        conditionalContent.push(
             <HorizontalScroll
                 children={[]}
                 getMorePages={handleLoadMoreWeeks}
                 totalPages={100}
             />
-            {/* <HorizontalScroll
-                selectedDate={selectedDate}
-                onDateSelected={handleDateSelected}
-            /> */}
-            {isAllSelected &&
-                <ConfirmationSection />
+        )
+
+        if (wasFirstWeekFetched.current) {
+
+            if (selectedDate) {
+                const timeSlotsPerSelectedDate = getTimeSlotsPerSelectedDate();
+                const timeSlotReactComponents = timeSlotsPerSelectedDate.map((timeSlot) =>
+                    <TimeSlotButton key={timeSlot.id} timeSlot={timeSlot} onClick={() => handleTimeSelected(timeSlot)} />)
+                const timeSlotsComponentsInSubArrays = convertArrayToArrayOfSubArrays(timeSlotReactComponents, 7);
+
+                conditionalContent.push(<HorizontalScroll
+                    children={timeSlotsComponentsInSubArrays}
+                    totalPages={timeSlotsComponentsInSubArrays.length}
+                />)
+
+                if (selectedTime) {
+                    conditionalContent.push(<ConfirmationSection onConfirm={handleConfirm} />);
+                }
             }
+        }
+    }
 
-
+    return (
+        <div>
+            {conditionalContent}
         </div>
     );
-
 }
 
-function ConfirmationSection() {
+function ConfirmationSection({ onConfirm }) {
     return <div>
         <h1>confir everything here</h1>
-        <button>Confirm</button>
+        <button onClick={onConfirm}>Confirm</button>
     </div>
 }
 
 function DayButton({ date, onClick, percentageBooked }) {
     return <button onClick={onClick}>{date.toDateString()} - {percentageBooked * 100}% booked</button>
+}
+
+function TimeSlotButton({ timeSlot, onClick }) {
+    return <button onClick={onClick}>{timeSlot.start} - {timeSlot.end}</button>
 }
