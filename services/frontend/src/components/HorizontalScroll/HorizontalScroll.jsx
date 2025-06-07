@@ -1,14 +1,16 @@
 import { useRef, useState, useEffect } from "react";
 
-export default function HorizontalScroll({ children, getMorePages, totalPages }) {
+export default function HorizontalScroll({ children = undefined, getMorePages, totalPages }) {
+    const areChildrenValid = Array.isArray(children) && children.length > 0;
+
     const [currentPage, setCurrentPage] = useState(0);
-    const [isLoading, setIsLoading] = useState(children === undefined);
+    const [isLoading, setIsLoading] = useState(!areChildrenValid);
 
     const dynamicalyLoadedContentent = useRef([]);
 
     const hasInitialLoadingStarted = useRef(false);
     useEffect(() => {
-        if (!hasInitialLoadingStarted.current && children === undefined && dynamicalyLoadedContentent.current.length === 0) {
+        if (!hasInitialLoadingStarted.current && !areChildrenValid && dynamicalyLoadedContentent.current.length === 0) {
             hasInitialLoadingStarted.current = true;
             loadMoreContent(0);
         }
@@ -23,7 +25,7 @@ export default function HorizontalScroll({ children, getMorePages, totalPages })
     function handleRightClick() {
         if (currentPage < totalPages - 1) {
             const childrenLength = children?.length || 0;
-            if (dynamicalyLoadedContentent.current.length + childrenLength < currentPage + 1) {
+            if (dynamicalyLoadedContentent.current.length + childrenLength <= currentPage + 1) {
                 loadMoreContent(currentPage + 1);
             }
             else {
@@ -48,7 +50,6 @@ export default function HorizontalScroll({ children, getMorePages, totalPages })
     }
 
     function getContentFromCurrentPage() {
-        return currentPage;
         if (children?.length > currentPage) {
             return children[currentPage];
         }
