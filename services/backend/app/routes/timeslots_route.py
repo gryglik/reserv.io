@@ -8,9 +8,13 @@ from datetime import datetime, timedelta
 bp = Blueprint("timeslots", __name__, url_prefix="/timeslots")
 
 
+# URL
 # /timeslots?salon_id=1&service_id=2&start_date=2025-06-01&end_date=2025-06-30
 @bp.route("", methods=["GET"])
-def get_timeslots_for_service():
+def get_free_timeslots_for_service():
+    """
+    Get available timeslots for specialists in a salon for a specific service within a date range.
+    """
     salon_id = request.args.get("salon_id", type=int)
     service_id = request.args.get("service_id", type=int)
     start_date_str = request.args.get("start_date")
@@ -52,7 +56,12 @@ def get_timeslots_for_service():
                 slots.append({"start_hour": timeslot.start_hourtime, "end_hour": timeslot.end_hourtime})
 
                 availability_for_date["slots"].append(
-                    {"specialist_id": s.id, "start_hour": timeslot.start_hourtime, "end_hour": timeslot.end_hourtime}
+                    {
+                        "specialist_id": s.id,
+                        "timeslot_id": timeslot.id,
+                        "start_hour": timeslot.start_hourtime,
+                        "end_hour": timeslot.end_hourtime,
+                    }
                 )
 
         availability.append(availability_for_date)
@@ -60,14 +69,17 @@ def get_timeslots_for_service():
     return availability
 
 
-@bp.route(
-    "//specialist/<int:specialist_id>/start-date/<string:start_date>/end-date/<string:end_date>",
-    methods=["GET"],
-)
-def get_timeslots_for_specialist(specialist_id: int, start_date: str, end_date: str):
+# URL
+# timeslots?specialist_id=1&start_date=2025-01-01&end_date=2025-01-01
+@bp.route("", methods=["GET"])
+def get_free_timeslots_for_specialist():
     """
-    ISO 8601 format for date strings
+    Get available timeslots for a specific specialist within a date range.
     """
+    specialist_id = request.args.get("specialist_id", type=int)
+    start_date = request.args.get("start_date")
+    end_date = request.args.get("end_date")
+
     booked_timeslots = (
         db.session.query(Appointment.timeslot_id)
         .filter(
@@ -90,7 +102,9 @@ def get_timeslots_for_specialist(specialist_id: int, start_date: str, end_date: 
         open_timeslots = specialist_timeslots.filter(Timeslot.id.notin_(booked_timeslots))
         slots = []
         for timeslot in open_timeslots:
-            slots.append({"start_hour": timeslot.start_hourtime, "end_hour": timeslot.end_hourtime})
+            slots.append(
+                {"timeslot_id": timeslot.id, "start_hour": timeslot.start_hourtime, "end_hour": timeslot.end_hourtime}
+            )
 
         availability.append(
             {
