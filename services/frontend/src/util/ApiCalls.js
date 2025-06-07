@@ -112,3 +112,81 @@ export async function sendSignUpRequest(signUpData) {
         headers: { "Content-Type": "application/json" }
     });
 }
+
+export async function fetchAvailabilityForWeek(businessId, personnelId, weekStartDate) {
+    console.log("fetchAvailabilityForWeek", businessId, personnelId, weekStartDate);
+    return new Promise((resolve) => {
+        setTimeout(() => {
+            resolve({
+                businessId,
+                personnelId,
+                weekStartDate,
+                availability: [
+                    {
+                        date: new Date(weekStartDate),
+                        slots: [
+                            { start: "09:00", end: "10:00" },
+                            { start: "10:00", end: "11:00" },
+                            { start: "11:00", end: "12:00" },
+                        ],
+                        percentageBooked: 0.2
+                    },
+                    {
+                        date: new Date(weekStartDate + 24 * 60 * 60 * 1000),
+                        slots: [
+                            { start: "19:00", end: "20:00" },
+                            { start: "20:00", end: "21:00" },
+                            { start: "21:00", end: "22:00" },
+                        ],
+                        percentageBooked: 0.5
+                    },
+                    {
+                        date: new Date(weekStartDate + 2 * 24 * 60 * 60 * 1000),
+                        slots: [
+                            { start: "09:00", end: "10:00" },
+                            { start: "10:00", end: "11:00" },
+                            { start: "11:00", end: "12:00" },
+                        ],
+                        percentageBooked: 0.8
+                    },
+                    {
+                        date: new Date(weekStartDate + 3 * 24 * 60 * 60 * 1000),
+                        slots: [
+                            { start: "09:00", end: "10:00" },
+                            { start: "10:00", end: "11:00" },
+                            { start: "11:00", end: "12:00" },
+                        ],
+                        percentageBooked: 0.9
+                    },
+                    {
+                        date: new Date(weekStartDate + 4 * 24 * 60 * 60 * 1000),
+                        slots: [
+                            { start: "09:00", end: "10:00" },
+                            { start: "10:00", end: "11:00" },
+                            { start: "11:00", end: "12:00" },
+                        ],
+                        percentageBooked: 1
+                    },
+                    {
+                        date: new Date(weekStartDate + 5 * 24 * 60 * 60 * 1000),
+                        slots: [
+                            { start: "09:00", end: "10:00" },
+                            { start: "10:00", end: "11:00" },
+                            { start: "11:00", end: "12:00" },
+                        ],
+                        percentageBooked: 0.3
+                    },
+                    {
+                        date: new Date(weekStartDate + 6 * 24 * 60 * 60 * 1000),
+                        slots: [
+                            { start: "09:00", end: "10:00" },
+                            { start: "10:00", end: "11:00" },
+                            { start: "11:00", end: "12:00" },
+                        ],
+                        percentageBooked: 0.4
+                    }
+                ]
+            });
+        }, 1000);
+    });
+}
