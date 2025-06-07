@@ -3,6 +3,7 @@ import BizBusinessTile from "../../components/BizBusinessTile/BizBusinessTile";
 import classes from "./BizMyBusinesses.module.css";
 import { useFetch } from "../../hooks/useFetch";
 import { fetchOwnerSalons } from "../../util/ApiCalls";
+import { NavLink } from "react-router-dom";
 
 export default function BizMyBusinesses() {
   const [filter, setFilter] = useState("");
@@ -41,7 +42,9 @@ export default function BizMyBusinesses() {
             onChange={(e) => setFilter(e.target.value)}
             className={classes.searchInput}
           />
-          <button className={classes.addButton}>+ Nowy Biznes</button>
+          <NavLink to="/addnewbusiness" className={classes.addButton}>
+            + Nowy Biznes
+          </NavLink>
         </div>
       </div>
     </div>

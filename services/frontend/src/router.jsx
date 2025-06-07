@@ -10,6 +10,7 @@ import BusinessBookPage from "./pages/BusinessBookPage/BusinessBookPage"
 import BizHomePage from "./pages/BizHomePage/BizHomePage"
 import BizMyBusinesses from "./pages/BizMyBusinesses/BizMyBusinesses"
 import BizTimetable from "./pages/BizTimetable/BizTimetable"
+import BizAddNewBusiness from "./pages/BizAddNewBusiness/BizAddNewBusiness"
 
 import { createBrowserRouter } from "react-router-dom"
 import { action as authenticationAction } from "./pages/AuthenticationPage/AuthenticationPage"
@@ -51,6 +52,11 @@ export function prepareRouter() {
                 { path: "mybusinesses", element: <BizMyBusinesses /> },
                 { path: "timetable", element: <BizTimetable />}
             ]
-        }
+        },
+        {
+            path: '/addnewbusiness',
+            errorElement: <ErrorPage />,
+            element: <BizAddNewBusiness />,
+        },
     ])
 }
