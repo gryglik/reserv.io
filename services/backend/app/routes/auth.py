@@ -3,6 +3,7 @@ from werkzeug.security import check_password_hash, generate_password_hash
 
 from ..db import db
 from ..models.user import User, UserCredentials
+from ..models.owner import Owner
 
 bp = Blueprint("auth", __name__, url_prefix="/auth")
 
@@ -65,8 +66,11 @@ def register():
         user=user,
     )
 
+    owner = Owner(user=user)
+
     db.session.add(user)
     db.session.add(user_credentials)
+    db.session.add(owner)
     db.session.commit()
 
     return "User registered successfully", 201

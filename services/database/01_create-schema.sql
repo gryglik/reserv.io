@@ -189,7 +189,7 @@ CREATE TABLE IF NOT EXISTS public.owner
 CREATE TABLE IF NOT EXISTS public.address
 (
     id              bigint NOT NULL GENERATED ALWAYS AS IDENTITY,
-    street_name     text NOT NULL,
+    street_name     text,
     street_number   text NOT NULL,
     postcode        text NOT NULL,
     city            text NOT NULL,
