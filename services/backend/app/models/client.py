@@ -16,5 +16,5 @@ class Client(db.Model):
     user_id: Mapped[int] = mapped_column(ForeignKey("user.id"), nullable=False, unique=True)
     user: Mapped["User"] = relationship("User")
 
-    address_id: Mapped[int] = mapped_column(ForeignKey("address.id"), nullable=False, unique=True)
+    address_id: Mapped[int] = mapped_column(ForeignKey("address.id"), nullable=True)
     address: Mapped[Optional["Address"]] = relationship("Address")

@@ -21,6 +21,10 @@ def login():
     city = request_data.get("city")
     country = request_data.get("country")
 
+    user_id = session.get("user_id")
+    if user_id is None:
+        return "You are not logged in", 401
+
     if not name or not type or not description or not street_number or not postcode or not city or not country:
         return "Missing required fields", 400
 
@@ -30,7 +34,7 @@ def login():
 
     owner = db.session.query(Owner).filter(Owner.user == user).one_or_none()
     if owner is None:
-        return "Only owners can create salons", 400
+        return "Only owners can create salons", 403
 
     address = db.session.query(Address).filter(
         (Address.street_name == street_name) &
@@ -54,7 +58,7 @@ def login():
         db.session.query(Salon).filter(Salon.address == address).one_or_none()
         is not None
     ):
-        return "Salon already exists at this address", 400
+        return "Salon already exists at this address", 409
 
     folder = Images()
     salon = Salon(

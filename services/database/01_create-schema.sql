@@ -73,7 +73,7 @@ CREATE TABLE IF NOT EXISTS public.specialist
 (
     id              bigint NOT NULL GENERATED ALWAYS AS IDENTITY,
     user_id         bigint NOT NULL,
-    salon_id        bigint NOT NULL,
+    salon_id        bigint,
     images_id       bigint NOT NULL,
 
     PRIMARY KEY (id),
@@ -85,11 +85,10 @@ CREATE TABLE IF NOT EXISTS public.client
 (
     id          bigint NOT NULL GENERATED ALWAYS AS IDENTITY,
     user_id     bigint NOT NULL,
-    address_id  bigint NOT NULL,
+    address_id  bigint,
 
     PRIMARY KEY (id),
-    UNIQUE (user_id),
-    UNIQUE (address_id)
+    UNIQUE (user_id)
 );
 
 CREATE TABLE IF NOT EXISTS public."user"
