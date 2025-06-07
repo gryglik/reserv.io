@@ -1,28 +1,48 @@
 :root {
+    --font-family: "Tinos", sans-serif;
     --text-color: rgb(48, 48, 48);
     --lighter-text-color: #777777;
-    --border: 1px solid rgb(166, 166, 166);
-    --border-radius: 5px;
 
     --first-layer-color: #C4C4C4;
     --second-layer-color: #E2E5E6;
     --third-layer-color: #F8FAFC;
 
     --default-shadow: 0px 5px 5px #C4C4C4;
-    --hover-shadow: 0px 10px 10px #b2b2b2;
+    --hover-shadow: 0px 5px 10px var(--third-color);
 
-    --light-button-color: black;
+    --first-color: #EDF257;
+    --first-color-hover: #DDE247;
+
+    --second-color: #f2f2f2;
+    --second-color-hover: #e0e0e0;
+
+    --third-color: #BFB963;
+    --third-color-hover: #a09c60;
+
+    --fourth-color: #8C4E03;
+
+    --fifth-color: #A69E97;
+
+    /* --light-button-color: black;
     --light-button-background: white;
     --light-button-background-hover: rgb(223, 223, 223);
 
     --dark-button-color: white;
     --dark-button-background: black;
-    --dark-button-background-hover: rgb(56, 56, 56);
+    --dark-button-background-hover: rgb(56, 56, 56); */
 
     --accent-color: rgb(58, 58, 208);
-    --accent-text-color: white;
+
+    --xs-margin: 5px;
     --margin: 10px;
+
+    --border: 1px solid rgb(58, 58, 58);
+    --border-radius: 10px;
+
+    --xs-padding: 5px;
     --padding: 10px;
+    --xl-padding: 20px;
+
     --gap: 10px;
 }
 
@@ -31,7 +51,7 @@ body {
 }
 
 * {
-    font-family: Arial;
+    font-family: var(--font-family);
     color: var(--text-color);
     transition: ease-in-out 0.2s;
 }
@@ -50,13 +70,43 @@ a:hover {
 }
 
 button {
-    background-color: var(--light-button-background);
-    border: none;
+    min-width: 100px;
+    border: var(--border);
+    border-radius: var(--border-radius);
+
+    padding: 7px;
+    background-color: transparent;
+
     cursor: pointer;
 }
 
+input
+{
+    min-width: 150px;
+
+    margin: var(--xs-margin);
+
+    padding: var(--xs-padding);
+
+    border: none;
+    background-color: transparent;
+    color: var(--text-color);
+}
+
+input:focus {
+    outline: none;
+}
+
+button.primary {
+    background-color: var(--first-color);
+}
+
 button:hover {
-    background-color: var(--light-button-background-hover);
+    background-color: var(--second-color-hover);
+}
+
+button:hover.primary {
+    background-color: var(--first-color-hover);
 }
 
 button:hover.dark {

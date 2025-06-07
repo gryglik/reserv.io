@@ -4,3 +4,6 @@ __pycache__
 .pytest_cache
 
 instance
+
+.vscode/settings.json
+restart-db-and-backend.sh

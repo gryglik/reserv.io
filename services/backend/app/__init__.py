@@ -16,11 +16,12 @@ def create_app(test_config=None, instance_path=None):
         app.instance_path = instance_path
 
     # default config that should be overriden in config.py
-    app.config.from_object(config.DefaultConfig)
+    app.config.from_object(config.Config)
 
+    mode = None
     if test_config is None:
         # load the instance config, if it exists, when not testing
-        mode = os.environ.get("SALONIQUE_MODE")
+        mode = os.environ.get("SALONIQUE_MODE", "development")
         if mode == "development":
             app.config.from_object(config.DevelopmentConfig)
         elif mode == "production":
@@ -28,6 +29,7 @@ def create_app(test_config=None, instance_path=None):
     else:
         # load the test config if passed in
         app.config.update(test_config)
+        mode = app.config.get("SALONIQUE_MODE", "test")
 
     # ensure the instance folder exists
     try:
@@ -39,12 +41,19 @@ def create_app(test_config=None, instance_path=None):
     db.init_app(app)
 
     # register blueprints
-    from .auth import bp as auth_bp
+    from .routes.auth import bp as auth_bp
+    from .routes.info import bp as service_bp
+    from .routes.user import bp as user_b
+    from .routes.schedule import bp as schedule_bp
+    from .routes.create import bp as create_bp
     app.register_blueprint(auth_bp)
+    app.register_blueprint(service_bp)
+    app.register_blueprint(user_b)
+    app.register_blueprint(schedule_bp)
+    app.register_blueprint(create_bp)
 
-    # a simple page that says hello
-    @app.route('/hello')
-    def hello():
-        return 'Hello'
+    @app.route("/")
+    def index():
+        return "API is running"
 
     return app

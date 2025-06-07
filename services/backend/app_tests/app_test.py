@@ -1,5 +1,6 @@
 import os
 import pytest   # noqa: F401
+
 from backend.app import create_app
 
 
@@ -13,10 +14,11 @@ def app():
         "TESTING": True,
         "SQLALCHEMY_DATABASE_URI": "sqlite:///:memory:",
         "SQLALCHEMY_TRACK_MODIFICATIONS": False,
+        "DB_INSERT_DATA_PATH": "../app_tests/insert_data_test.sql",
+        "DB_DROP_CREATE_MODE": True,
+        "DEBUG": True,
         },
         instance_path=os.path.join(os.path.dirname(__file__), 'instance'))
-
-    # should load insert data to db
 
     yield app
 
@@ -28,7 +30,7 @@ def client(app):
     return app.test_client()
 
 
-def test_hello_route(client):
-    response = client.get('/hello')
+def test_default_route(client):
+    response = client.get('/')
     assert response.status_code == 200
-    assert response.data == b'Hello'
+    assert response.data == b'API is running'

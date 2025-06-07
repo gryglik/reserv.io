@@ -1,8 +1,12 @@
-from flask import Blueprint, request
+from flask import Blueprint, request, session
 from werkzeug.security import check_password_hash, generate_password_hash
 
-from .db import db
-from .models.user import User, UserCredentials
+from ..db import db
+from ..models.user import User, UserCredentials
+from ..models.owner import Owner
+from ..models.specialist import Specialist
+from ..models.client import Client
+from ..models.images import Images
 
 bp = Blueprint("auth", __name__, url_prefix="/auth")
 
@@ -22,14 +26,19 @@ def login():
         return "Invalid username or password", 401
 
     if check_password_hash(user.user_credentials.hashed_password, password):
+        session.permanent = True
+        session["user_id"] = user.id
         return "Login successful", 200
     else:
         return "Invalid username or password", 401
 
 
-@bp.route("/register", methods=["POST"])
-def register():
+@bp.route("/register/<choice>", methods=["POST"])
+def register(choice):
     request_data = request.get_json()
+
+    if choice not in {"owner", "specialist", "client"}:
+        return "Missing type of user or incorrect one", 400
 
     name = request_data.get("name")
     surname = request_data.get("surname")
@@ -40,8 +49,13 @@ def register():
     if not name or not surname or not email or not password:
         return "Missing required fields", 400
 
-    if db.session.query(User).filter_by(email=email).one_or_none() is not None:
-        return "User already exists", 400
+    if (
+        db.session.query(User).filter(
+            (User.email == email) | (User.phone == phone)
+        ).one_or_none()
+        is not None
+    ):
+        return "User with this email or phone already exists", 400
 
     user = User(
         id=None,
@@ -49,6 +63,7 @@ def register():
         surname=surname,
         phone=phone,
         email=email,
+        permissions_id=1,  # Assuming default permissions ID is 1
     )
 
     user_credentials = UserCredentials(
@@ -59,6 +74,17 @@ def register():
 
     db.session.add(user)
     db.session.add(user_credentials)
+
+    if choice == "owner":
+        owner = Owner(user=user)
+        db.session.add(owner)
+    elif choice == "specialist":
+        folder = Images()
+        specialist = Specialist(user=user, images=folder)
+        db.session.add(specialist)
+    else:
+        client = Client(user=user)
+        db.session.add(client)
     db.session.commit()
 
     return "User registered successfully", 201

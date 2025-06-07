@@ -6,21 +6,20 @@ import classes from "./Navigation.module.css"
 import LanguageSwitcher from "../LanguageSwitcher/LanguageSwitcher";
 
 
-function LogInButton({ children }) {
-    return (<NavLink className={classes.logInButton} to="/auth?mode=login" >{children}</NavLink>);
+export function LogInButton({ children }) {
+    return (<NavLink to="/auth?mode=login" >{children}</NavLink>);
 }
 
-function SignUpButton({ children }) {
-    return (<NavLink className={classes.signUpButton} to="/auth?mode=signup">{children}</NavLink>);
+export function SignUpButton({ children }) {
+    return (<NavLink to="/auth?mode=signup">{children}</NavLink>);
 }
 
 function Logo() {
-    return <h6>reserv.io</h6>
+    return <h2 className={classes.logo}>reserv.io</h2>
 }
 
 export default function Navigation() {
     const { t } = useTranslation("components");
-
 
     return (<div className={classes.navigation}>
         <Logo />
@@ -29,8 +28,12 @@ export default function Navigation() {
             <NavigationLink path="/" end>{t("navigation.home")}</NavigationLink>
             <NavigationLink path="/search">{t("navigation.search")}</NavigationLink>
             <NavigationLink path="/dashboard">{t("navigation.dashboard")}</NavigationLink>
-            <LogInButton >{t("navigation.logIn")}</LogInButton>
-            <SignUpButton >{t("navigation.signUp")}</SignUpButton>
+            <NavLink to="/auth?mode=signup">
+                <button>{t("navigation.signUp")}</button>
+            </NavLink>
+            <NavLink to="/auth?mode=login" >
+                <button className="primary" >{t("navigation.logIn")}</button>
+            </NavLink>
         </div>
     </div >);
 

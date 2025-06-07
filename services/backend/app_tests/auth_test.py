@@ -6,20 +6,144 @@ def test_always_true():
     assert True
 
 
-def test_register_and_login_successful(client):     # noqa: F811
-    response = client.post('/auth/register', json={
-        "name": "John",
-        "surname": "Doe",
-        "phone": "1234567890",
-        "email": "example@example.com",
-        "password": "password123"
-    })
-
-    assert response.status_code == 201
-
+def test_login_successful(client):     # noqa: F811
     response = client.post('/auth/login', json={
-        "email": "example@example.com",
-        "password": "password123"
+        "email": "test@email.com",
+        "password": "testpass"
     })
 
     assert response.status_code == 200
+
+
+def test_login_successful_with_session(client):     # noqa: F811
+    response = client.post('/auth/login', json={
+        "email": "test@email.com",
+        "password": "testpass"
+    })
+
+    assert response.status_code == 200
+    assert response.data == b"Login successful"
+    assert response.headers.get("Set-Cookie", None) is not None
+    assert response.headers["Set-Cookie"].startswith("session=")
+
+
+def test_login_invalid_password(client):     # noqa: F811
+    response = client.post('/auth/login', json={
+        "email": "test@email.com",
+        "password": "Testpass"
+    })
+
+    assert response.status_code == 401
+    assert response.data == b"Invalid username or password"
+    assert response.headers.get("Set-Cookie", None) is None
+
+
+def test_login_invalid_email(client):     # noqa: F811
+    response = client.post('/auth/login', json={
+        "email": "test2@emial.com",
+        "password": "testpass"
+    })
+
+    assert response.status_code == 401
+    assert response.data == b"Invalid username or password"
+
+
+def test_login_missing_fields(client):     # noqa: F811
+    response = client.post('/auth/login', json={
+        "email": "",
+        "password": ""
+    })
+
+    assert response.status_code == 400
+    assert response.data == b"Missing username or password"
+
+
+def test_register_successful_owner(client):     # noqa: F811
+    response = client.post('/auth/register/owner', json={
+        "name": "testuser2",
+        "surname": "testsurname2",
+        "phone": "testphone2",
+        "email": "test@email2.com",
+        "password": "testpass2"
+    })
+
+    assert response.status_code == 201
+    assert response.data == b"User registered successfully"
+
+
+def test_register_successful_specialist(client):     # noqa: F811
+    response = client.post('/auth/register/specialist', json={
+        "name": "testuser2",
+        "surname": "testsurname2",
+        "phone": "testphone2",
+        "email": "test@email2.com",
+        "password": "testpass2"
+    })
+
+    assert response.status_code == 201
+    assert response.data == b"User registered successfully"
+
+
+def test_register_successful_client(client):     # noqa: F811
+    response = client.post('/auth/register/client', json={
+        "name": "testuser2",
+        "surname": "testsurname2",
+        "phone": "testphone2",
+        "email": "test@email2.com",
+        "password": "testpass2"
+    })
+
+    assert response.status_code == 201
+    assert response.data == b"User registered successfully"
+
+
+def test_register_user_already_exists(client):     # noqa: F811
+    response = client.post('/auth/register/owner', json={
+        "name": "testuser",
+        "surname": "testsurname",
+        "phone": "testphone",
+        "email": "test@email.com",
+        "password": "testpass"
+    })
+
+    assert response.status_code == 400
+    assert response.data == b"User with this email or phone already exists"
+
+
+def test_register_phone_already_exists(client):     # noqa: F811
+    response = client.post('/auth/register/owner', json={
+        "name": "newtestuser",
+        "surname": "newtestsurname",
+        "phone": "testphone",
+        "email": "newtest@email.com",
+        "password": "newtestpass"
+    })
+
+    assert response.status_code == 400
+    assert response.data == b"User with this email or phone already exists"
+
+
+def test_register_email_already_exists(client):     # noqa: F811
+    response = client.post('/auth/register/owner', json={
+        "name": "newtestuser",
+        "surname": "newtestsurname",
+        "phone": "newtestphone",
+        "email": "test@email.com",
+        "password": "newtestpass"
+    })
+
+    assert response.status_code == 400
+    assert response.data == b"User with this email or phone already exists"
+
+
+def test_register_missing_fields(client):     # noqa: F811
+    response = client.post('/auth/register/owner', json={
+        "name": "",
+        "surname": "",
+        "phone": "",
+        "email": "",
+        "password": ""
+    })
+
+    assert response.status_code == 400
+    assert response.data == b"Missing required fields"

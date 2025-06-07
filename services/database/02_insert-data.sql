@@ -1,0 +1,203 @@
+-- Active: 1747319992060@@127.0.0.1@5432@BD2-DB
+BEGIN;
+
+
+-- Image groups
+INSERT INTO images DEFAULT VALUES RETURNING id; 
+INSERT INTO images DEFAULT VALUES RETURNING id; 
+INSERT INTO images DEFAULT VALUES RETURNING id; 
+INSERT INTO images DEFAULT VALUES RETURNING id; 
+INSERT INTO images DEFAULT VALUES RETURNING id; 
+INSERT INTO images DEFAULT VALUES RETURNING id; 
+INSERT INTO images DEFAULT VALUES RETURNING id; 
+
+
+-- Actual images
+INSERT INTO image (path, images_id) VALUES
+    ('fryzjer.jpg', 1),
+    ('barber.jpg', 2),
+    ('paznokcie.jpg', 3),
+    ('brwi-rzesy.jpg', 4),
+    ('salon.jpg', 5),
+    ('masaz.jpg', 6),
+    ('inne.jpg', 7);
+
+
+-- Service types
+INSERT INTO service_type (name, images_id) VALUES
+    ('Fryzjer', 1),
+    ('Barber', 2),
+    ('Paznokcie', 3),
+    ('Brwi i rzęsy', 4),
+    ('Salon kosmetyczny', 5),
+    ('Masaż', 6),
+    ('Inne', 7);
+
+
+-- Permission dictionary
+INSERT INTO "permissions" (salon_management, availability_management, booking, searching) VALUES 
+    (true, true, true, true),   -- Owner permissions
+    (false, true, true, true),  -- Specialist permissions
+    (false, false, true, true); -- Client permissions
+
+
+-- Users for different roles
+INSERT INTO "user" (name, surname, phone, email, permissions_id) VALUES
+    ('Jan', 'Kowalski', '+48 123 456 789', 'jan@email.com', 1),             -- Owner 1
+    ('Anna', 'Nowak', '+48 234 567 890', 'anna@email.com', 2),              -- Owner 1's salon specialist
+    ('Piotr', 'Wiśniewski', '+48 345 678 901', 'piotr@email.com', 2),       -- Owner 1's salon specialist
+    ('Zofia', 'Kowal', '+48 234 567 890', 'zofia@email.com', 2),            -- Owner 1's salon specialist
+    ('Katarzyna', 'Wójcik', '+48 456 789 012', 'katarzyna@email.com', 1),   -- Owner 2
+    ('Tomasz',      'Kowalczyk', '+48 567 890 123', 'tomasz@email.com', 2), -- Owner 2's salon specialist
+    ('Agnieszka', 'Kamińska', '+48 678 901 234', 'agnieszka@email.com', 2), -- Owner 2's salon specialist
+    ('Michał', 'Lewandowski', '+48 789 012 345', 'michal@email.com', 2),    -- Owner 2's salon specialist
+    ('Ewa', 'Zielińska', '+48 890 123 456', 'ewa@email.com', 3),            -- Client 1
+    ('Krzysztof', 'Szuman', '+48 901 234 567', 'krzysztof@email.com', 3);   -- Client 2
+
+
+-- User credentials (all the same idk whats the unhasded version ask michal XD)
+INSERT INTO user_credentials(user_id, hashed_password) VALUES 
+    (1, 'scrypt:32768:8:1$16wml1novyyNs8WH$f24ffca86b7bfcab03de0fdfbd4887cb54b784f49bbcc9849f9db047ced4de10bd361a445a27b7819fa3acb03db524a3b2eb08ff547e1a3aaf5b6ca4b5511018'),
+    (1, 'scrypt:32768:8:1$16wml1novyyNs8WH$f24ffca86b7bfcab03de0fdfbd4887cb54b784f49bbcc9849f9db047ced4de10bd361a445a27b7819fa3acb03db524a3b2eb08ff547e1a3aaf5b6ca4b5511018'), 
+    (2, 'scrypt:32768:8:1$16wml1novyyNs8WH$f24ffca86b7bfcab03de0fdfbd4887cb54b784f49bbcc9849f9db047ced4de10bd361a445a27b7819fa3acb03db524a3b2eb08ff547e1a3aaf5b6ca4b5511018'), 
+    (3, 'scrypt:32768:8:1$16wml1novyyNs8WH$f24ffca86b7bfcab03de0fdfbd4887cb54b784f49bbcc9849f9db047ced4de10bd361a445a27b7819fa3acb03db524a3b2eb08ff547e1a3aaf5b6ca4b5511018'), 
+    (4, 'scrypt:32768:8:1$16wml1novyyNs8WH$f24ffca86b7bfcab03de0fdfbd4887cb54b784f49bbcc9849f9db047ced4de10bd361a445a27b7819fa3acb03db524a3b2eb08ff547e1a3aaf5b6ca4b5511018'), 
+    (5, 'scrypt:32768:8:1$16wml1novyyNs8WH$f24ffca86b7bfcab03de0fdfbd4887cb54b784f49bbcc9849f9db047ced4de10bd361a445a27b7819fa3acb03db524a3b2eb08ff547e1a3aaf5b6ca4b5511018'), 
+    (6, 'scrypt:32768:8:1$16wml1novyyNs8WH$f24ffca86b7bfcab03de0fdfbd4887cb54b784f49bbcc9849f9db047ced4de10bd361a445a27b7819fa3acb03db524a3b2eb08ff547e1a3aaf5b6ca4b5511018'), 
+    (7, 'scrypt:32768:8:1$16wml1novyyNs8WH$f24ffca86b7bfcab03de0fdfbd4887cb54b784f49bbcc9849f9db047ced4de10bd361a445a27b7819fa3acb03db524a3b2eb08ff547e1a3aaf5b6ca4b5511018'), 
+    (8, 'scrypt:32768:8:1$16wml1novyyNs8WH$f24ffca86b7bfcab03de0fdfbd4887cb54b784f49bbcc9849f9db047ced4de10bd361a445a27b7819fa3acb03db524a3b2eb08ff547e1a3aaf5b6ca4b5511018'), 
+    (9, 'scrypt:32768:8:1$16wml1novyyNs8WH$f24ffca86b7bfcab03de0fdfbd4887cb54b784f49bbcc9849f9db047ced4de10bd361a445a27b7819fa3acb03db524a3b2eb08ff547e1a3aaf5b6ca4b5511018'), 
+    (10, 'scrypt:32768:8:1$16wml1novyyNs8WH$f24ffca86b7bfcab03de0fdfbd4887cb54b784f49bbcc9849f9db047ced4de10bd361a445a27b7819fa3acb03db524a3b2eb08ff547e1a3aaf5b6ca4b5511018');
+
+
+-- Owners
+INSERT INTO "owner" (user_id) VALUES (1), (5);
+
+
+-- Addresses - 2 for the clients, 2 for the salons
+INSERT INTO "address" (street_name, street_number, postcode, city, country) VALUES
+    ('Kwiatowa', '12A', '00-001', 'Warszawa', 'Polska'), 
+    ('Słoneczna', '34', '00-002', 'Warszawa', 'Polska'),
+    ('Leśna', '56B', '00-003', 'Warszawa', 'Polska'),
+    ('Wiosenna', '78C', '00-004', 'Warszawa', 'Polska');
+
+
+-- Clients
+INSERT INTO "client" (user_id, address_id) VALUES (9, 1), (10, 2);
+
+
+-- Salons
+INSERT INTO "salon" (name, type, description, phone, owner_id, address_id, images_id) VALUES
+    ('Wolę kręcone', 'fryzjer', 'Specjalizuję się w strzyżeniu oraz dbaniu o włosy kręcone', '+48 223 456 789', 1, 3, 1),
+    ('Boki krótko & Góra długo', 'barber', 'Można nam powierzyć swoje włosy i zarost', '+48 334 567 890', 2, 4, 2);
+
+
+-- Services 
+INSERT INTO "service" (name, description, cost, "time", service_type_id, salon_id) VALUES
+    -- Services for salon 1
+    ('Damskie włosy długie: strzyżenie', 'Mycie włosów i strzyżenie', 150, '1h', 1, 1),
+    ('Damskie włosy długie: strzyżenie i stylizacja', 'Mycie włosów, strzyżenie i stylizacja', 250, '1.5h', 1, 1),
+    -- Services for salon 2
+    ('Strzyżenie włosów', 'Brak opisu', 120, '1h', 2, 2),
+    ('Strzyżenie brody', 'Brak opisu', 100, '1h', 2, 2),
+    ('Strzyżenie wąsów', 'Brak opisu', 50, '30m', 2, 2),
+    ('Strzyżenie pakiet: włosy + broda + wąs', 'Brak opisu', 100, '1.5h', 2, 2),
+    ('Stylizacja', 'Brak opisu', 50, '30m', 2, 2),
+    ('Golenie maszynką', 'Brak opisu', 30, '30m', 2, 2);
+
+
+-- Specialists
+INSERT INTO "specialist" (user_id, salon_id, images_id) VALUES
+    -- Salon 1 specialists
+    (2, 1, 1), 
+    (3, 1, 1),
+    (4, 1, 1),
+    -- Salon 2 specialists
+    (6, 2, 2),
+    (7, 2, 2),
+    (8, 2, 2);
+
+
+-- Offered services
+INSERT INTO "offer" (specialist_id, service_id) VALUES 
+    -- Salon 1
+    (1, 1),
+    (2, 2),
+    (3, 1), (3, 2),
+    -- Salon 2
+    (4, 3), (4, 4), (4, 5), (4, 6),
+    (5, 7),
+    (6, 5), (6, 8);
+
+
+-- Timeslots
+INSERT INTO "timeslot" (id, start_hourtime, end_hourtime) VALUES
+    -- 30 minute timeslots 
+    (1, '8:00', '8:30'),
+    (2, '8:30', '9:00'),
+    (3, '9:00', '9:30'),
+    (4, '9:30', '10:00'),
+    (5, '10:00', '10:30'),
+    (6, '10:30', '11:00'),
+    (7, '11:00', '11:30'),
+    (8, '11:30', '12:00'),
+    (9, '12:00', '12:30'),
+    (10, '12:30', '13:00'),
+    (11, '13:00', '13:30'),
+    (12, '13:30', '14:00'),
+    (13, '14:00', '14:30'),
+    (14, '14:30', '15:00'),
+    (15, '15:00', '15:30'),
+    (16, '15:30', '16:00'),
+    -- 1 hour timeslots
+    (17, '8:00', '9:00'),
+    (18, '9:00', '10:00'),
+    (19, '10:00', '11:00'),
+    (20, '11:00', '12:00'),
+    (21, '12:00', '13:00'),
+    (22, '13:00', '14:00'),
+    (23, '14:00', '15:00'),
+    (24, '15:00', '16:00'),
+    -- 2 hour timeslots
+    (25, '8:00', '10:00'),
+    (26, '10:00', '12:00'),
+    (27, '12:00', '14:00'),
+    (28, '14:00', '16:00');
+
+
+-- Availability
+INSERT INTO "availability" (specialist_id, timeslot_id) VALUES
+    -- Salon 1
+    -- Specialist 1 1 hours slots from 8:00 to 16:00
+    (1, 17), (1, 18), (1, 19), (1, 20), (1, 21), (1, 22), (1, 23), (1, 24),
+    -- Specialist 2&3 2 hours slots from 8:00 to 16:00
+    (2, 25), (2, 26), (2, 27), (2, 28), 
+    (3, 25), (3, 26), (3, 27), (3, 28),
+    -- Salon 2
+    -- Specialist 4 2 hour slots from 8:00 to 16:00 (haircut, beard or pack of all)
+    (4, 25), (4, 26), (4, 27), (4, 28),
+    -- Specialist 5 30 minute slots from 8:00 to 16:00 (stylizing)
+    (5, 1), (5, 2), (5, 3), (5, 4), (5, 5), (5, 6), (5, 7), (5, 8),
+    (5, 9), (5, 10), (5, 11), (5, 12), (5, 13), (5, 14), (5, 15), (5, 16),
+    -- Specialist 6 30 minute slots from 8:00 to 16:00 (mustache or hair with machine)
+    (6, 1), (6, 2), (6, 3), (6, 4), (6, 5), (6, 6), (6, 7), (6, 8),
+    (6, 9), (6, 10), (6, 11), (6, 12), (6, 13), (6, 14), (6, 15), (6, 16);
+
+-- Reviews
+-- TODO: Add reviews
+
+
+-- Appointments
+-- TODO: Add review id
+INSERT INTO "appointment" (status, deposit_status, date, client_id, specialist_id, service_id, timeslot_id) VALUES
+    -- Client 1 appointments
+    ('confirmed', 'paid', '2025-01-01', 1, 1, 1, 17), -- Damskie włosy długie: strzyżenie
+    ('pending', 'not_paid', '2025-01-01', 1, 2, 2, 25), -- Damskie włosy długie: strzyżenie i stylizacja
+    ('cancelled', 'not_paid', '2025-01-01', 1, 3, 1, 18), -- Damskie włosy długie: strzyżenie
+    -- Client 2 appointments
+    ('confirmed', 'paid', '2025-01-01', 2, 4, 4, 26), -- Strzyżenie włosów
+    ('pending', 'not_paid', '2025-01-01', 2, 5, 4, 1), -- Strzyżenie brody
+    ('cancelled', 'not_paid', '2025-01-01', 2, 6, 5, 2); -- Strzyżenie wąsów
+
+
+COMMIT;

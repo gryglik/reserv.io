@@ -8,10 +8,10 @@ function SearchBar({ className }) {
 
     return (
         <form onSubmit={handleSubmit} className={classes.searchBar + " " + className}>
-            <input type="text" placeholder={"what?"}></input>
-            <input type="text" placeholder={"where?"}></input>
-            <input type="date" placeholder={"when?"}></input>
-            <button type="submit">Search</button>
+            <input className={classes.input} type="text" placeholder={"what?"}></input>
+            <input className={classes.input} type="text" placeholder={"where?"}></input>
+            <input className={classes.input} type="date" placeholder={"when?"}></input>
+            <button className="primary" type="submit">Search</button>
         </form>
     );
 }
