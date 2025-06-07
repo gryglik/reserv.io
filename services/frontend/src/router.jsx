@@ -15,7 +15,7 @@ import { createBrowserRouter } from "react-router-dom"
 import { action as authenticationAction } from "./pages/AuthenticationPage/AuthenticationPage"
 import { loader as businessDataLoader } from "./pages/BusinessPage/BusinessPage"
 
-import { action as logOutAction } from "./pages/LogOutPage/LogOutPage"
+import LogOutPage from "./pages/LogOutPage/LogOutPage"
 
 export function prepareRouter() {
     return createBrowserRouter([
@@ -44,7 +44,7 @@ export function prepareRouter() {
             action: authenticationAction,
             children: [
                 { index: true, element: <AuthenticationPage /> },
-                { path: "logout", action: logOutAction },
+                { path: "logout", element: <LogOutPage /> },
             ]
         },
         {

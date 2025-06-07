@@ -1,7 +1,44 @@
-import { redirect } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 import { logout } from "../../util/auth.js";
+import { useEffect, useState, useContext } from "react";
+import { LoginContext } from "../../../store/LoginContextProvider";
 
-export async function action() {
-    await logout();
-    return redirect("/");
+export default function LogOutPage() {
+    const navigate = useNavigate();
+    const [didLogoutFinish, setDidLogoutFinish] = useState(false);
+    const { setIsLoggedIn, setUserName, setUserSurname } = useContext(LoginContext);
+
+    useEffect(() => {
+        const performLogout = async () => {
+            await logout();
+            setIsLoggedIn(false);
+            setUserName('');
+            setUserSurname('');
+            setDidLogoutFinish(true);
+
+            setTimeout(() => {
+                navigate('/');
+            }, 2000); // Redirect after 2 seconds
+        };
+
+        performLogout();
+    }, [navigate, setIsLoggedIn, setUserName, setUserSurname]);
+
+
+
+    return (
+        <div>
+            {!didLogoutFinish && <LogOutProgress />}
+            {didLogoutFinish && <LogOutFinished />}
+        </div>
+    )
+
+}
+
+function LogOutProgress() {
+    return <h1>Logging out...</h1>
+}
+
+function LogOutFinished() {
+    return <h1>You have been logged out successfully.</h1>
 }
