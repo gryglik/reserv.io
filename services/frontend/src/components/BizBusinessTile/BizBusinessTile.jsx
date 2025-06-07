@@ -9,7 +9,7 @@ export default function BizBusinessTile({ salon }) {
     <Link to={`/biz/businesses/${salon.id}`} className={classes.linkWrapper}>
       <div className={classes.tile}>
         <div className={classes.imageSection}>
-          <img src={salon.image_paths[0]} alt={salon.name} className={classes.image} />
+          <img src={salon.image_paths?.[0]} alt={salon.name} className={classes.image} />
         </div>
 
         <div className={classes.infoSection}>
@@ -27,10 +27,10 @@ export default function BizBusinessTile({ salon }) {
               Usługi
             </button>
             <button
-              className={`${classes.tabButton} ${activeTab === "personnel" ? classes.active : ""}`}
+              className={`${classes.tabButton} ${activeTab === "personel" ? classes.active : ""}`}
               onClick={(e) => {
                 e.preventDefault();
-                setActiveTab("personnel");
+                setActiveTab("personel");
               }}
             >
               Personel
@@ -40,30 +40,31 @@ export default function BizBusinessTile({ salon }) {
           <div className={classes.tabContent} onClick={(e) => e.preventDefault()}>
             {activeTab === "services" && (
               <ul>
-                {salon.services.map(service => (
+                {salon.services?.map(service => (
                   <li key={service.id} className={classes.serviceItem}>
                     <strong>{service.name}</strong> – {service.cost} zł, {service.time}
                     <br />
                     <em>{service.description}</em>
                   </li>
-                ))}
+                )) || <li>Brak usług do wyświetlenia</li>}
               </ul>
             )}
 
-            {activeTab === "personnel" && (
+            {activeTab === "personel" && (
               <ul>
-                {salon.personnel.map(person => (
+                {salon.personel?.map(person => (
                   <li key={person.id} className={classes.personItem}>
                     <strong>{person.name} {person.surname}</strong>
                     <br />
-                    <span>Usługi: {
-                      person.offers.map(offer => {
-                        const service = salon.services.find(s => s.id === offer.service_id);
+                    <span>
+                      Usługi:{" "}
+                      {person.offers?.map(offer => {
+                        const service = salon.services?.find(s => s.id === offer.service_id);
                         return service ? service.name : "Nieznana usługa";
-                      }).join(", ")
-                    }</span>
+                      }).join(", ") || "Brak ofert"}
+                    </span>
                   </li>
-                ))}
+                )) || <li>Brak personelu do wyświetlenia</li>}
               </ul>
             )}
           </div>

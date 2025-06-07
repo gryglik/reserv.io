@@ -40,3 +40,7 @@
 .addButton:hover {
   background-color: #333;
 }
+
+.container {
+  min-height: 66vh;
+}

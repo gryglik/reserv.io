@@ -1,5 +1,6 @@
 .container {
   max-width: 900px;
+  min-height: 63vh;
   margin: 20px auto;
   font-family: Arial, sans-serif;
   padding: 0 15px;
