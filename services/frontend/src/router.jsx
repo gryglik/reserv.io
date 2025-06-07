@@ -15,6 +15,7 @@ import { createBrowserRouter } from "react-router-dom"
 import { action as authenticationAction } from "./pages/AuthenticationPage/AuthenticationPage"
 import { loader as businessDataLoader } from "./pages/BusinessPage/BusinessPage"
 
+import { action as logOutAction } from "./pages/LogOutPage/LogOutPage"
 
 export function prepareRouter() {
     return createBrowserRouter([
@@ -41,7 +42,10 @@ export function prepareRouter() {
             path: '/auth',
             errorElement: <ErrorPage />,
             element: <AuthenticationPage />,
-            action: authenticationAction
+            action: authenticationAction,
+            children: [
+                { path: "logout", action: logOutAction },
+            ]
         },
         {
             path: '/biz',
@@ -49,7 +53,7 @@ export function prepareRouter() {
             children: [
                 { index: true, element: <BizHomePage /> },
                 { path: "mybusinesses", element: <BizMyBusinesses /> },
-                { path: "timetable", element: <BizTimetable />}
+                { path: "timetable", element: <BizTimetable /> }
             ]
         }
     ])
