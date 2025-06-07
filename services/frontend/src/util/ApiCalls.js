@@ -113,6 +113,24 @@ export async function sendSignUpRequest(signUpData) {
     });
 }
 
+export async function sendLoginStatusRequest() {
+    console.log("checking loging status");
+    return new Promise((resolve) => {
+        setTimeout(() => {
+            resolve(new Response(JSON.stringify({
+                name: "Jan",
+                surname: "Kowalski",
+                email: "testtest@gmail.com",
+                phoneNumber: "+48123456789",
+                isLoggedIn: true
+            }), {
+                status: StatusCodes.OK,
+                headers: { "Content-Type": "application/json" }
+            }));
+        }, 1000);
+    });
+}
+
 export async function fetchAvailabilityForWeek(businessId, personnelId, weekStartDate) {
     console.log("fetchAvailabilityForWeek", businessId, personnelId, weekStartDate);
     return new Promise((resolve) => {
