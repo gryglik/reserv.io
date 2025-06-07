@@ -8,16 +8,6 @@ export default function BizMyBusinesses() {
   const [filter, setFilter] = useState("");
   const ownerId = 1;
 
-  useEffect(() => {
-  fetch(`http://127.0.0.1:5000/info/owner/1/salons`)
-    .then(res => {
-      if (!res.ok) throw new Error(res.statusText);
-      return res.json();
-    })
-    .then(data => console.log("Dane z backendu:", data))
-    .catch(err => console.error("Błąd fetch:", err));
-  }, []);
-
   const fetchSalons = useCallback(() => fetchOwnerSalons(ownerId), [ownerId]);
 
   const [isFetching, error, salons] = useFetch(fetchSalons, []);

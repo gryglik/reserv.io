@@ -203,3 +203,18 @@ export async function sendBookingRequest(personnelId, businessId, serviceId, dat
     });
 
 }
+
+export async function fetchOwnerSalons(ownerId) {
+    try {
+        const response = await fetch(`http://127.0.0.1:5000/info/owner/${ownerId}/salons`);
+        if (!response.ok) {
+            throw new Error(`Failed to fetch salons: ${response.statusText}`);
+        }
+
+        const data = await response.json();
+        return data;
+    } catch (err) {
+        console.error("fetchOwnerSalons error:", err);
+        throw err;
+    }
+}
