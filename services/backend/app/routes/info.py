@@ -5,6 +5,7 @@ from ..serializers.salon_seralizer import SalonSerializer
 import json
 
 from ..db import db
+from ..storage import s3
 
 bp = Blueprint("info", __name__, url_prefix="/info")
 
@@ -21,9 +22,10 @@ def get_service_types():
     ])
 
 
-@bp.route("/images/<path:filename>", methods=["GET"])
-def serve_image(filename):
-    return send_from_directory("images", filename)
+@bp.route('/images/<filename>', methods=["GET"])
+def get_image(filename):
+    obj = s3.get_object(Bucket='images', Key=filename)
+    return Response(obj['Body'].read(), mimetype='image/jpeg')
 
 
 @bp.route("/salon/<int:id>", methods=["GET"])

@@ -8,4 +8,11 @@ done
 
 echo "Database detected"
 
+echo "Waiting for MinIO..."
+while ! nc -z salonique-storage 9000; do
+  sleep 2
+done
+echo "MinIO is up!"
+
+
 flask --app app run --debug --host=0.0.0.0
