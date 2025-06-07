@@ -1,19 +1,19 @@
 #!/bin/sh
-
 set -e
 
-sleep 1
 
-mc alias set local http://127.0.0.1:9000 "$MINIO_ROOT_USER" "$MINIO_ROOT_PASSWORD"
+sleep 5
 
+/usr/bin/mc alias set dockerminio http://localhost:9000 minioadmin minioadmin
 
-BUCKET=images
-
-if ! mc ls local | grep -q "$BUCKET"; then
-  echo "==> Tworzenie bucketa: $BUCKET"
-  mc mb local/$BUCKET
+if /usr/bin/mc ls dockerminio/images >/dev/null 2>&1; then
+  echo "Bucket 'images' już istnieje, pomijam tworzenie i kopiowanie"
+else
+  echo "Tworzę bucket 'images' i kopiuję pliki"
+  /usr/bin/mc mb dockerminio/images
+  /usr/bin/mc cp /data/*.jpg dockerminio/images
 fi
 
-echo "==> Kopiowanie plików JPG do bucketa images"
-mc cp /data/*.jpg local/images
+kill %1
 
+exec minio server --console-address ":9001" /data

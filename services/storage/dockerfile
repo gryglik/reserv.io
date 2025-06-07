@@ -1,12 +1,6 @@
-FROM bitnami/minio:2022
-
-USER root
-
-WORKDIR /app
+FROM minio/minio:latest
 
 COPY entrypoint.sh /entrypoint.sh
 RUN chmod +x /entrypoint.sh
 
-USER 1001
-
-ENTRYPOINT [ "/entrypoint.sh" ]
+ENTRYPOINT ["/entrypoint.sh"]
