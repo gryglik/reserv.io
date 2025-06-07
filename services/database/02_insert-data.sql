@@ -192,12 +192,12 @@ INSERT INTO "availability" (specialist_id, timeslot_id) VALUES
 INSERT INTO "appointment" (status, deposit_status, date, client_id, specialist_id, service_id, timeslot_id) VALUES
     -- Client 1 appointments
     ('confirmed', 'paid', '2025-01-01', 1, 1, 1, 17), -- Damskie włosy długie: strzyżenie
-    ('pending', 'not_paid', '2025-01-01', 1, 2, 2, 25), -- Damskie włosy długie: strzyżenie i stylizacja
-    ('cancelled', 'not_paid', '2025-01-01', 1, 3, 1, 18), -- Damskie włosy długie: strzyżenie
+    ('not confirmed', 'not paid', '2025-01-01', 1, 2, 2, 25), -- Damskie włosy długie: strzyżenie i stylizacja
+    ('cancelled', 'not paid', '2025-01-01', 1, 3, 1, 18), -- Damskie włosy długie: strzyżenie
     -- Client 2 appointments
     ('confirmed', 'paid', '2025-01-01', 2, 4, 4, 26), -- Strzyżenie włosów
-    ('pending', 'not_paid', '2025-01-01', 2, 5, 4, 1), -- Strzyżenie brody
-    ('cancelled', 'not_paid', '2025-01-01', 2, 6, 5, 2); -- Strzyżenie wąsów
+    ('not confirmed', 'not paid', '2025-01-01', 2, 5, 4, 1), -- Strzyżenie brody
+    ('cancelled', 'not paid', '2025-01-01', 2, 6, 5, 2); -- Strzyżenie wąsów
 
 
 COMMIT;
