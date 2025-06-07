@@ -41,9 +41,9 @@ export function prepareRouter() {
         {
             path: '/auth',
             errorElement: <ErrorPage />,
-            element: <AuthenticationPage />,
             action: authenticationAction,
             children: [
+                { index: true, element: <AuthenticationPage /> },
                 { path: "logout", action: logOutAction },
             ]
         },
