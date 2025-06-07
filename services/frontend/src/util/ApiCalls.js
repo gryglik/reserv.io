@@ -131,6 +131,18 @@ export async function sendLoginStatusRequest() {
     });
 }
 
+export async function sendLogoutRequest() {
+    console.log("logging out");
+    return new Promise((resolve) => {
+        setTimeout(() => {
+            resolve(new Response(JSON.stringify({ success: true }), {
+                status: StatusCodes.OK,
+                headers: { "Content-Type": "application/json" }
+            }));
+        }, 1000);
+    });
+}
+
 export async function fetchAvailabilityForWeek(businessId, personnelId, weekStartDate) {
     console.log("fetchAvailabilityForWeek", businessId, personnelId, weekStartDate);
     return new Promise((resolve) => {
