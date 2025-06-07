@@ -15,7 +15,7 @@ class Specialist(db.Model):
     user_id: Mapped[int] = mapped_column(db.ForeignKey("user.id"), nullable=False, unique=True)
     user: Mapped["User"] = relationship("User")
 
-    salon_id: Mapped[int] = mapped_column(db.ForeignKey("salon.id"), nullable=False)
+    salon_id: Mapped[int] = mapped_column(db.ForeignKey("salon.id"), nullable=True)
     salon = relationship("Salon", back_populates="personel")
 
     images_id: Mapped[int] = mapped_column(db.ForeignKey("images.id"), nullable=False)
