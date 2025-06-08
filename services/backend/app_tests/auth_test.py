@@ -14,6 +14,14 @@ def test_login_successful(client):     # noqa: F811
 
     assert response.status_code == 200
 
+    response = client.get("auth/type")
+    assert response.status_code == 200
+    assert response.json == {"type": "client"}
+
+    response = client.get("auth/type")
+    assert response.status_code == 200
+    assert response.json != {"type": "specialist"}
+
 
 def test_login_successful_with_session(client):     # noqa: F811
     response = client.post('/auth/login/client', json={
@@ -259,3 +267,69 @@ def test_login_as_owner(client):     # noqa: F811
     })
 
     assert response.status_code == 401
+
+
+def test_specialist_type(client):     # noqa: F811
+    response = client.post('/auth/register/specialist', json={
+        "name": "testuser3",
+        "surname": "testsurname3",
+        "phone": "testphone3",
+        "email": "test@email3.com",
+        "password": "testpass3"
+    })
+
+    assert response.status_code == 201
+
+    response = client.post('/auth/login/specialist', json={
+        "email": "test@email3.com",
+        "password": "testpass3"
+    })
+
+    response = client.get("auth/type")
+    assert response.status_code == 200
+    assert response.json == {"type": "specialist"}
+
+
+def test_owner_type(client):     # noqa: F811
+    response = client.post('/auth/register/owner', json={
+        "name": "testuser3",
+        "surname": "testsurname3",
+        "phone": "testphone3",
+        "email": "test@email3.com",
+        "password": "testpass3"
+    })
+
+    assert response.status_code == 201
+
+    response = client.post('/auth/login/owner', json={
+        "email": "test@email3.com",
+        "password": "testpass3"
+    })
+
+    response = client.get("auth/type")
+    assert response.status_code == 200
+    assert response.json == {"type": "owner"}
+
+
+def test_lack_of_type(client):     # noqa: F811
+    response = client.post('/auth/register/owner', json={
+        "name": "testuser3",
+        "surname": "testsurname3",
+        "phone": "testphone3",
+        "email": "test@email3.com",
+        "password": "testpass3"
+    })
+
+    assert response.status_code == 201
+
+    response = client.get("auth/type")
+    assert response.status_code == 400
+    assert response.data == b"User logged out"
+    assert response.json != {"type": "owner"}
+
+
+def test_lack_of_type_before_login(client):     # noqa: F811
+    response = client.get("auth/type")
+    assert response.status_code == 400
+    assert response.data == b"User logged out"
+    assert response.json != {"type": "owner"}
