@@ -71,10 +71,11 @@ a:hover {
 
 button {
     min-width: 100px;
+    margin: var(--xs-margin);
     border: var(--border);
     border-radius: var(--border-radius);
 
-    padding: 7px;
+    padding: var(--xs-padding);
     background-color: var(--second-color);
 
     box-shadow: var(--default-shadow);
@@ -103,16 +104,19 @@ input
     min-width: 150px;
 
     margin: var(--xs-margin);
-
     padding: var(--xs-padding);
-
     border: none;
+
     background-color: transparent;
     color: var(--text-color);
+
+    box-shadow: var(--default-shadow);
+    border-radius: var(--border-radius);
 }
 
 input:focus {
     outline: none;
+    box-shadow: var(--hover-shadow);
 }
 
 .dark {
