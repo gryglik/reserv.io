@@ -11,11 +11,14 @@ from ..models.images import Images
 bp = Blueprint("auth", __name__, url_prefix="/auth")
 
 
-@bp.route("/login", methods=["POST"])
-def login():
+@bp.route("/login/<choice>", methods=["POST"])
+def login(choice):
     request_data = request.get_json()
     email = request_data.get("email")
     password = request_data.get("password")
+
+    if choice not in {"owner", "specialist", "client"}:
+        return "Missing type of user or incorrect one", 400
 
     if not email or not password:
         return "Missing username or password", 400
@@ -24,6 +27,13 @@ def login():
 
     if user is None:
         return "Invalid username or password", 401
+
+    if choice == "owner" and db.session.query(Owner).filter_by(user=user).one_or_none() is None:
+        return "This user account is not an owner", 401
+    elif choice == "specialist" and db.session.query(Specialist).filter_by(user=user).one_or_none() is None:
+        return "This user account is not a specialist", 401
+    elif choice == "client" and db.session.query(Client).filter_by(user=user).one_or_none() is None:
+        return "This user account is not a client", 401
 
     if check_password_hash(user.user_credentials.hashed_password, password):
         session.permanent = True

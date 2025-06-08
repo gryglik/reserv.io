@@ -27,7 +27,7 @@ def test_create_salon_not_owner(client):     # noqa: F811
         "password": "zuzapass"
     })
 
-    response = client.post('/auth/login', json={
+    response = client.post('/auth/login/client', json={
         "email": "zuzaw@email.com",
         "password": "zuzapass"
     })
@@ -58,7 +58,7 @@ def test_create_salon_missinf_fields(client):     # noqa: F811
         "password": "zuzapass"
     })
 
-    response = client.post('/auth/login', json={
+    response = client.post('/auth/login/owner', json={
         "email": "zuzaw@email.com",
         "password": "zuzapass"
     })
@@ -88,7 +88,7 @@ def test_create_salon_same_address(client):     # noqa: F811
         "password": "zuzapass"
     })
 
-    response = client.post('/auth/login', json={
+    response = client.post('/auth/login/owner', json={
         "email": "zuzaw@email.com",
         "password": "zuzapass"
     })
