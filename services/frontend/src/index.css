@@ -75,7 +75,9 @@ button {
     border-radius: var(--border-radius);
 
     padding: 7px;
-    background-color: transparent;
+    background-color: var(--second-color);
+
+    box-shadow: var(--default-shadow);
 
     cursor: pointer;
 }
