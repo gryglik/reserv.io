@@ -11,11 +11,14 @@ from ..models.images import Images
 bp = Blueprint("auth", __name__, url_prefix="/auth")
 
 
-@bp.route("/login", methods=["POST"])
-def login():
+@bp.route("/login/<choice>", methods=["POST"])
+def login(choice):
     request_data = request.get_json()
     email = request_data.get("email")
     password = request_data.get("password")
+
+    if choice not in {"owner", "specialist", "client"}:
+        return "Missing type of user or incorrect one", 400
 
     if not email or not password:
         return "Missing username or password", 400
@@ -24,6 +27,9 @@ def login():
 
     if user is None:
         return "Invalid username or password", 401
+
+    if choice != get_user_role(user):
+        return f"This user account is not a {choice}", 401
 
     if check_password_hash(user.user_credentials.hashed_password, password):
         session.permanent = True
@@ -99,3 +105,33 @@ def logout():
 
     session.pop("user_id", None)
     return "Logged out successfully", 200
+
+
+@bp.route("/type", methods=["GET"])
+def get_type():
+    user_id = session.get("user_id")
+
+    if not user_id:
+        return "User logged out", 400
+
+    user = db.session.query(User).filter_by(id=user_id).one_or_none()
+
+    if user is None:
+        return "User does not exist", 401
+
+    role = get_user_role(user)
+
+    if role is None:
+        return "This user account does not have a valid role", 401
+
+    return {"type": role}, 200
+
+
+def get_user_role(user):
+    if db.session.query(Owner).filter_by(user=user).one_or_none() is not None:
+        return "owner"
+    elif db.session.query(Specialist).filter_by(user=user).one_or_none() is not None:
+        return "specialist"
+    elif db.session.query(Client).filter_by(user=user).one_or_none() is not None:
+        return "client"
+    return None
