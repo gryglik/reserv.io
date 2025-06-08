@@ -2,6 +2,7 @@
     padding: var(--xl-padding);
     width: 100%;
     height: 100%;
+    box-sizing: border-box;
 }
 
 .category {
@@ -30,8 +31,8 @@
 .categoriesGrid {
     display: flex;
     flex-wrap: wrap;
-    padding: 1rem;
-    gap: 1.5rem;
+    padding: var(--padding);
+    gap: var(--gap);
     width: 100%;
 }
 
