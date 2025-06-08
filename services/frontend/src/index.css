@@ -43,6 +43,7 @@
     --padding: 10px;
     --xl-padding: 20px;
 
+    --xs-gap: 10px;
     --gap: 20px;
 }
 
@@ -71,6 +72,7 @@ a:hover {
 
 button {
     min-width: 100px;
+    min-height: 30px;
     margin: var(--xs-margin);
     border: var(--border);
     border-radius: var(--border-radius);
