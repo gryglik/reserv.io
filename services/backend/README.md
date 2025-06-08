@@ -39,11 +39,10 @@ Domyślnie: `False`
 ## 🧾 Spis treści
 
 - [Autoryzacja](#autoryzacja)
-  - [POST /auth/register/owner](#post-register-owner)
-  - [POST /auth/register/specialist]
-  - [POST /auth/register/client] ? with default address
-  - [POST /auth/login](#post-login)
+  - [POST /auth/register/<choice>](#post-register)
+  - [POST /auth/login/<choice>](#post-login)
   - [POST /auth/logout](#post-logout)
+  - [GET /auth/type](#get-type)
 
 - [Endpoints](#endpoints)
   - [GET /info/types](#get-types)
@@ -56,7 +55,7 @@ Domyślnie: `False`
 
 ## Autoryzacja
 
-### 🔐 POST `/auth/login`
+### 🔐 POST `/auth/login/<choice>`
 <a id="post-login"></a>
 
 **Opis:** Loguje użytkownika na podstawie e-maila i hasła.
@@ -70,8 +69,8 @@ Domyślnie: `False`
 }
 ```
 
-### 🔐 POST `/auth/register/owner`
-<a id="post-register-owner"></a>
+### 🔐 POST `/auth/register/<choice>`
+<a id="post-register"></a>
 
 **Opis:** Rejestruje użytkownika jako właściciela salonu.
 
@@ -98,6 +97,17 @@ Logged out successfully
 
 - **400 Bad Request**  
 Jeśli użytkownik nie jest zalogowany (brak `user_id` w sesji), zwraca komunikat:  Already logged out
+
+### 🔹 GET `/auth/type`  
+<a id="get-type"></a>
+
+**Opis:** Zwraca typ użytkownika.  
+**Response (200):**
+```json
+{
+    "type": "owner"
+}
+```
 
 ## Endpointy
 
