@@ -36,7 +36,7 @@
     --xs-margin: 5px;
     --margin: 10px;
 
-    --border: 1px solid rgb(58, 58, 58);
+    --border: none;
     --border-radius: 10px;
 
     --xs-padding: 5px;
@@ -80,23 +80,6 @@ button {
     cursor: pointer;
 }
 
-input
-{
-    min-width: 150px;
-
-    margin: var(--xs-margin);
-
-    padding: var(--xs-padding);
-
-    border: none;
-    background-color: transparent;
-    color: var(--text-color);
-}
-
-input:focus {
-    outline: none;
-}
-
 button.primary {
     background-color: var(--first-color);
 }
@@ -113,6 +96,22 @@ button:hover.dark {
     background-color: var(--dark-button-background-hover);
 }
 
+input
+{
+    min-width: 150px;
+
+    margin: var(--xs-margin);
+
+    padding: var(--xs-padding);
+
+    border: none;
+    background-color: transparent;
+    color: var(--text-color);
+}
+
+input:focus {
+    outline: none;
+}
 
 .dark {
     color: var(--dark-button-color);
