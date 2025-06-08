@@ -7,7 +7,7 @@ def test_always_true():
 
 
 def test_login_successful(client):     # noqa: F811
-    response = client.post('/auth/login', json={
+    response = client.post('/auth/login/client', json={
         "email": "test@email.com",
         "password": "testpass"
     })
@@ -16,7 +16,7 @@ def test_login_successful(client):     # noqa: F811
 
 
 def test_login_successful_with_session(client):     # noqa: F811
-    response = client.post('/auth/login', json={
+    response = client.post('/auth/login/client', json={
         "email": "test@email.com",
         "password": "testpass"
     })
@@ -28,7 +28,7 @@ def test_login_successful_with_session(client):     # noqa: F811
 
 
 def test_login_invalid_password(client):     # noqa: F811
-    response = client.post('/auth/login', json={
+    response = client.post('/auth/login/client', json={
         "email": "test@email.com",
         "password": "Testpass"
     })
@@ -39,7 +39,7 @@ def test_login_invalid_password(client):     # noqa: F811
 
 
 def test_login_invalid_email(client):     # noqa: F811
-    response = client.post('/auth/login', json={
+    response = client.post('/auth/login/client', json={
         "email": "test2@emial.com",
         "password": "testpass"
     })
@@ -49,7 +49,7 @@ def test_login_invalid_email(client):     # noqa: F811
 
 
 def test_login_missing_fields(client):     # noqa: F811
-    response = client.post('/auth/login', json={
+    response = client.post('/auth/login/client', json={
         "email": "",
         "password": ""
     })
@@ -60,11 +60,11 @@ def test_login_missing_fields(client):     # noqa: F811
 
 def test_register_successful_owner(client):     # noqa: F811
     response = client.post('/auth/register/owner', json={
-        "name": "testuser2",
-        "surname": "testsurname2",
-        "phone": "testphone2",
-        "email": "test@email2.com",
-        "password": "testpass2"
+        "name": "testuser3",
+        "surname": "testsurname3",
+        "phone": "testphone3",
+        "email": "test@email3.com",
+        "password": "testpass3"
     })
 
     assert response.status_code == 201
@@ -73,11 +73,11 @@ def test_register_successful_owner(client):     # noqa: F811
 
 def test_register_successful_specialist(client):     # noqa: F811
     response = client.post('/auth/register/specialist', json={
-        "name": "testuser2",
-        "surname": "testsurname2",
-        "phone": "testphone2",
-        "email": "test@email2.com",
-        "password": "testpass2"
+        "name": "testuser3",
+        "surname": "testsurname3",
+        "phone": "testphone3",
+        "email": "test@email3.com",
+        "password": "testpass3"
     })
 
     assert response.status_code == 201
@@ -86,10 +86,10 @@ def test_register_successful_specialist(client):     # noqa: F811
 
 def test_register_successful_client(client):     # noqa: F811
     response = client.post('/auth/register/client', json={
-        "name": "testuser2",
-        "surname": "testsurname2",
-        "phone": "testphone2",
-        "email": "test@email2.com",
+        "name": "testuser3",
+        "surname": "testsurname3",
+        "phone": "testphone3",
+        "email": "test@email3.com",
         "password": "testpass2"
     })
 
@@ -150,7 +150,7 @@ def test_register_missing_fields(client):     # noqa: F811
 
 
 def test_logout_successful(client):     # noqa: F811
-    response = client.post('/auth/login', json={
+    response = client.post('/auth/login/client', json={
         "email": "test@email.com",
         "password": "testpass"
     })
@@ -165,7 +165,7 @@ def test_logout_successful(client):     # noqa: F811
 
 
 def test_already_logged_out(client):     # noqa: F811
-    response = client.post('/auth/login', json={
+    response = client.post('/auth/login/client', json={
         "email": "test@email.com",
         "password": "testpass"
     })
@@ -175,3 +175,87 @@ def test_already_logged_out(client):     # noqa: F811
     response = client.post('/auth/logout')
     response = client.post('/auth/logout')
     assert response.status_code == 400
+
+
+def test_login_as_owner_when_client(client):     # noqa: F811
+    response = client.post('/auth/login/owner', json={
+        "email": "test@email.com",
+        "password": "testpass"
+    })
+
+    assert response.status_code == 401
+
+
+def test_login_as_specialist_when_client(client):     # noqa: F811
+    response = client.post('/auth/login/specialist', json={
+        "email": "test@email.com",
+        "password": "testpass"
+    })
+
+    assert response.status_code == 401
+
+
+def test_login_as_specialist(client):     # noqa: F811
+    response = client.post('/auth/register/specialist', json={
+        "name": "testuser3",
+        "surname": "testsurname3",
+        "phone": "testphone3",
+        "email": "test@email3.com",
+        "password": "testpass3"
+    })
+
+    assert response.status_code == 201
+
+    response = client.post('/auth/login/specialist', json={
+        "email": "test@email3.com",
+        "password": "testpass3"
+    })
+
+    assert response.status_code == 200
+
+    response = client.post('/auth/login/client', json={
+        "email": "test@email3.com",
+        "password": "testpass3"
+    })
+
+    assert response.status_code == 401
+
+    response = client.post('/auth/login/owner', json={
+        "email": "test@email3.com",
+        "password": "testpass3"
+    })
+
+    assert response.status_code == 401
+
+
+def test_login_as_owner(client):     # noqa: F811
+    response = client.post('/auth/register/owner', json={
+        "name": "testuser3",
+        "surname": "testsurname3",
+        "phone": "testphone3",
+        "email": "test@email3.com",
+        "password": "testpass3"
+    })
+
+    assert response.status_code == 201
+
+    response = client.post('/auth/login/owner', json={
+        "email": "test@email3.com",
+        "password": "testpass3"
+    })
+
+    assert response.status_code == 200
+
+    response = client.post('/auth/login/client', json={
+        "email": "test@email3.com",
+        "password": "testpass3"
+    })
+
+    assert response.status_code == 401
+
+    response = client.post('/auth/login/specialist', json={
+        "email": "test@email3.com",
+        "password": "testpass3"
+    })
+
+    assert response.status_code == 401
