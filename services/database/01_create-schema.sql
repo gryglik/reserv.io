@@ -54,8 +54,8 @@ CREATE TABLE IF NOT EXISTS public.timeslot
 (
     id              bigint NOT NULL GENERATED ALWAYS AS IDENTITY,
     -- name            text NOT NULL,
-    start_hourtime  text NOT NULL, 
-    end_hourtime    text NOT NULL,
+    start_hourtime  TIME NOT NULL, 
+    end_hourtime    TIME NOT NULL,
     -- appointment_id  bigint NOT NULL,
 
     PRIMARY KEY (id)
