@@ -1,5 +1,6 @@
 import { StatusCodes } from "http-status-codes";
 
+const API_BASE_URL = "http://localhost:8000"
 
 export async function fetchPopularCategories(signal) {
     const mockCategories = [
@@ -97,38 +98,83 @@ export async function fetchTopBusinesses() {
 }
 
 export async function sendLogInRequest(logInData) {
-    console.log("loged in");
-    return new Response(JSON.stringify({ token: "ok" }), {
-        status: StatusCodes.OK,
-        headers: { "Content-Type": "application/json" }
+    const link = API_BASE_URL + "/auth/login/client";
+
+    const response = await fetch(link, {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify(logInData)
     });
+
+    if (!response.ok) {
+        throw new Error("Failed to log in");
+    }
+
+    return response;
+    // const data = await response.json();
+
+    // console.log("loged in");
+    // return new Response(JSON.stringify({ token: "ok" }), {
+    //     status: StatusCodes.OK,
+    //     headers: { "Content-Type": "application/json" }
+    // });
 
 }
 
 export async function sendSignUpRequest(signUpData) {
-    console.log("signed up");
-    return new Response(JSON.stringify({ token: "ok" }), {
-        status: StatusCodes.OK,
-        headers: { "Content-Type": "application/json" }
+    const link = API_BASE_URL + "/auth/register/client";
+
+    const response = await fetch(link, {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify(signUpData)
     });
+
+    if (!response.ok) {
+        throw new Error("Failed to sign up");
+    }
+    return response;
+
+    // console.log("signed up");
+    // return new Response(JSON.stringify({ token: "ok" }), {
+    //     status: StatusCodes.OK,
+    //     headers: { "Content-Type": "application/json" }
+    // });
 }
 
 export async function sendLoginStatusRequest() {
-    console.log("checking loging status");
-    return new Promise((resolve) => {
-        setTimeout(() => {
-            resolve(new Response(JSON.stringify({
-                name: "Jan",
-                surname: "Kowalski",
-                email: "testtest@gmail.com",
-                phoneNumber: "+48123456789",
-                isLoggedIn: true
-            }), {
-                status: StatusCodes.OK,
-                headers: { "Content-Type": "application/json" }
-            }));
-        }, 1000);
+    const link = API_BASE_URL + "/user/type";
+
+    const response = await fetch(link, {
+        method: "GET",
+        headers: {
+            "Content-Type": "application/json",
+        }
     });
+    if (!response.ok) {
+        throw new Error("Failed to check login status");
+    }
+
+    return response;
+    // console.log("checking loging status");
+    // return new Promise((resolve) => {
+    //     setTimeout(() => {
+    //         resolve(new Response(JSON.stringify({
+    //             name: "Jan",
+    //             surname: "Kowalski",
+    //             email: "testtest@gmail.com",
+    //             phoneNumber: "+48123456789",
+    //             isLoggedIn: true
+    //         }), {
+    //             status: StatusCodes.OK,
+    //             headers: { "Content-Type": "application/json" }
+    //         }));
+    //     }, 1000);
+    // });
 }
 
 export async function sendLogoutRequest() {
