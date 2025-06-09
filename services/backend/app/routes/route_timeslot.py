@@ -5,11 +5,11 @@ from ..models import Specialist, Timeslot, Appointment, Availability, Offer, Cli
 from datetime import datetime, timedelta
 
 
-bp = Blueprint("timeslots", __name__, url_prefix="/timeslots")
+bp = Blueprint("timeslot", __name__, url_prefix="/timeslot")
 
 
 # URL
-# /timeslots?salon_id=1&service_id=2&start_date=2025-06-01&end_date=2025-06-30
+# /timeslot?salon_id=1&service_id=2&start_date=2025-06-01&end_date=2025-06-30
 @bp.route("", methods=["GET"])
 def get_free_timeslots_for_service():
     """
@@ -70,7 +70,7 @@ def get_free_timeslots_for_service():
 
 
 # URL
-# timeslots?specialist_id=1&start_date=2025-01-01&end_date=2025-01-01
+# /timeslot?specialist_id=1&start_date=2025-01-01&end_date=2025-01-01
 @bp.route("", methods=["GET"])
 def get_free_timeslots_for_specialist():
     """

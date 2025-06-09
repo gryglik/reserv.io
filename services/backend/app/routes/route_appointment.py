@@ -3,12 +3,12 @@ from flask import Blueprint, request
 from ..db import db, session
 from ..models import Timeslot, Appointment, Client, Specialist
 
-bp = Blueprint("appointments", __name__, url_prefix="/appointments")
+bp = Blueprint("appointment", __name__, url_prefix="/appointment")
 
 
 # URL
-# /appointments/for-user
-@bp.route("/for-user", methods=["GET"])
+# /appointment/for-logged-in-user
+@bp.route("/for-logged-in-user", methods=["GET"])
 def get_appointments_for_user():
     """
     Get all appointments for the logged-in user.
@@ -26,8 +26,8 @@ def get_appointments_for_user():
 
 
 # URL
-# /appointments/for-specialist
-@bp.route("/for-specialist", methods=["GET"])
+# /appointment/for-logged-in-specialist
+@bp.route("/for-logged-in-specialist", methods=["GET"])
 def get_appointments_for_specialist():
     """
     Get all appointments for the logged-in specialist.
@@ -45,8 +45,8 @@ def get_appointments_for_specialist():
 
 
 # URL
-# /apointments?salon_id=1
-@bp.route("", methods=["GET"])
+# /appointment/for-salon?salon_id=1
+@bp.route("/for-salon", methods=["GET"])
 def get_appointments_for_salon():
     """
     Get all appointments for a specific salon.
@@ -113,7 +113,7 @@ def make_appointment_for_user():
 
 
 # URL
-# /appointments/cancel?appointment_id=1
+# /appointment/cancel?appointment_id=1
 @bp.route("/cancel", methods=["POST"])
 def cancel_appointment_for_user():
     """
@@ -140,6 +140,8 @@ def cancel_appointment_for_user():
         return "Appointment cancelled successfully"
 
 
+# URL
+# /appointment/confirm?appointment_id=1
 @bp.route("/confirm", methods=["POST"])
 def confirm_appointment_for_specialist():
     """

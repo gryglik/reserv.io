@@ -3,11 +3,11 @@ from flask import Blueprint, request
 from ..db import db, session
 from ..models import Owner, Specialist, Salon
 
-bp = Blueprint("specialists", __name__, url_prefix="/specialists")
+bp = Blueprint("specialist", __name__, url_prefix="/specialist")
 
 
 # URL
-# /specialists?salon_id=1
+# /specialist?salon_id=1
 @bp.route("", methods=["GET"])
 def get_specialists_for_salon():
     """
@@ -32,7 +32,7 @@ def get_specialists_for_salon():
 
 
 # URL
-# /specialists/delete?specialist_id=1
+# /specialist/delete?specialist_id=1
 def delete_specialist():
     """
     Delete a specialist by ID as an owner.
@@ -61,7 +61,8 @@ def delete_specialist():
 
 
 # URL
-# user id, salon id, images id
+# /specialist/add?salon_id=1&&image_id=1&&name=John Doe
+@bp.route("/add", methods=["POST"])
 def add_specialist():
     """
     Add a new specialist to a salon.
