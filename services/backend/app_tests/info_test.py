@@ -71,7 +71,7 @@ def test_get_salon_info(client, app):  # noqa: F811
         assert salon.id is not None
         assert salon.owner.user.surname == "Doe"
 
-    response = client.get('/info/salon/2')
+    response = client.get('/salon?salon_id=2')
 
     assert response.status_code == 200
     data = response.get_json()
@@ -119,7 +119,7 @@ def test_get_salons_by_owner(client, app):  # noqa: F811
         assert salon.owner.id == 2
         assert salon.owner.user.surname == "Doe"
 
-    response = client.get('/info/owner/2/salons')
+    response = client.get('/salon/owner?owner_id=2')
 
     assert response.status_code == 200
     data = response.get_json()

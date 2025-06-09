@@ -39,22 +39,23 @@ Domyślnie: `False`
 ## 🧾 Spis treści
 
 - [Autoryzacja](#autoryzacja)
-  - [POST /auth/register/owner](#post-register-owner)
-  - [POST /auth/register/specialist]
-  - [POST /auth/register/client] ? with default address
-  - [POST /auth/login](#post-login)
+  - [POST /auth/register/<choice>](#post-register)
+  - [POST /auth/login/<choice>](#post-login)
+  - [POST /auth/logout](#post-logout)
+  - [GET /auth/type](#get-type)
 
 - [Endpoints](#endpoints)
   - [GET /info/types](#get-types)
   - [GET /info/salon/id](#get-salon)
   - [GET /info/owner/id/salons](#get-owner-salons)
   - [POST /create/salon](#post-create-salon)
+  - [GET /user/details](#get-user-details)
 
 ---
 
 ## Autoryzacja
 
-### 🔐 POST `/auth/login`
+### 🔐 POST `/auth/login/<choice>`
 <a id="post-login"></a>
 
 **Opis:** Loguje użytkownika na podstawie e-maila i hasła.
@@ -68,8 +69,8 @@ Domyślnie: `False`
 }
 ```
 
-### 🔐 POST `/auth/register/owner`
-<a id="post-register-owner"></a>
+### 🔐 POST `/auth/register/<choice>`
+<a id="post-register"></a>
 
 **Opis:** Rejestruje użytkownika jako właściciela salonu.
 
@@ -81,6 +82,30 @@ Domyślnie: `False`
   "phone": "123456789",
   "email": "jan.owner@example.com",
   "password": "securePassword"
+}
+```
+### 🔐 POST `/auth/logout`
+<a id="post-logout"></a>
+
+**Opis:** 
+Wylogowuje aktualnie zalogowanego użytkownika, usuwając `user_id` z sesji.
+
+
+- **200 OK**  
+  Zwraca wiadomość potwierdzającą pomyślne wylogowanie:  
+Logged out successfully
+
+- **400 Bad Request**  
+Jeśli użytkownik nie jest zalogowany (brak `user_id` w sesji), zwraca komunikat:  Already logged out
+
+### 🔹 GET `/auth/type`  
+<a id="get-type"></a>
+
+**Opis:** Zwraca typ użytkownika.  
+**Response (200):**
+```json
+{
+    "type": "owner"
 }
 ```
 
@@ -212,6 +237,31 @@ Domyślnie: `False`
   "country": "string"
 }
 ```
+### 🔹 GET `/user/details`  
+<a id="get-user-details"></a>
+
+**Opis:** Pobiera szczegóły aktualnie zalogowanego użytkownika.
+
+**Authentication:** Wymagane — sprawdzane przez sesję (`session["user_id"]`)
+
+**Response (200):** 
+  ```json
+  {
+    "name": "Jan",
+    "surname": "Kowalski",
+    "phone": "123456789",
+    "email": "jan.kowalski@example.com"
+  }
+```
+
+### 401 Unauthorized
+
+Jeśli użytkownik nie jest zalogowany (brak `user_id` w sesji).
+
+
+### 404 Not Found
+
+Jeśli użytkownik o podanym `user_id` nie istnieje w bazie.
 
 
 ### 📅 Harmonogram

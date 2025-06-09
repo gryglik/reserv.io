@@ -1,15 +1,50 @@
-from flask import Blueprint, request, session
-from ..models.address import Address
+from flask import Blueprint, Response, request, session
 from ..models.salon import Salon
-from ..models.owner import Owner
-from ..models.user import User
-from ..models.images import Images
+from ..serializers.salon_seralizer import SalonSerializer
+import json
+from ..models import Address, Salon, Owner, User, Images
 from ..db import db
 
-bp = Blueprint("create", __name__, url_prefix="/create")
+bp = Blueprint("salon", __name__, url_prefix="/salon")
+
+# URL
+# /salon?salon_id=<salon_id>
+@bp.route("", methods=["GET"])
+def get_salon_info():
+    id = request.args.get("salon_id", type=int)
+    salon = db.session.get(Salon, id)
+
+    if salon is None:
+        return {"error": "Salon not found"}, 404
+
+    data = SalonSerializer.serialize(salon)
+
+    return Response(
+        json.dumps(data, ensure_ascii=False, indent=2), mimetype="application/json"
+    )
+
+# URL
+# /salon/owner?owner_id=<owner_id>
+@bp.route("/owner", methods=["GET"])
+def get_salons_by_owner():
+    owner_id = request.args.get("owner_id", type=int)
+    salons = db.session.query(Salon).filter_by(owner_id=owner_id).all()
+
+    if not salons:
+        return {"error": "No salons found for this owner"}, 404
+
+    result = []
+
+    for salon in salons:
+        data = SalonSerializer.serialize(salon)
+        result.append(data)
+
+    return Response(
+        json.dumps(result, ensure_ascii=False, indent=2), mimetype="application/json"
+    )
 
 
-@bp.route("/salon", methods=["POST"])
+@bp.route("/create", methods=["POST"])
 def create_salon():
     request_data = request.get_json()
     name = request_data.get("name")

@@ -79,8 +79,7 @@ CREATE TABLE IF NOT EXISTS public.specialist
     images_id       bigint NOT NULL,
 
     PRIMARY KEY (id),
-    UNIQUE (user_id),
-    UNIQUE (images_id)
+    UNIQUE (user_id)
 );
 
 CREATE TABLE IF NOT EXISTS public.client
