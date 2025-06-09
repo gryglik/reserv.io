@@ -69,9 +69,12 @@ async function handleLogIn(authData) {
 async function handleSignUp(authData) {
     // add verification 
     const signUpData = {
+        name: authData.get('firstName'),
+        surname: authData.get('lastName'),
+        phone: 123456789, // authData.get('phoneNumber'), // uncomment when phone number is added to form
         email: authData.get('email'),
         password: authData.get('password')
     }
 
-    return sendSignUpRequest(signUpData);
+    return await sendSignUpRequest(signUpData);
 }
