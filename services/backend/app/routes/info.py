@@ -1,4 +1,5 @@
-from flask import Blueprint, jsonify, url_for, send_from_directory, Response
+from flask import Blueprint, jsonify, url_for, Response
+from botocore.exceptions import ClientError
 from ..models.service_type import ServiceType
 from ..models.salon import Salon
 from ..serializers.salon_seralizer import SalonSerializer
@@ -16,7 +17,7 @@ def get_service_types():
     return jsonify([
         {
             "name": t.name,
-            "image_url": url_for("info.serve_image", filename=t.images.images[0].path, _external=True)
+            "image_url": url_for("info.get_image", filename=t.images.images[0].path, _external=True)
         }
         for t in types
     ])
@@ -24,8 +25,16 @@ def get_service_types():
 
 @bp.route('/images/<filename>', methods=["GET"])
 def get_image(filename):
-    obj = s3.get_object(Bucket='images', Key=filename)
-    return Response(obj['Body'].read(), mimetype='image/jpeg')
+    try:
+        obj = s3.get_object(Bucket='images', Key=filename)
+        return Response(obj['Body'].read(), mimetype='image/jpeg')
+    except ClientError as e:
+        if e.response['Error']['Code'] == 'NoSuchKey':
+            return jsonify({"error": f"Image '{filename}' not found"}), 404
+        else:
+            return jsonify({"error": "Error accessing MinIO"}), 500
+    except Exception as e:
+        return jsonify({"error": f"Unexpected error: {str(e)}"}), 500
 
 
 @bp.route("/salon/<int:id>", methods=["GET"])

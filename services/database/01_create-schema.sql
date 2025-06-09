@@ -54,8 +54,8 @@ CREATE TABLE IF NOT EXISTS public.timeslot
 (
     id              bigint NOT NULL GENERATED ALWAYS AS IDENTITY,
     -- name            text NOT NULL,
-    start_hour      timestamp with time zone NOT NULL DEFAULT now(),
-    end_hour        timestamp with time zone NOT NULL,
+    start_hourtime  timestamp without time zone NOT NULL DEFAULT now(),
+    end_hourtime    timestamp without time zone NOT NULL,
     -- appointment_id  bigint NOT NULL,
 
     PRIMARY KEY (id)
@@ -79,8 +79,7 @@ CREATE TABLE IF NOT EXISTS public.specialist
     images_id       bigint NOT NULL,
 
     PRIMARY KEY (id),
-    UNIQUE (user_id),
-    UNIQUE (images_id)
+    UNIQUE (user_id)
 );
 
 CREATE TABLE IF NOT EXISTS public.client
