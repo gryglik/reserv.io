@@ -29,8 +29,8 @@ CREATE TABLE IF NOT EXISTS public.review
     appointment_id  bigint NOT NULL,
 
     PRIMARY KEY (id),
-    UNIQUE (appointment_id),
-    UNIQUE (images_id)
+    UNIQUE (appointment_id)
+    -- UNIQUE (images_id)
 );
 
 CREATE TABLE IF NOT EXISTS public.appointment
@@ -128,8 +128,8 @@ CREATE TABLE IF NOT EXISTS public.salon
     images_id       bigint NOT NULL,
 
     PRIMARY KEY (id),
-    UNIQUE (address_id),
-    UNIQUE (images_id)
+    UNIQUE (address_id)
+    -- UNIQUE (images_id)
 );
 
 
@@ -165,8 +165,8 @@ CREATE TABLE IF NOT EXISTS public.service_type
     name            text NOT NULL,
     images_id       bigint NOT NULL,
 
-    PRIMARY KEY (id),
-    UNIQUE (images_id)
+    PRIMARY KEY (id)
+    -- UNIQUE (images_id)
 );
 
 CREATE TABLE IF NOT EXISTS public.station
