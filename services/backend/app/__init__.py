@@ -2,7 +2,6 @@ import os
 from flask import Flask
 from flask_talisman import Talisman
 from flask_cors import CORS
-
 from . import db
 from . import config
 
