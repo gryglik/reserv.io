@@ -63,3 +63,18 @@ def get_salons_by_owner(id):
         result.append(data)
 
     return Response(json.dumps(result, ensure_ascii=False, indent=2), mimetype='application/json')
+    return jsonify(
+        [
+            {
+                "name": t.name,
+                "image_url": url_for(
+                    "info.serve_image", filename=t.images.images[0].path, _external=True
+                ),
+            }
+            for t in types
+        ]
+    )
+
+@bp.route("/images/<path:filename>", methods=["GET"])
+def serve_image(filename):
+    return send_from_directory("images", filename)
