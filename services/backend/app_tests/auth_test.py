@@ -14,11 +14,11 @@ def test_login_successful(client):     # noqa: F811
 
     assert response.status_code == 200
 
-    response = client.get("auth/type")
+    response = client.get("user/type")
     assert response.status_code == 200
     assert response.json == {"type": "client"}
 
-    response = client.get("auth/type")
+    response = client.get("user/type")
     assert response.status_code == 200
     assert response.json != {"type": "specialist"}
 
@@ -285,7 +285,7 @@ def test_specialist_type(client):     # noqa: F811
         "password": "testpass3"
     })
 
-    response = client.get("auth/type")
+    response = client.get("/user/type")
     assert response.status_code == 200
     assert response.json == {"type": "specialist"}
 
@@ -306,7 +306,7 @@ def test_owner_type(client):     # noqa: F811
         "password": "testpass3"
     })
 
-    response = client.get("auth/type")
+    response = client.get("/user/type")
     assert response.status_code == 200
     assert response.json == {"type": "owner"}
 
@@ -322,14 +322,14 @@ def test_lack_of_type(client):     # noqa: F811
 
     assert response.status_code == 201
 
-    response = client.get("auth/type")
+    response = client.get("/user/type")
     assert response.status_code == 400
     assert response.data == b"User logged out"
     assert response.json != {"type": "owner"}
 
 
 def test_lack_of_type_before_login(client):     # noqa: F811
-    response = client.get("auth/type")
+    response = client.get("/user/type")
     assert response.status_code == 400
     assert response.data == b"User logged out"
     assert response.json != {"type": "owner"}
