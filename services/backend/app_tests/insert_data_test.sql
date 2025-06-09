@@ -10,9 +10,11 @@ INSERT INTO "permissions" (salon_management, availability_management, booking, s
   (true, true, true, true);
 
 INSERT INTO user (name, surname, phone, email, permissions_id) VALUES
-  ('test_name', 'test_surname', 'test_phone1', 'test_email1', 1),
-  ('test_name', 'test_surname', 'test_phone2', 'test_email2', 1),
-  ('test_name', 'test_surname', 'test_phone3', 'test_email3', 1);
+  ('test_name', 'test_surname', 'test_phone1', 'test_email1', 1), -- Owner
+  ('test_name', 'test_surname', 'test_phone2', 'test_email2', 1), -- Specialist
+  ('test_name', 'test_surname', 'test_phone3', 'test_email3', 1), -- Client
+  ('test_name', 'test_surname', 'test_phone4', 'test_email4', 1); -- For creation of roles in insertion tests
+
 
 INSERT INTO user_credentials(user_id, hashed_password) VALUES
   (1, 'scrypt:32768:8:1$16wml1novyyNs8WH$f24ffca86b7bfcab03de0fdfbd4887cb54b784f49bbcc9849f9db047ced4de10bd361a445a27b7819fa3acb03db524a3b2eb08ff547e1a3aaf5b6ca4b5511018'),
@@ -30,16 +32,16 @@ INSERT INTO client(user_id, address_id) VALUES (3, 1);
 INSERT INTO salon(name, type, description, phone, owner_id, address_id, images_id) VALUES
   ('test_salonname', 'test_salontype', 'test_salondescription', 'test_phone', 1, 1, 1);
 
--- INSERT INTO "service" (name, description, cost, "time", service_type_id, salon_id) VALUES
---   ('test_name', 'test_description', 100, 'test_time', 1, 1);
+INSERT INTO "service" (name, description, cost, "time", service_type_id, salon_id) VALUES
+  ('test_name', 'test_description', 100, 'test_time', 1, 1);
 
--- INSERT INTO "specialist" (user_id, salon_id, images_id) VALUES (2, 1, 1);
+INSERT INTO "specialist" (user_id, salon_id, images_id) VALUES (2, 1, 1);
 
--- INSERT INTO "offer" (specialist_id, service_id) VALUES (1, 1);
+INSERT INTO "offer" (specialist_id, service_id) VALUES (1, 1);
 
--- INSERT INTO "timeslot" (start_hourtime, end_hourtime) VALUES ('8:00', '9:00');
+INSERT INTO "timeslot" (start_hourtime, end_hourtime) VALUES ('8:00', '9:00');
 
--- INSERT INTO "availability" (specialist_id, timeslot_id) VALUES (1, 1);
+INSERT INTO "availability" (specialist_id, timeslot_id) VALUES (1, 1);
 
--- INSERT INTO "appointment" (status, deposit_status, date, client_id, specialist_id, service_id, timeslot_id) VALUES
---   ('confirmed', 'paid', '2025-01-01', 1, 1, 1, 17);
+INSERT INTO "appointment" (status, deposit_status, date, client_id, specialist_id, service_id, timeslot_id) VALUES
+  ('confirmed', 'paid', '2025-01-01', 1, 1, 1, 17);
