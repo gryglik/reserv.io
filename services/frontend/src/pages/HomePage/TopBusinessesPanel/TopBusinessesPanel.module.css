@@ -1,12 +1,14 @@
 .topBusinessesPanel {
     padding: var(--xl-padding);
+    box-sizing: border-box;
     width: 100%;
     height: 100%;
 }
+
 .businessesGrid {
     display: flex;
     flex-wrap: wrap;
-    padding: 1rem;
-    gap: 1.5rem;
+    padding: var(--padding);
+    gap: var(--gap);
     width: 100%;
 }

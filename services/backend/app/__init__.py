@@ -1,7 +1,7 @@
 import os
 from flask import Flask
 from flask_talisman import Talisman
-
+from flask_cors import CORS
 from . import db
 from . import config
 
@@ -11,6 +11,7 @@ def create_app(test_config=None, instance_path=None):
     app = Flask(__name__, instance_relative_config=True)
     Talisman(app, content_security_policy=None)
 
+    CORS(app, origins=["http://localhost:3000"])
     # set instance path if provided
     if instance_path:
         app.instance_path = instance_path
@@ -43,14 +44,19 @@ def create_app(test_config=None, instance_path=None):
     # register blueprints
     from .routes.auth import bp as auth_bp
     from .routes.info import bp as service_bp
-    from .routes.user import bp as user_b
-    from .routes.schedule import bp as schedule_bp
-    from .routes.create import bp as create_bp
+    from .routes.route_user import bp as user_b
+    from .routes.route_salon import bp as salon_bp
+    from .routes.route_timeslot import bp as timeslot_bp
+    from .routes.route_appointment import bp as appointment_bp
+    from .routes.route_specialist import bp as specialist_bp
+
     app.register_blueprint(auth_bp)
     app.register_blueprint(service_bp)
     app.register_blueprint(user_b)
-    app.register_blueprint(schedule_bp)
-    app.register_blueprint(create_bp)
+    app.register_blueprint(salon_bp)
+    app.register_blueprint(timeslot_bp)
+    app.register_blueprint(appointment_bp)
+    app.register_blueprint(specialist_bp)
 
     @app.route("/")
     def index():

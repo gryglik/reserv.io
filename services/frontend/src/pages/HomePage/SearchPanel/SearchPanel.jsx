@@ -7,8 +7,8 @@ import classes from './SearchPanel.module.css';
 export default function SearchPanel() {
     return (
         <div className={classes.searchPanel}>
-            <ImageView className images={[noImage, noImage, noImage]} fade />
-            <SearchBar className={classes.foreground} />
+            <ImageView className={classes.slider} images={[noImage, noImage, noImage]} fade />
+            <SearchBar className={classes.searchBar} />
         </div>
     );
 }

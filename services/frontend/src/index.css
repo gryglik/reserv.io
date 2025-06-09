@@ -36,14 +36,15 @@
     --xs-margin: 5px;
     --margin: 10px;
 
-    --border: 1px solid rgb(58, 58, 58);
+    --border: none;
     --border-radius: 10px;
 
     --xs-padding: 5px;
     --padding: 10px;
     --xl-padding: 20px;
 
-    --gap: 10px;
+    --xs-gap: 10px;
+    --gap: 20px;
 }
 
 body {
@@ -71,30 +72,17 @@ a:hover {
 
 button {
     min-width: 100px;
+    min-height: 30px;
+    margin: var(--xs-margin);
     border: var(--border);
     border-radius: var(--border-radius);
 
-    padding: 7px;
-    background-color: transparent;
+    padding: var(--xs-padding);
+    background-color: var(--second-color);
+
+    box-shadow: var(--default-shadow);
 
     cursor: pointer;
-}
-
-input
-{
-    min-width: 150px;
-
-    margin: var(--xs-margin);
-
-    padding: var(--xs-padding);
-
-    border: none;
-    background-color: transparent;
-    color: var(--text-color);
-}
-
-input:focus {
-    outline: none;
 }
 
 button.primary {
@@ -113,6 +101,25 @@ button:hover.dark {
     background-color: var(--dark-button-background-hover);
 }
 
+input
+{
+    min-width: 150px;
+
+    margin: var(--xs-margin);
+    padding: var(--xs-padding);
+    border: none;
+
+    background-color: transparent;
+    color: var(--text-color);
+
+    box-shadow: var(--default-shadow);
+    border-radius: var(--border-radius);
+}
+
+input:focus {
+    outline: none;
+    box-shadow: var(--hover-shadow);
+}
 
 .dark {
     color: var(--dark-button-color);

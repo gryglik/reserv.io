@@ -7,7 +7,7 @@ def test_always_true():
 
 
 def test_user_details(client):     # noqa: F811
-    response = client.post('/auth/login', json={
+    response = client.post('/auth/login/client', json={
         "email": "test@email.com",
         "password": "testpass"
     })

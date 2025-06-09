@@ -39,24 +39,28 @@ Domyślnie: `False`
 ## 🧾 Spis treści
 
 - [Autoryzacja](#autoryzacja)
-  - [POST /auth/register/owner](#post-register-owner)
-  - [POST /auth/register/specialist]
-  - [POST /auth/register/client] ? with default address
-  - [POST /auth/login](#post-login)
+  - [POST /auth/register/<choice>](#post-register)
+  - [POST /auth/login/<choice>](#post-login)
   - [POST /auth/logout](#post-logout)
 
 - [Endpoints](#endpoints)
   - [GET /info/types](#get-types)
-  - [GET /info/salon/id](#get-salon)
-  - [GET /info/owner/id/salons](#get-owner-salons)
-  - [POST /create/salon](#post-create-salon)
+  - [GET /salon?salon_id=<id>](#get-salon)
+  - [GET /salon/owner?owner_id=<id>](#get-owner-salons)
+  - [POST /salon/create](#post-create-salon)
   - [GET /user/details](#get-user-details)
+  - [GET /user/type](#get-type)
+
+- [Harnmonogram endpoints](#endpoints)
+  - [GET /schedule/salon/:salon_id/service/:service_id/start-date/:start_date/end-date/:end_date](#get-schedule-salon)
+  - [GET /schedule/get-timeslots/specialist/:specialist_id/start-date/:start_date/end-date/:end_date](#get-schedule-specialist)
+  - [ POST /schedule/make-appointment/specialist/:specialist_id/user/:user_id/start-time/:start_time/end-time/:end_time](#post-schedule)
 
 ---
 
 ## Autoryzacja
 
-### 🔐 POST `/auth/login`
+### 🔐 POST `/auth/login/<choice>`
 <a id="post-login"></a>
 
 **Opis:** Loguje użytkownika na podstawie e-maila i hasła.
@@ -70,8 +74,8 @@ Domyślnie: `False`
 }
 ```
 
-### 🔐 POST `/auth/register/owner`
-<a id="post-register-owner"></a>
+### 🔐 POST `/auth/register/<choice>`
+<a id="post-register"></a>
 
 **Opis:** Rejestruje użytkownika jako właściciela salonu.
 
@@ -116,7 +120,8 @@ Jeśli użytkownik nie jest zalogowany (brak `user_id` w sesji), zwraca komunika
 ]
 ```
 
-### 🔹 GET `/info/salon/:id`
+### 🔹 GET `/salon?salon_id=1`
+http://localhost:8000/salon?salon_id=1
 <a id="get-salon"></a>
 
 **Opis:** Zwraca dane salonu o podanym ID.
@@ -160,8 +165,9 @@ Jeśli użytkownik nie jest zalogowany (brak `user_id` w sesji), zwraca komunika
 ```
 
 
-### 🔹 GET `/info/owner/:id/salons`
+### 🔹 GET `/salon/owner?owner_id=id`
 <a id="get-owner-salons"></a>
+http://localhost:8000/salon/owner?owner_id=1
 
 **Opis:** Zwraca listę wszystkich salonów przypisanych do właściciela o podanym ID.
 
@@ -204,7 +210,7 @@ Jeśli użytkownik nie jest zalogowany (brak `user_id` w sesji), zwraca komunika
 ]
 ```
 
-### 🏗 POST `/create/salon`
+### 🏗 POST `/salon/create`
 <a id="post-create-salon"></a>
 
 **Opis:** Tworzy nowy salon dla zalogowanego właściciela.
@@ -253,10 +259,23 @@ Jeśli użytkownik nie jest zalogowany (brak `user_id` w sesji).
 
 Jeśli użytkownik o podanym `user_id` nie istnieje w bazie.
 
+### 🔹 GET `/auth/type`  
+<a id="get-type"></a>
 
-### 📅 Harmonogram
+**Opis:** Zwraca typ użytkownika.  
+**Response (200):**
+```json
+{
+    "type": "owner"
+}
+```
+
+
+# 📅 Harmonogram
 
 #### 🔹 GET /schedule/salon/:salon_id/service/:service_id/start-date/:start_date/end-date/:end_date
+
+<a id="get-schedule-salon"></a>
 
 **Opis:** Zwraca dostępne sloty czasowe dla danego salonu i usługi w wybranym zakresie dat.
 
@@ -285,6 +304,8 @@ Jeśli użytkownik o podanym `user_id` nie istnieje w bazie.
 
 #### 🔹 GET /schedule/get-timeslots/specialist/:specialist_id/start-date/:start_date/end-date/:end_date
 
+<a id="get-schedule-specialist"></a>
+
 **Opis:** Zwraca dostępne sloty czasowe dla danego specjalisty w określonym zakresie dat.
 
 **Parametry:**
@@ -309,6 +330,8 @@ Jeśli użytkownik o podanym `user_id` nie istnieje w bazie.
 ---
 
 #### 🔹 🆕 POST /schedule/make-appointment/specialist/:specialist_id/user/:user_id/start-time/:start_time/end-time/:end_time
+
+<a id="post-schedule"></a>
 
 **Opis:** Tworzy nowe spotkanie (wizytę) dla danego specjalisty i użytkownika w podanym przedziale czasu.
 
