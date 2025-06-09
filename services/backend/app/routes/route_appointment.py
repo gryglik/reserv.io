@@ -1,6 +1,6 @@
 from flask import Blueprint, request
 
-from ..db import db, session
+from ..db import db
 from ..models import Timeslot, Appointment, Client, Specialist
 
 bp = Blueprint("appointment", __name__, url_prefix="/appointment")
@@ -13,11 +13,11 @@ def get_appointments_for_user():
     """
     Get all appointments for the logged-in user.
     """
-    user_id = session.get("user_id", type=int)
+    user_id = db.session.get("user_id", type=int)
     if not user_id:
         return "User not logged in", 404
 
-    client_id = session.query(Client.id).filter(Client.user_id == user_id).first()
+    client_id = db.session.query(Client.id).filter(Client.user_id == user_id).first()
     if not client_id:
         return "Client not registered as user", 404
 
@@ -32,11 +32,11 @@ def get_appointments_for_specialist():
     """
     Get all appointments for the logged-in specialist.
     """
-    user_id = session.get("user_id", type=int)
+    user_id = db.session.get("user_id", type=int)
     if not user_id:
         return "User not logged in", 404
 
-    specialist_id = session.query(Specialist.id).filter(Specialist.user_id == user_id).first()
+    specialist_id = db.session.query(Specialist.id).filter(Specialist.user_id == user_id).first()
     if not specialist_id:
         return "Specialist not registered as user", 404
 
@@ -78,11 +78,11 @@ def make_appointment_for_user():
     start_time = request.args.get("start_time")
     end_time = request.args.get("end_time")
 
-    user_id = session.get("user_id", type=int)
+    user_id = db.session.get("user_id", type=int)
     if not user_id:
         return "User not logged in", 404
 
-    client_id = session.query(Client.id).filter(Client.user_id == user_id).first()
+    client_id = db.session.query(Client.id).filter(Client.user_id == user_id).first()
     if not client_id:
         return "Client not registered as user", 404
 
@@ -121,8 +121,8 @@ def cancel_appointment_for_user():
     """
     appointment_id = request.args.get("appointment_id", type=int)
 
-    user_id = session.get("user_id", type=int)
-    client_id = session.query(Client.id).filter(Client.user_id == user_id).first()
+    user_id = db.session.get("user_id", type=int)
+    client_id = db.session.query(Client.id).filter(Client.user_id == user_id).first()
     appointment = db.session.query(Appointment).get(appointment_id)
 
     if not appointment:
@@ -149,8 +149,8 @@ def confirm_appointment_for_specialist():
     """
     appointment_id = request.args.get("appointment_id", type=int)
 
-    user_id = session.get("user_id", type=int)
-    specialist_id = session.query(Specialist.id).filter(Specialist.user_id == user_id).first()
+    user_id = db.session.get("user_id", type=int)
+    specialist_id = db.session.query(Specialist.id).filter(Specialist.user_id == user_id).first()
     appointment = db.session.query(Appointment).get(appointment_id)
 
     if not appointment:

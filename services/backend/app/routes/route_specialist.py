@@ -1,6 +1,6 @@
 from flask import Blueprint, request
 
-from ..db import db, session
+from ..db import db
 from ..models import Owner, Specialist, Salon
 
 bp = Blueprint("specialist", __name__, url_prefix="/specialist")
@@ -18,7 +18,7 @@ def get_specialists_for_salon():
     if not salon:
         return "Salon ID not provided or found", 404
 
-    user_id = session.get("user_id", type=int)
+    user_id = db.session.get("user_id", type=int)
     owner_id = db.session.query(Owner.id).filter(Owner.user_id == user_id).first()
     if not owner_id:
         return "User not registered as owner", 404
@@ -42,7 +42,7 @@ def delete_specialist():
     if not specialist_id:
         return "Specialist ID is required", 400
 
-    user_id = session.get("user_id", type=int)
+    user_id = db.session.get("user_id", type=int)
     owner_id = db.session.query(Owner.id).filter(Owner.user_id == user_id).first()
     if not owner_id:
         return "User not registered as owner", 404
@@ -67,7 +67,7 @@ def add_specialist():
     """
     Add a new specialist to a salon.
     """
-    user_id = session.get("user_id", type=int)
+    user_id = db.session.get("user_id", type=int)
     if not user_id:
         return "User not logged in", 401
 
