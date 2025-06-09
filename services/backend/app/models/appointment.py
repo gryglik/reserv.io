@@ -18,8 +18,8 @@ class Appointment(db.Model):
     __tablename__ = "appointment"
 
     id: Mapped[int] = mapped_column(primary_key=True, autoincrement=True)
-    status: Mapped[str] = mapped_column(nullable=False)  # Lets do "realized", "cancelled", "confirmed", "pending"
-    deposit_status: Mapped[str] = mapped_column(nullable=False)
+    status: Mapped[str] = mapped_column(nullable=False)  # Lets do "cancelled", "confirmed", "not confirmed"
+    deposit_status: Mapped[str] = mapped_column(nullable=False)  # Lets do "paid", "not paid"
     date: Mapped[str] = mapped_column(nullable=False)
 
     client_id: Mapped[int] = mapped_column(ForeignKey("client.id"), nullable=False)

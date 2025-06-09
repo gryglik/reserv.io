@@ -1,12 +1,23 @@
 .searchPanel {
     position: relative;
-    height: 45vh;
+    height: 25vh;
+
 }
 
-.foreground {
+.slider {
+    position: absolute;
+    mask-image: linear-gradient(to bottom,
+        rgb(0, 0, 0),
+        rgba(0, 0, 0, 1) 25%,
+        rgb(0, 0, 0, 0)90%);
+
+}
+
+.searchBar{
     position: absolute;
     max-width: 850px;
-    top: 50%;
+    top: 90%;
     left: 50%;
     transform: translate(-50%, -50%);
+    box-shadow: var(--hover-shadow);
 }

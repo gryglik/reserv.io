@@ -1,13 +1,24 @@
 .compactTile {
-    background-color: transparent;
-    border: none;
+    background-color: var(--second-color);
+
+    border: var(--border);
     border-radius: var(--border-radius);
+    /* padding: var(--padding); */
+
     height: 200px;
     width: 200px;
     min-width: 200px;
     min-height: 200px;
     overflow: hidden;
+
     box-shadow: var(--default-shadow);
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    box-sizing: border-box;
+
 }
 
 .compactTile.loading {

@@ -8,14 +8,19 @@ from ..models.specialist import Specialist
 from ..models.client import Client
 from ..models.images import Images
 
+from .route_user import get_user_role
+
 bp = Blueprint("auth", __name__, url_prefix="/auth")
 
 
-@bp.route("/login", methods=["POST"])
-def login():
+@bp.route("/login/<choice>", methods=["POST"])
+def login(choice):
     request_data = request.get_json()
     email = request_data.get("email")
     password = request_data.get("password")
+
+    if choice not in {"owner", "specialist", "client"}:
+        return "Missing type of user or incorrect one", 400
 
     if not email or not password:
         return "Missing username or password", 400
@@ -24,6 +29,9 @@ def login():
 
     if user is None:
         return "Invalid username or password", 401
+
+    if choice != get_user_role(user):
+        return f"This user account is not a {choice}", 401
 
     if check_password_hash(user.user_credentials.hashed_password, password):
         session.permanent = True
@@ -88,3 +96,14 @@ def register(choice):
     db.session.commit()
 
     return "User registered successfully", 201
+
+
+@bp.route("/logout", methods=["POST"])
+def logout():
+    user_id = session.get("user_id")
+
+    if not user_id:
+        return "Already logged out", 400
+
+    session.pop("user_id", None)
+    return "Logged out successfully", 200

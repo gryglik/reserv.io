@@ -2,20 +2,12 @@
     padding: var(--xl-padding);
     width: 100%;
     height: 100%;
+    box-sizing: border-box;
 }
 
 .category {
-    border: none;
     width: 100%;
     height: 100%;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    box-sizing: border-box;
-    padding: 10px;
-
-    background-color: var(--second-color);
 }
 
 .category>img {
@@ -39,8 +31,8 @@
 .categoriesGrid {
     display: flex;
     flex-wrap: wrap;
-    padding: 1rem;
-    gap: 1.5rem;
+    padding: var(--padding);
+    gap: var(--gap);
     width: 100%;
 }
 

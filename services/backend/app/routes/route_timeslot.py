@@ -1,19 +1,27 @@
-from flask import Blueprint
+from flask import Blueprint, request
 
 from ..db import db
 from ..models import Specialist, Timeslot, Appointment, Availability, Offer, Client
 from datetime import datetime, timedelta
 
-bp = Blueprint("schedule", __name__, url_prefix="/schedule")
+
+bp = Blueprint("timeslot", __name__, url_prefix="/timeslot")
 
 
-@bp.route(
-    "/salon/<int:salon_id>/service/<int:service_id>/start-date/<string:start_date>/end-date/<string:end_date>",
-    methods=["GET"],
-)
-def get_timeslots_for_service(salon_id, service_id, start_date, end_date):
-    start_date = datetime.strptime(start_date, "%Y-%m-%d")
-    end_date = datetime.strptime(end_date, "%Y-%m-%d")
+# URL
+# /timeslot?salon_id=1&service_id=2&start_date=2025-06-01&end_date=2025-06-30
+@bp.route("", methods=["GET"])
+def get_free_timeslots_for_service():
+    """
+    Get available timeslots for specialists in a salon for a specific service within a date range.
+    """
+    salon_id = request.args.get("salon_id", type=int)
+    service_id = request.args.get("service_id", type=int)
+    start_date_str = request.args.get("start_date")
+    end_date_str = request.args.get("end_date")
+
+    start_date = datetime.strptime(start_date_str, "%Y-%m-%d")
+    end_date = datetime.strptime(end_date_str, "%Y-%m-%d")
 
     staff = (
         db.session.query(Specialist)
@@ -48,7 +56,12 @@ def get_timeslots_for_service(salon_id, service_id, start_date, end_date):
                 slots.append({"start_hour": timeslot.start_hourtime, "end_hour": timeslot.end_hourtime})
 
                 availability_for_date["slots"].append(
-                    {"specialist_id": s.id, "start_hour": timeslot.start_hourtime, "end_hour": timeslot.end_hourtime}
+                    {
+                        "specialist_id": s.id,
+                        "timeslot_id": timeslot.id,
+                        "start_hour": timeslot.start_hourtime,
+                        "end_hour": timeslot.end_hourtime,
+                    }
                 )
 
         availability.append(availability_for_date)
@@ -56,14 +69,17 @@ def get_timeslots_for_service(salon_id, service_id, start_date, end_date):
     return availability
 
 
-@bp.route(
-    "/get-timeslots/specialist/<int:specialist_id>/start-date/<string:start_date>/end-date/<string:end_date>",
-    methods=["GET"],
-)
-def get_timeslots_for_specialist(specialist_id: int, start_date: str, end_date: str):
+# URL
+# /timeslot?specialist_id=1&start_date=2025-01-01&end_date=2025-01-01
+@bp.route("", methods=["GET"])
+def get_free_timeslots_for_specialist():
     """
-    ISO 8601 format for date strings
+    Get available timeslots for a specific specialist within a date range.
     """
+    specialist_id = request.args.get("specialist_id", type=int)
+    start_date = request.args.get("start_date")
+    end_date = request.args.get("end_date")
+
     booked_timeslots = (
         db.session.query(Appointment.timeslot_id)
         .filter(
@@ -86,7 +102,9 @@ def get_timeslots_for_specialist(specialist_id: int, start_date: str, end_date: 
         open_timeslots = specialist_timeslots.filter(Timeslot.id.notin_(booked_timeslots))
         slots = []
         for timeslot in open_timeslots:
-            slots.append({"start_hour": timeslot.start_hourtime, "end_hour": timeslot.end_hourtime})
+            slots.append(
+                {"timeslot_id": timeslot.id, "start_hour": timeslot.start_hourtime, "end_hour": timeslot.end_hourtime}
+            )
 
         availability.append(
             {
@@ -96,40 +114,3 @@ def get_timeslots_for_specialist(specialist_id: int, start_date: str, end_date: 
         )
 
     return availability
-
-
-@bp.route(
-    "/make-appointment/specialist/<int:specialist_id>/user/<int:user_id>/start-time/<string:start_time>/end-time/<string:end_time>",
-    methods=["POST"],
-)
-def make_appointment(specialist_id, user_id, start_time, end_time):
-    """
-    Create an appointment for a specialist.
-    """
-    timeslot_id = (
-        db.session.query(Timeslot.id)
-        .filter(
-            Timeslot.start_time == start_time,
-            Timeslot.end_time == end_time,
-        )
-        .first()
-    )
-
-    if not timeslot_id:
-        return "Timeslot not found", 404
-
-    client_id = db.session.query(Client.id).filter(Client.user_id == user_id).first()
-    if not client_id:
-        return "Client not found", 404
-
-    appointment = Appointment(
-        status="to_be_realized",
-        deposit_status="not_paid",
-        client_id=client_id,
-        specialist_id=specialist_id,
-        timeslot_id=timeslot_id,
-    )
-    db.session.add(appointment)
-    db.session.commit()
-
-    return "Appointment created successfully", 201
