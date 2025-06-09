@@ -130,74 +130,91 @@ INSERT INTO "offer" (specialist_id, service_id) VALUES
     (6, 5), (6, 8);
 
 
--- -- Timeslots
--- INSERT INTO "timeslot" (id, start_hourtime, end_hourtime) VALUES
---     -- 30 minute timeslots 
---     (1, '8:00', '8:30'),
---     (2, '8:30', '9:00'),
---     (3, '9:00', '9:30'),
---     (4, '9:30', '10:00'),
---     (5, '10:00', '10:30'),
---     (6, '10:30', '11:00'),
---     (7, '11:00', '11:30'),
---     (8, '11:30', '12:00'),
---     (9, '12:00', '12:30'),
---     (10, '12:30', '13:00'),
---     (11, '13:00', '13:30'),
---     (12, '13:30', '14:00'),
---     (13, '14:00', '14:30'),
---     (14, '14:30', '15:00'),
---     (15, '15:00', '15:30'),
---     (16, '15:30', '16:00'),
---     -- 1 hour timeslots
---     (17, '8:00', '9:00'),
---     (18, '9:00', '10:00'),
---     (19, '10:00', '11:00'),
---     (20, '11:00', '12:00'),
---     (21, '12:00', '13:00'),
---     (22, '13:00', '14:00'),
---     (23, '14:00', '15:00'),
---     (24, '15:00', '16:00'),
---     -- 2 hour timeslots
---     (25, '8:00', '10:00'),
---     (26, '10:00', '12:00'),
---     (27, '12:00', '14:00'),
---     (28, '14:00', '16:00');
+-- Timeslots
+INSERT INTO "timeslot" (start_hourtime, end_hourtime) VALUES
+    -- 30 minute timeslots 
+    ('8:00', '8:30'), --1
+    ('8:30', '9:00'), --2
+    ('9:00', '9:30'), --3
+    ('9:30', '10:00'), --4
+    ('10:00', '10:30'), --5
+    ('10:30', '11:00'), --6
+    ('11:00', '11:30'), --7
+    ('11:30', '12:00'), --8
+    ('12:00', '12:30'), --9
+    ('12:30', '13:00'), --10
+    ('13:00', '13:30'), --11
+    ('13:30', '14:00'), --12
+    ('14:00', '14:30'), --13
+    ('14:30', '15:00'), --14
+    ('15:00', '15:30'), --15
+    ('15:30', '16:00'), --16
+    -- 30 minute timeslots
+    ('8:00', '8:30'), --17
+    ('8:30', '9:00'), --18
+    ('9:00', '9:30'), --19
+    ('9:30', '10:00'), --20
+    ('10:00', '10:30'), --21
+    ('10:30', '11:00'), --22
+    ('11:00', '11:30'), --23
+    ('11:30', '12:00'), --24
+    ('12:00', '12:30'), --25
+    ('12:30', '13:00'), --26
+    ('13:00', '13:30'), --27
+    ('13:30', '14:00'), --28
+    ('14:00', '14:30'), --29
+    ('14:30', '15:00'), --30
+    ('15:00', '15:30'), --31
+    ('15:30', '16:00'), --32
+    -- 1 hour timeslots
+    ('8:00', '9:00'), --33
+    ('9:00', '10:00'), --34
+    ('10:00', '11:00'), --35
+    ('11:00', '12:00'), --36
+    ('12:00', '13:00'), --37
+    ('13:00', '14:00'), --38
+    ('14:00', '15:00'), --39
+    ('15:00', '16:00'), --40
+    -- 2 hour timeslots
+    ('8:00', '10:00'), --41
+    ('10:00', '12:00'), --42
+    ('12:00', '14:00'), --43
+    ('14:00', '16:00'); --44
 
 
--- -- Availability
--- INSERT INTO "availability" (specialist_id, timeslot_id) VALUES
---     -- Salon 1
---     -- Specialist 1 1 hours slots from 8:00 to 16:00
---     (1, 17), (1, 18), (1, 19), (1, 20), (1, 21), (1, 22), (1, 23), (1, 24),
---     -- Specialist 2&3 2 hours slots from 8:00 to 16:00
---     (2, 25), (2, 26), (2, 27), (2, 28), 
---     (3, 25), (3, 26), (3, 27), (3, 28),
---     -- Salon 2
---     -- Specialist 4 2 hour slots from 8:00 to 16:00 (haircut, beard or pack of all)
---     (4, 25), (4, 26), (4, 27), (4, 28),
---     -- Specialist 5 30 minute slots from 8:00 to 16:00 (stylizing)
---     (5, 1), (5, 2), (5, 3), (5, 4), (5, 5), (5, 6), (5, 7), (5, 8),
---     (5, 9), (5, 10), (5, 11), (5, 12), (5, 13), (5, 14), (5, 15), (5, 16),
---     -- Specialist 6 30 minute slots from 8:00 to 16:00 (mustache or hair with machine)
---     (6, 1), (6, 2), (6, 3), (6, 4), (6, 5), (6, 6), (6, 7), (6, 8),
---     (6, 9), (6, 10), (6, 11), (6, 12), (6, 13), (6, 14), (6, 15), (6, 16);
+-- Availability
+INSERT INTO "availability" (specialist_id, timeslot_id) VALUES
+    -- Salon 1
+    -- Specialist 1 1 hours slots from 8:00 to 16:00
+    (1, 17), (1, 18), (1, 19), (1, 20), (1, 21), (1, 22), (1, 23), (1, 24),
+    -- Specialist 2&3 2 hours slots from 8:00 to 16:00
+    (2, 25), (2, 26), (2, 27), (2, 28), 
+    (3, 25), (3, 26), (3, 27), (3, 28),
+    -- Salon 2
+    -- Specialist 4 2 hour slots from 8:00 to 16:00 (haircut, beard or pack of all)
+    (4, 25), (4, 26), (4, 27), (4, 28),
+    -- Specialist 5 30 minute slots from 8:00 to 16:00 (stylizing)
+    (5, 1), (5, 2), (5, 3), (5, 4), (5, 5), (5, 6), (5, 7), (5, 8),
+    (5, 9), (5, 10), (5, 11), (5, 12), (5, 13), (5, 14), (5, 15), (5, 16),
+    -- Specialist 6 30 minute slots from 8:00 to 16:00 (mustache or hair with machine)
+    (6, 1), (6, 2), (6, 3), (6, 4), (6, 5), (6, 6), (6, 7), (6, 8),
+    (6, 9), (6, 10), (6, 11), (6, 12), (6, 13), (6, 14), (6, 15), (6, 16);
 
--- -- Reviews
--- -- TODO: Add reviews
+-- Reviews
+-- TODO: Add reviews
 
 
 -- Appointments
 -- TODO: Add review id
--- INSERT INTO "appointment" (status, deposit_status, date, client_id, specialist_id, service_id, timeslot_id) VALUES
---     -- Client 1 appointments
---     ('confirmed', 'paid', '2025-01-01', 1, 1, 1, 17), -- Damskie włosy długie: strzyżenie
---     ('not confirmed', 'not paid', '2025-01-01', 1, 2, 2, 25), -- Damskie włosy długie: strzyżenie i stylizacja
---     ('cancelled', 'not paid', '2025-01-01', 1, 3, 1, 18), -- Damskie włosy długie: strzyżenie
---     -- Client 2 appointments
---     ('confirmed', 'paid', '2025-01-01', 2, 4, 4, 26), -- Strzyżenie włosów
---     ('not confirmed', 'not paid', '2025-01-01', 2, 5, 4, 1), -- Strzyżenie brody
---     ('cancelled', 'not paid', '2025-01-01', 2, 6, 5, 2); -- Strzyżenie wąsów
+INSERT INTO "appointment" (status, deposit_status, date, client_id, specialist_id, service_id, timeslot_id) VALUES
+    -- Client 1 appointments
+    ('confirmed', 'paid', '2025-01-01', 1, 1, 1, 17), -- Damskie włosy długie: strzyżenie
+    ('not confirmed', 'not paid', '2025-01-01', 1, 2, 2, 25), -- Damskie włosy długie: strzyżenie i stylizacja
+    ('cancelled', 'not paid', '2025-01-01', 1, 3, 1, 18), -- Damskie włosy długie: strzyżenie
+    -- Client 2 appointments
+    ('confirmed', 'paid', '2025-01-01', 2, 4, 4, 26), -- Strzyżenie włosów
+    ('not confirmed', 'not paid', '2025-01-01', 2, 5, 4, 1), -- Strzyżenie brody
+    ('cancelled', 'not paid', '2025-01-01', 2, 6, 5, 2); -- Strzyżenie wąsów
 
 
 COMMIT;
