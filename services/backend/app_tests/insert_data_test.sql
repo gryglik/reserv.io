@@ -4,7 +4,7 @@ INSERT INTO image (path, images_id) VALUES
   ('test_path', 1);
 
 INSERT INTO service_type (name, images_id) VALUES 
-  ('service_type', 1);
+  ('test_name', 1);
 
 INSERT INTO "permissions" (salon_management, availability_management, booking, searching) VALUES 
   (true, true, true, true);
