@@ -206,7 +206,7 @@ export async function sendBookingRequest(personnelId, businessId, serviceId, dat
 
 export async function fetchOwnerSalons(ownerId) {
     try {
-        const response = await fetch(`http://127.0.0.1:5000/info/owner/${ownerId}/salons`);
+        const response = await fetch(`http://localhost:8000/salon/owner?owner_id=${ownerId}`);
         if (!response.ok) {
             throw new Error(`Failed to fetch salons: ${response.statusText}`);
         }
