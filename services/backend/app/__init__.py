@@ -43,19 +43,19 @@ def create_app(test_config=None, instance_path=None):
     # register blueprints
     from .routes.auth import bp as auth_bp
     from .routes.info import bp as service_bp
-    from .routes.user import bp as user_b
-    from .routes.create import bp as create_bp
     from .routes.route_timeslot import bp as timeslot_bp
     from .routes.route_appointment import bp as appointment_bp
     from .routes.route_specialist import bp as specialist_bp
+    from .routes.route_user import bp as user_bp
+    from .routes.route_salon import bp as salon_bp
 
     app.register_blueprint(auth_bp)
     app.register_blueprint(service_bp)
-    app.register_blueprint(user_b)
-    app.register_blueprint(create_bp)
     app.register_blueprint(timeslot_bp)
     app.register_blueprint(appointment_bp)
     app.register_blueprint(specialist_bp)
+    app.register_blueprint(user_bp)
+    app.register_blueprint(salon_bp)
 
     @app.route("/")
     def index():
