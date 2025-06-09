@@ -8,7 +8,7 @@ def test_always_true():
 
 def test_login_successful(client):     # noqa: F811
     response = client.post('/auth/login/client', json={
-        "email": "test_email1",
+        "email": "test_email3",
         "password": "testpass"
     })
 
@@ -25,7 +25,7 @@ def test_login_successful(client):     # noqa: F811
 
 def test_login_successful_with_session(client):     # noqa: F811
     response = client.post('/auth/login/client', json={
-        "email": "test_email1",
+        "email": "test_email3",
         "password": "testpass"
     })
 
@@ -159,7 +159,7 @@ def test_register_missing_fields(client):     # noqa: F811
 
 def test_logout_successful(client):     # noqa: F811
     response = client.post('/auth/login/client', json={
-        "email": "test_email1",
+        "email": "test_email3",
         "password": "testpass"
     })
 
@@ -174,7 +174,7 @@ def test_logout_successful(client):     # noqa: F811
 
 def test_already_logged_out(client):     # noqa: F811
     response = client.post('/auth/login/client', json={
-        "email": "test_email1",
+        "email": "test_email3",
         "password": "testpass"
     })
 

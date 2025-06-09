@@ -11,17 +11,21 @@ INSERT INTO "permissions" (salon_management, availability_management, booking, s
 
 INSERT INTO user (name, surname, phone, email, permissions_id) VALUES
   ('test_name', 'test_surname', 'test_phone1', 'test_email1', 1),
-  ('test_name', 'test_surname', 'test_phone2', 'test_email2', 1);
+  ('test_name', 'test_surname', 'test_phone2', 'test_email2', 1),
+  ('test_name', 'test_surname', 'test_phone3', 'test_email3', 1);
 
 INSERT INTO user_credentials(user_id, hashed_password) VALUES
-  (1, 'scrypt:32768:8:1$16wml1novyyNs8WH$f24ffca86b7bfcab03de0fdfbd4887cb54b784f49bbcc9849f9db047ced4de10bd361a445a27b7819fa3acb03db524a3b2eb08ff547e1a3aaf5b6ca4b5511018');
+  (1, 'scrypt:32768:8:1$16wml1novyyNs8WH$f24ffca86b7bfcab03de0fdfbd4887cb54b784f49bbcc9849f9db047ced4de10bd361a445a27b7819fa3acb03db524a3b2eb08ff547e1a3aaf5b6ca4b5511018'),
+  (2, 'scrypt:32768:8:1$16wml1novyyNs8WH$f24ffca86b7bfcab03de0fdfbd4887cb54b784f49bbcc9849f9db047ced4de10bd361a445a27b7819fa3acb03db524a3b2eb08ff547e1a3aaf5b6ca4b5511018'),
+  (3, 'scrypt:32768:8:1$16wml1novyyNs8WH$f24ffca86b7bfcab03de0fdfbd4887cb54b784f49bbcc9849f9db047ced4de10bd361a445a27b7819fa3acb03db524a3b2eb08ff547e1a3aaf5b6ca4b5511018');
 
-INSERT INTO owner(user_id) VALUES (2);
+
+INSERT INTO owner(user_id) VALUES (1);
 
 INSERT INTO address(street_name, street_number, postcode, city, country) VALUES
   ('test_streetname', 'test_streetnumber', 'test_postcode', 'test_city', 'test_country');
 
-INSERT INTO client(user_id, address_id) VALUES (1, 1);
+INSERT INTO client(user_id, address_id) VALUES (3, 1);
 
 INSERT INTO salon(name, type, description, phone, owner_id, address_id, images_id) VALUES
   ('test_salonname', 'test_salontype', 'test_salondescription', 'test_phone', 1, 1, 1);
