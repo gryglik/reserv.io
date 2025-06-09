@@ -43,15 +43,15 @@ def create_app(test_config=None, instance_path=None):
     # register blueprints
     from .routes.auth import bp as auth_bp
     from .routes.info import bp as service_bp
-    from .routes.user import bp as user_b
+    from .routes.route_user import bp as user_b
     from .routes.schedule import bp as schedule_bp
-    from .routes.create import bp as create_bp
+    from .routes.route_salon import bp as salon_bp
     app.register_blueprint(auth_bp)
     app.register_blueprint(service_bp)
     app.register_blueprint(user_b)
     app.register_blueprint(schedule_bp)
-    app.register_blueprint(create_bp)
-
+    app.register_blueprint(salon_bp)
+    
     @app.route("/")
     def index():
         return "API is running"

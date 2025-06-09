@@ -3,7 +3,7 @@ from .app_test import client, app   # noqa: F401
 
 
 def test_create_salon_not_logged_in(client):     # noqa: F811
-    response = client.post('/create/salon', json={
+    response = client.post('/salon/create', json={
         "name": "Salon Urody Bella",
         "type": "Fryzjer",
         "description": "Nowoczesny salon fryzjerski i kosmetyczny",
@@ -34,7 +34,7 @@ def test_create_salon_not_owner(client):     # noqa: F811
 
     assert response.status_code == 200
 
-    response = client.post('/create/salon', json={
+    response = client.post('/salon/create', json={
         "name": "Salon Urody Bella",
         "type": "Fryzjer",
         "description": "Nowoczesny salon fryzjerski i kosmetyczny",
@@ -65,7 +65,7 @@ def test_create_salon_missinf_fields(client):     # noqa: F811
 
     assert response.status_code == 200
 
-    response = client.post('/create/salon', json={
+    response = client.post('/salon/create', json={
         "name": "Salon Urody Bella",
         "description": "Nowoczesny salon fryzjerski i kosmetyczny",
         "street_name": "ul. Piękna",
@@ -95,7 +95,7 @@ def test_create_salon_same_address(client):     # noqa: F811
 
     assert response.status_code == 200
 
-    response = client.post('/create/salon', json={
+    response = client.post('/salon/create', json={
         "name": "Salon Urody Bella",
         "type": "Fryzjer",
         "description": "Nowoczesny salon fryzjerski i kosmetyczny",
