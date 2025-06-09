@@ -5,3 +5,4 @@ werkzeug
 flask-talisman
 pytest
 minio
+flask-cors
