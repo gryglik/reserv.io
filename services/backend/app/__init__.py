@@ -1,7 +1,7 @@
 import os
 from flask import Flask
 from flask_talisman import Talisman
-
+from flask_cors import CORS
 from . import db
 from . import config
 
@@ -11,6 +11,7 @@ def create_app(test_config=None, instance_path=None):
     app = Flask(__name__, instance_relative_config=True)
     Talisman(app, content_security_policy=None)
 
+    CORS(app, origins=["http://localhost:3000"])
     # set instance path if provided
     if instance_path:
         app.instance_path = instance_path
