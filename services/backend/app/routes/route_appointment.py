@@ -15,11 +15,11 @@ def get_appointments_for_user():
     """
     user_id = db.session.get("user_id", type=int)
     if not user_id:
-        return "User not logged in", 404
+        return "User not logged in", 401
 
     client_id = db.session.query(Client.id).filter(Client.user_id == user_id).first()
     if not client_id:
-        return "Client not registered as user", 404
+        return "Client not registered as user", 403
 
     appointments = db.session.query(Appointment).filter(Appointment.client_id == client_id).all()
     return {"appointments": [a.to_dict() for a in appointments]}
@@ -34,11 +34,11 @@ def get_appointments_for_specialist():
     """
     user_id = db.session.get("user_id", type=int)
     if not user_id:
-        return "User not logged in", 404
+        return "User not logged in", 401
 
     specialist_id = db.session.query(Specialist.id).filter(Specialist.user_id == user_id).first()
     if not specialist_id:
-        return "Specialist not registered as user", 404
+        return "Specialist not registered as user", 403
 
     appointments = db.session.query(Appointment).filter(Appointment.specialist_id == specialist_id).all()
     return {"appointments": [a.to_dict() for a in appointments]}
@@ -80,11 +80,11 @@ def make_appointment_for_user():
 
     user_id = db.session.get("user_id", type=int)
     if not user_id:
-        return "User not logged in", 404
+        return "User not logged in", 401
 
     client_id = db.session.query(Client.id).filter(Client.user_id == user_id).first()
     if not client_id:
-        return "Client not registered as user", 404
+        return "Client not registered as user", 403
 
     timeslot_id = (
         db.session.query(Timeslot.id)
@@ -129,10 +129,10 @@ def cancel_appointment_for_user():
         return "Appointment not found", 404
 
     elif appointment.client_id != client_id:
-        return "Appointment isn't yours", 404
+        return "Appointment isn't yours", 403
 
     elif appointment.status == "cancelled":
-        return "Appointment already cancelled", 404
+        return "Appointment already cancelled", 409
 
     else:
         appointment.status = "cancelled"
@@ -157,10 +157,10 @@ def confirm_appointment_for_specialist():
         return "Appointment not found", 404
 
     elif appointment.specialist_id != specialist_id:
-        return "Appointment isn't yours", 404
+        return "Appointment isn't yours", 403
 
     elif appointment.status == "confirmed":
-        return "Appointment already confirmed", 404
+        return "Appointment already confirmed", 409
 
     else:
         appointment.status = "confirmed"

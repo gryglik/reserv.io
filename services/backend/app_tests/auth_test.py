@@ -8,7 +8,7 @@ def test_always_true():
 
 def test_login_successful(client):     # noqa: F811
     response = client.post('/auth/login/client', json={
-        "email": "test@email.com",
+        "email": "test_email3",
         "password": "testpass"
     })
 
@@ -25,7 +25,7 @@ def test_login_successful(client):     # noqa: F811
 
 def test_login_successful_with_session(client):     # noqa: F811
     response = client.post('/auth/login/client', json={
-        "email": "test@email.com",
+        "email": "test_email3",
         "password": "testpass"
     })
 
@@ -110,7 +110,7 @@ def test_register_user_already_exists(client):     # noqa: F811
         "name": "testuser",
         "surname": "testsurname",
         "phone": "testphone",
-        "email": "test@email.com",
+        "email": "test_email1",
         "password": "testpass"
     })
 
@@ -120,11 +120,11 @@ def test_register_user_already_exists(client):     # noqa: F811
 
 def test_register_phone_already_exists(client):     # noqa: F811
     response = client.post('/auth/register/owner', json={
-        "name": "newtestuser",
-        "surname": "newtestsurname",
-        "phone": "testphone",
-        "email": "newtest@email.com",
-        "password": "newtestpass"
+        "name": "new_test_name",
+        "surname": "new_test_surname",
+        "phone": "test_phone1",
+        "email": "new_test_email",
+        "password": "new_test_pass"
     })
 
     assert response.status_code == 400
@@ -133,11 +133,11 @@ def test_register_phone_already_exists(client):     # noqa: F811
 
 def test_register_email_already_exists(client):     # noqa: F811
     response = client.post('/auth/register/owner', json={
-        "name": "newtestuser",
-        "surname": "newtestsurname",
-        "phone": "newtestphone",
-        "email": "test@email.com",
-        "password": "newtestpass"
+        "name": "new_test_name",
+        "surname": "new_test_surname",
+        "phone": "new_test_phone",
+        "email": "test_email1",
+        "password": "new_test_pass"
     })
 
     assert response.status_code == 400
@@ -159,7 +159,7 @@ def test_register_missing_fields(client):     # noqa: F811
 
 def test_logout_successful(client):     # noqa: F811
     response = client.post('/auth/login/client', json={
-        "email": "test@email.com",
+        "email": "test_email3",
         "password": "testpass"
     })
 
@@ -174,7 +174,7 @@ def test_logout_successful(client):     # noqa: F811
 
 def test_already_logged_out(client):     # noqa: F811
     response = client.post('/auth/login/client', json={
-        "email": "test@email.com",
+        "email": "test_email3",
         "password": "testpass"
     })
 
