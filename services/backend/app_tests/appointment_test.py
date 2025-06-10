@@ -1,15 +1,10 @@
 import pytest  # noqa: F401
 from .app_test import client, app  # noqa: F401
 from backend.app.models.appointment import Appointment
-from backend.app.models.client import Client
-from backend.app.models.specialist import Specialist
-from backend.app.models.timeslot import Timeslot
 from backend.app.db import db
 
-from backend.app.models import Salon  # noqa: F401
 
-
-def test_appointment_insert(app):
+def test_appointment_insert(app):  # noqa: F811
     appointment = Appointment(
         status="confirmed",
         deposit_status="paid",
@@ -33,3 +28,21 @@ def test_appointment_insert(app):
         assert appointment.timeslot_id == 1
         assert appointment.date == "2025-01-02"
         assert appointment.service_id == 1
+
+
+def test_get_appointment_for_user(app, client):  # noqa: F811
+    with app.app_context():
+        with client.session_transaction() as session:
+            session["user_id"] = 3
+
+        response = client.get("/appointment/for-logged-in-user")
+        assert response
+        assert response.status_code == 200
+
+# def test_get_appointment_for_specialist(app, client):  # noqa: F811
+#     with app.app_context():
+#         with client.session_transaction() as session:
+#             session["user_id"] = 2
+
+#         response = client.get("/appointment/for-logged-in-specialist")
+#         assert response.status_code == 200
