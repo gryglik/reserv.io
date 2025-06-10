@@ -15,35 +15,35 @@ export default function AuthenticationPage() {
 }
 
 export async function action({ request }) {
-    const mode = extractMode(request);
     const authData = await request.formData();
+    const mode = authData.get('mode');
 
     let response;
     if (mode === 'login') {
         response = await processSendingLogInRequest(authData);
 
         if (response.status === StatusCodes.UNAUTHORIZED) {
-            return { status: StatusCodes.UNAUTHORIZED, ok: false, message: "Invalid email or password" };
+            return { status: StatusCodes.UNAUTHORIZED, ok: false, message: "Invalid email or password", mode: mode };
         }
         else if (response.ok) {
-            return { status: StatusCodes.OK, ok: true, message: "User logged in" };
+            return { status: StatusCodes.OK, ok: true, message: "User logged in", mode: mode };
         }
 
-        return { status: StatusCodes.INTERNAL_SERVER_ERROR, ok: false, message: "An error occurred during login" };
+        return { status: StatusCodes.INTERNAL_SERVER_ERROR, ok: false, message: "An error occurred during login", mode: mode };
 
     } else if (mode === 'signup') {
         response = await processSendingSignUpRequest(authData);
 
         if (response.status === StatusCodes.CONFLICT) {
-            return { status: StatusCodes.CONFLICT, ok: false, message: "User with this email already exists" };
+            return { status: StatusCodes.CONFLICT, ok: false, message: "User with this email already exists", mode: mode };
         }
         else if (response.status === StatusCodes.BAD_REQUEST) {
-            return { status: StatusCodes.BAD_REQUEST, ok: false, message: "Invalid data provided" };
+            return { status: StatusCodes.BAD_REQUEST, ok: false, message: "Invalid data provided", mode: mode };
         }
         else if (response.ok) {
-            return { status: StatusCodes.OK, ok: true, message: "User created" };
+            return { status: StatusCodes.OK, ok: true, message: "User created", mode: mode };
         }
-        return { status: StatusCodes.INTERNAL_SERVER_ERROR, ok: false, message: "An error occurred during signup" };
+        return { status: StatusCodes.INTERNAL_SERVER_ERROR, ok: false, message: "An error occurred during signup", mode: mode };
 
     } else {
         throw JSON.stringify({ message: "unsupported mode" }, { status: StatusCodes.NOT_FOUND })

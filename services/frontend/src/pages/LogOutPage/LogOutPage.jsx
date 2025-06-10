@@ -8,6 +8,8 @@ export default function LogOutPage() {
     const [didLogoutFinish, setDidLogoutFinish] = useState(false);
     const { setIsLoggedIn, setUserName, setUserSurname } = useContext(LoginContext);
 
+    const returnTo = searchParams.get('returnTo') || '/';
+
     useEffect(() => {
         const performLogout = async () => {
             await logout();
@@ -17,7 +19,7 @@ export default function LogOutPage() {
             setDidLogoutFinish(true);
 
             setTimeout(() => {
-                navigate('/');
+                navigate(returnTo);
             }, 2000); // Redirect after 2 seconds
         };
 

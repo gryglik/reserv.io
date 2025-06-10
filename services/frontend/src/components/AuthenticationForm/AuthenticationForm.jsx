@@ -1,32 +1,41 @@
 import classes from "./AuthenticationForm.module.css"
+import { Segmented } from "antd";
 
-import { useActionData } from "react-router-dom";
+import { useActionData, useNavigate, useLocation } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { useSearchParams } from "react-router-dom";
 import { Link, Form } from "react-router-dom";
 import ResultScreen from "../ResultScreen/ResultScreen";
+import { useState, } from "react";
 
 export default function AuthenticationForm() {
     const [searchParams] = useSearchParams();
-    const isLogin = searchParams.get('mode') === 'login';
+    const [isLogin, setIsLogin] = useState(true);
+    const navigate = useNavigate();
+
+    // Get returnTo URL from location state, fallback to search params, then fallback to home page
+    const returnTo = searchParams.get('returnTo') || '/';
 
     const actionData = useActionData();
 
     let contentToRender;
     if (!actionData) {
-        contentToRender = <MyForm isLogin={isLogin} />;
+        contentToRender = <MyForm onBackClick={() => navigate(-1)} isLogin={isLogin} setIsLogin={setIsLogin} />;
     } else {
         contentToRender = <ResultScreen message={actionData.message} isSuccessful={actionData.ok} />;
         setTimeout(() => {
             if (actionData.ok) {
-                window.location.href = '/'; // Redirect to home page after successful login/signup
+                if (actionData.mode === 'login') { // previous submission was a successful login 
+                    navigate(returnTo);
+                }
+                else { // previous submission was a successful signup
+                    setIsLogin(true)
+                }
             }
             else {
-                
-                window.location.href = `?mode=${isLogin ? 'login' : 'signup'}`; // Redirect back to the form with the same mode
+                // zrobić zeby nie wpadl w poprzedniego ifa
             }
-        }
-            , 2000); // Redirect after 2 seconds
+        }, 2000); // Redirect after 2 seconds
     }
 
     return (
@@ -36,18 +45,24 @@ export default function AuthenticationForm() {
     );
 }
 
-function MyForm({ isLogin }) {
+function MyForm({ onBackClick, isLogin, setIsLogin }) {
     const { t } = useTranslation("authenticationPage");
 
     return <>
         <div>
-            <Link to="/">{"← " + t("backHomeButton")}</Link>
+            <Link onClick={onBackClick}>{"← " + t("backHomeButton")}</Link>
         </div>
         <h1>{t("welcomeBackMessage")}</h1>
         <p>{t("promptText")}</p>
         <hr />
 
+        <Segmented
+            options={[{ label: t("login"), value: "login" }, { label: t("signup"), value: "signup" }]}
+            onChange={(value) => { setIsLogin(value === "login"); }}
+        />
+
         <Form method="POST">
+            <input type="hidden" name="mode" value={isLogin ? "login" : "signup"} />
             {!isLogin && <div>
                 <div className={classes.inputWithLabel}>
                     <label>{t("firstName")}</label>
