@@ -11,10 +11,13 @@ import BizHomePage from "./pages/BizHomePage/BizHomePage"
 import BizMyBusinesses from "./pages/BizMyBusinesses/BizMyBusinesses"
 import BizTimetable from "./pages/BizTimetable/BizTimetable"
 
-import { createBrowserRouter } from "react-router-dom"
-import { action as authenticationAction } from "./pages/AuthenticationPage/AuthenticationPage"
+import { createBrowserRouter, redirect } from "react-router-dom"
+import { customerAction as authenticationCustomerAction, businessAction as authenticationBusinessAction } from "./pages/AuthenticationPage/AuthenticationPage"
 import { loader as businessDataLoader } from "./pages/BusinessPage/BusinessPage"
 
+import { sendGetUserTypeRequest } from "./util/ApiCalls"
+
+import LogOutPage from "./pages/LogOutPage/LogOutPage"
 
 export function prepareRouter() {
     return createBrowserRouter([
@@ -25,14 +28,22 @@ export function prepareRouter() {
             children: [
                 { index: true, element: <HomePage /> },
                 { path: "search", element: <SearchPage /> },
-                { path: "dashboard", element: <DashboardPage /> },
+                {
+                    path: "dashboard",
+                    element: <DashboardPage />,
+                    loader: clientProtectedLoader  // Protected route for clients
+                },
                 {
                     path: "business/:businessId",
                     id: "business",
-                    loader: businessDataLoader,
+                    // loader: businessDataLoader,
                     children: [
                         { index: true, element: <BusinessPage /> },
-                        { path: "book", element: <BusinessBookPage /> }
+                        {
+                            path: "book",
+                            element: <BusinessBookPage />,
+                            loader: clientProtectedLoader  // Protected route for clients
+                        }
                     ]
                 }
             ]
@@ -40,17 +51,58 @@ export function prepareRouter() {
         {
             path: '/auth',
             errorElement: <ErrorPage />,
-            element: <AuthenticationPage />,
-            action: authenticationAction
+            children: [
+                { index: true, element: <AuthenticationPage />, action: authenticationCustomerAction },
+                { path: "business", element: <AuthenticationPage />, action: authenticationBusinessAction },
+                { path: "logout", element: <LogOutPage /> },
+            ]
         },
         {
             path: '/biz',
             element: <BizLayout />,
+            loader: bizProtectedLoader,  // Protect all business routes
             children: [
                 { index: true, element: <BizHomePage /> },
                 { path: "mybusinesses", element: <BizMyBusinesses /> },
-                { path: "timetable", element: <BizTimetable />}
+                { path: "timetable", element: <BizTimetable /> }
             ]
         }
     ])
+}
+
+async function isUserLoggedIn(userClass, request) {
+    const response = await sendGetUserTypeRequest();
+    if (!response.ok) {
+        // If the request fails, redirect to auth page
+        const url = new URL(request.url);
+        const returnTo = url.pathname + url.search;
+        const encodedReturnTo = encodeURIComponent(returnTo);
+
+        return redirect(`/auth?returnTo=${encodedReturnTo}`);
+    } else {
+        try {
+            const responseData = await response.json();
+            if (responseData.type !== userClass) {
+                // If the user type does not match, redirect to auth page
+                const url = new URL(request.url);
+                const returnTo = url.pathname + url.search;
+                return redirect('/auth', { state: { returnTo } });
+            }
+            return null;
+        } catch (error) {
+            console.error("Error parsing response data:", error);
+            throw new Error("Failed to parse user type response");
+        }
+    }
+
+}
+
+// Loader function for client protected routes
+async function clientProtectedLoader({ request }) {
+    return isUserLoggedIn("client", request);
+}
+
+// Loader function for business protected routes
+async function bizProtectedLoader({ request }) {
+    return isUserLoggedIn("business", request);
 }
