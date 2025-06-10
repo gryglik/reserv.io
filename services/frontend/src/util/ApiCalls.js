@@ -170,16 +170,41 @@ export async function sendLoginStatusRequest() {
     // });
 }
 
-export async function sendLogoutRequest() {
-    console.log("logging out");
-    return new Promise((resolve) => {
-        setTimeout(() => {
-            resolve(new Response(JSON.stringify({ success: true }), {
-                status: StatusCodes.OK,
-                headers: { "Content-Type": "application/json" }
-            }));
-        }, 1000);
+export async function sendGetUserTypeRequest() {
+    const link = API_BASE_URL + "/user/type";
+
+    const response = await fetch(link, {
+        method: "GET",
+        headers: {
+            "Content-Type": "application/json",
+        },
+        credentials: 'include',
     });
+
+    return response;
+}
+
+export async function sendLogoutRequest() {
+    const link = API_BASE_URL + "/auth/logout";
+    const response = await fetch(link, {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json",
+        },
+        credentials: 'include', // Add this to send and receive cookies
+    });
+
+    return response;
+
+    // console.log("logging out");
+    // return new Promise((resolve) => {
+    //     setTimeout(() => {
+    //         resolve(new Response(JSON.stringify({ success: true }), {
+    //             status: StatusCodes.OK,
+    //             headers: { "Content-Type": "application/json" }
+    //         }));
+    //     }, 1000);
+    // });
 }
 
 export async function fetchAvailabilityForWeek(businessId, personnelId, weekStartDate) {

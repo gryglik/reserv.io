@@ -11,9 +11,11 @@ import BizHomePage from "./pages/BizHomePage/BizHomePage"
 import BizMyBusinesses from "./pages/BizMyBusinesses/BizMyBusinesses"
 import BizTimetable from "./pages/BizTimetable/BizTimetable"
 
-import { createBrowserRouter } from "react-router-dom"
+import { createBrowserRouter, redirect } from "react-router-dom"
 import { action as authenticationAction } from "./pages/AuthenticationPage/AuthenticationPage"
 import { loader as businessDataLoader } from "./pages/BusinessPage/BusinessPage"
+
+import { sendGetUserTypeRequest } from "./util/ApiCalls"
 
 import LogOutPage from "./pages/LogOutPage/LogOutPage"
 
@@ -26,14 +28,22 @@ export function prepareRouter() {
             children: [
                 { index: true, element: <HomePage /> },
                 { path: "search", element: <SearchPage /> },
-                { path: "dashboard", element: <DashboardPage /> },
+                {
+                    path: "dashboard",
+                    element: <DashboardPage />,
+                    loader: clientProtectedLoader  // Protected route for clients
+                },
                 {
                     path: "business/:businessId",
                     id: "business",
-                    loader: businessDataLoader,
+                    // loader: businessDataLoader,
                     children: [
                         { index: true, element: <BusinessPage /> },
-                        { path: "book", element: <BusinessBookPage /> }
+                        {
+                            path: "book",
+                            element: <BusinessBookPage />,
+                            loader: clientProtectedLoader  // Protected route for clients
+                        }
                     ]
                 }
             ]
@@ -49,6 +59,7 @@ export function prepareRouter() {
         {
             path: '/biz',
             element: <BizLayout />,
+            loader: bizProtectedLoader,  // Protect all business routes
             children: [
                 { index: true, element: <BizHomePage /> },
                 { path: "mybusinesses", element: <BizMyBusinesses /> },
@@ -56,4 +67,24 @@ export function prepareRouter() {
             ]
         }
     ])
+}
+
+async function isUserLoggedIn(userClass) {
+    const response = await sendGetUserTypeRequest();
+    const responseData = await response.json();
+    if (response.ok && responseData.type == userClass) {
+        return null;
+    }
+
+    return redirect('/auth');  // User is not logged in or not of the specified type
+}
+
+// Loader function for client protected routes
+async function clientProtectedLoader() {
+    return isUserLoggedIn("client");
+}
+
+// Loader function for business protected routes
+async function bizProtectedLoader() {
+    return isUserLoggedIn("business");
 }
