@@ -20,25 +20,34 @@ export async function action({ request }) {
 
     let response;
     if (mode === 'login') {
-        response = await handleLogIn(authData);
+        response = await processSendingLogInRequest(authData);
+
+        if (response.status === StatusCodes.UNAUTHORIZED) {
+            return { status: StatusCodes.UNAUTHORIZED, ok: false, message: "Invalid email or password" };
+        }
+        else if (response.ok) {
+            return { status: StatusCodes.OK, ok: true, message: "User logged in" };
+        }
+
+        return { status: StatusCodes.INTERNAL_SERVER_ERROR, ok: false, message: "An error occurred during login" };
+
     } else if (mode === 'signup') {
-        response = await handleSignUp(authData);
+        response = await processSendingSignUpRequest(authData);
+
+        if (response.status === StatusCodes.CONFLICT) {
+            return { status: StatusCodes.CONFLICT, ok: false, message: "User with this email already exists" };
+        }
+        else if (response.status === StatusCodes.BAD_REQUEST) {
+            return { status: StatusCodes.BAD_REQUEST, ok: false, message: "Invalid data provided" };
+        }
+        else if (response.ok) {
+            return { status: StatusCodes.OK, ok: true, message: "User created" };
+        }
+        return { status: StatusCodes.INTERNAL_SERVER_ERROR, ok: false, message: "An error occurred during signup" };
+
     } else {
         throw JSON.stringify({ message: "unsupported mode" }, { status: StatusCodes.NOT_FOUND })
     }
-
-    if (response.status === StatusCodes.UNPROCESSABLE_ENTITY) // configure according to codes returned by backend
-    {
-        return response // this will be accessible in pages, that use this action
-    }
-
-    if (!response.ok) { // in other cases, error page will be displayed
-        throw JSON.stringify({ message: "Authentication failed" }, { status: StatusCodes.INTERNAL_SERVER_ERROR })
-    }
-
-    processResponse(response)
-
-    return redirect('/');
 }
 
 function extractMode(request) {
@@ -56,8 +65,8 @@ async function processResponse(response) {
     localStorage.setItem("tokenExpiration", expiration.toISOString());
 }
 
-async function handleLogIn(authData) {
-    // add verification 
+async function processSendingLogInRequest(authData) {
+    // @TODO add verification 
     const logInData = {
         email: authData.get('email'),
         password: authData.get('password')
@@ -66,15 +75,15 @@ async function handleLogIn(authData) {
     return sendLogInRequest(logInData);
 }
 
-async function handleSignUp(authData) {
-    // add verification 
+async function processSendingSignUpRequest(authData) {
+    // @TODO add verification 
     const signUpData = {
         name: authData.get('firstName'),
         surname: authData.get('lastName'),
-        phone: 123456789, // authData.get('phoneNumber'), // uncomment when phone number is added to form
+        phone: authData.get('email'), // authData.get('phoneNumber'), // uncomment when phone number is added to form
         email: authData.get('email'),
         password: authData.get('password')
     }
 
-    return await sendSignUpRequest(signUpData);
+    return sendSignUpRequest(signUpData);
 }

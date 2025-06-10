@@ -105,12 +105,9 @@ export async function sendLogInRequest(logInData) {
         headers: {
             "Content-Type": "application/json"
         },
+        credentials: 'include', // Add this to send and receive cookies
         body: JSON.stringify(logInData)
     });
-
-    if (!response.ok) {
-        throw new Error("Failed to log in");
-    }
 
     return response;
     // const data = await response.json();
@@ -131,12 +128,10 @@ export async function sendSignUpRequest(signUpData) {
         headers: {
             "Content-Type": "application/json"
         },
+        credentials: 'include', // Add this to send and receive cookies
         body: JSON.stringify(signUpData)
     });
 
-    if (!response.ok) {
-        throw new Error("Failed to sign up");
-    }
     return response;
 
     // console.log("signed up");
@@ -153,11 +148,9 @@ export async function sendLoginStatusRequest() {
         method: "GET",
         headers: {
             "Content-Type": "application/json",
-        }
+        },
+        credentials: 'include', // Add this to send and receive cookies
     });
-    if (!response.ok) {
-        throw new Error("Failed to check login status");
-    }
 
     return response;
     // console.log("checking loging status");
