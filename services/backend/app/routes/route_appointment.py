@@ -89,8 +89,8 @@ def make_appointment_for_user():
     timeslot_id = (
         db.session.query(Timeslot.id)
         .filter(
-            Timeslot.start_time == start_time,
-            Timeslot.end_time == end_time,
+            Timeslot.start_hourtime == start_time,
+            Timeslot.end_hourtime == end_time,
         )
         .first()[0]
     )
@@ -120,7 +120,7 @@ def cancel_appointment_for_user():
     Cancel an appointment as user.
     """
     appointment_id = request.args.get("appointment_id", type=int)
-
+    
     user_id = session.get("user_id")
     client_id = db.session.query(Client.id).filter(Client.user_id == user_id).first()[0]
     appointment = db.session.query(Appointment).get(appointment_id)
