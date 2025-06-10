@@ -22,7 +22,7 @@ def get_appointments_for_user():
         return "Client not registered as user", 403
 
     appointments = db.session.query(Appointment).filter(Appointment.client_id == client_id).all()
-    return {"appointments": [a.to_dict() for a in appointments]}, 200
+    return {"appointments": [a.json() for a in appointments]}, 200
 
 
 # URL
@@ -41,7 +41,7 @@ def get_appointments_for_specialist():
         return "Specialist not registered as user", 403
 
     appointments = db.session.query(Appointment).filter(Appointment.specialist_id == specialist_id).all()
-    return {"appointments": [a.to_dict() for a in appointments]}, 200
+    return {"appointments": [a.json() for a in appointments]}, 200
 
 
 # URL
@@ -62,7 +62,7 @@ def get_appointments_for_salon():
         .all()
     )
 
-    return {"appointments": [a.to_dict() for a in appointments]}, 200
+    return {"appointments": [a.json() for a in appointments]}, 200
 
 
 # URL
