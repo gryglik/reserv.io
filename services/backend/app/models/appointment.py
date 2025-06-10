@@ -37,3 +37,15 @@ class Appointment(db.Model):
     # TODO: after adding review uncomment the code
     # review_id: Mapped[Optional[int]] = mapped_column(ForeignKey("review.id"), unique=True, nullable=True)
     # review: Mapped[Optional["Review"]] = relationship("Review", back_populates="appointment")
+
+    def json(self):
+        return {
+            "id": self.id,
+            "status": self.status,
+            "deposit_status": self.deposit_status,
+            "date": self.date,
+            "client_id": self.client_id,
+            "specialist_id": self.specialist_id,
+            "service_id": self.service_id,
+            "timeslot_id": self.timeslot_id,
+        }

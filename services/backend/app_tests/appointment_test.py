@@ -1,6 +1,6 @@
 import pytest  # noqa: F401
 from .app_test import client, app  # noqa: F401
-from backend.app.models.appointment import Appointment
+from backend.app.models import Appointment, Client, Specialist
 from backend.app.db import db
 
 
@@ -36,13 +36,19 @@ def test_get_appointment_for_user(app, client):  # noqa: F811
             session["user_id"] = 3
 
         response = client.get("/appointment/for-logged-in-user")
-        assert response
+        client_id = db.session.query(Client.id).filter(Client.user_id == 3).first()[0]
+        appointments = db.session.query(Appointment).filter(Appointment.client_id == client_id).all()
+        assert {"appointments": [a.json() for a in appointments]} == response.get_json()
         assert response.status_code == 200
 
-# def test_get_appointment_for_specialist(app, client):  # noqa: F811
-#     with app.app_context():
-#         with client.session_transaction() as session:
-#             session["user_id"] = 2
 
-#         response = client.get("/appointment/for-logged-in-specialist")
-#         assert response.status_code == 200
+def test_get_appointment_for_specialist(app, client):  # noqa: F811
+    with app.app_context():
+        with client.session_transaction() as session:
+            session["user_id"] = 2
+
+        response = client.get("/appointment/for-logged-in-specialist")
+        specialist_id = db.session.query(Specialist.id).filter(Specialist.user_id == 2).first()[0]
+        appointments = db.session.query(Appointment).filter(Appointment.specialist_id == specialist_id).all()
+        assert {"appointments": [a.json() for a in appointments]} == response.get_json()
+        assert response.status_code == 200
