@@ -12,7 +12,7 @@ import BizMyBusinesses from "./pages/BizMyBusinesses/BizMyBusinesses"
 import BizTimetable from "./pages/BizTimetable/BizTimetable"
 
 import { createBrowserRouter, redirect } from "react-router-dom"
-import { action as authenticationAction } from "./pages/AuthenticationPage/AuthenticationPage"
+import { customerAction as authenticationCustomerAction, businessAction as authenticationBusinessAction } from "./pages/AuthenticationPage/AuthenticationPage"
 import { loader as businessDataLoader } from "./pages/BusinessPage/BusinessPage"
 
 import { sendGetUserTypeRequest } from "./util/ApiCalls"
@@ -52,7 +52,8 @@ export function prepareRouter() {
             path: '/auth',
             errorElement: <ErrorPage />,
             children: [
-                { index: true, element: <AuthenticationPage />, action: authenticationAction },
+                { index: true, element: <AuthenticationPage />, action: authenticationCustomerAction },
+                { path: "business", element: <AuthenticationPage />, action: authenticationBusinessAction },
                 { path: "logout", element: <LogOutPage /> },
             ]
         },
@@ -76,7 +77,7 @@ async function isUserLoggedIn(userClass, request) {
         const url = new URL(request.url);
         const returnTo = url.pathname + url.search;
         const encodedReturnTo = encodeURIComponent(returnTo);
-        
+
         return redirect(`/auth?returnTo=${encodedReturnTo}`);
     } else {
         try {

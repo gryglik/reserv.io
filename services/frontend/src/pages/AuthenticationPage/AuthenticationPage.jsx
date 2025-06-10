@@ -4,7 +4,7 @@ import AuthenticationForm from "../../components/AuthenticationForm/Authenticati
 
 import { redirect } from "react-router-dom";
 import { StatusCodes } from "http-status-codes"
-import { sendLogInRequest, sendSignUpRequest } from "../../util/ApiCalls"
+import { sendLogInCustomerRequest, sendLogInBusinessRequest, sendSignUpCustomerRequest, sendSignUpBusinessRequest } from "../../util/ApiCalls"
 
 export default function AuthenticationPage() {
     return (
@@ -14,13 +14,21 @@ export default function AuthenticationPage() {
     );
 }
 
-export async function action({ request }) {
+export async function customerAction({ request }) {
+    return action(request, processSendingCustomerLogInRequest, processSendingCustomerSignUpRequest);
+}
+
+export async function businessAction({ request }) {
+    return action(request, processSendingBusinessLogInRequest, processSendingBusinessSignUpRequest);
+}
+
+export async function action(request, processSendingLogIn, processSendingSignUp) {
     const authData = await request.formData();
     const mode = authData.get('mode');
 
     let response;
     if (mode === 'login') {
-        response = await processSendingLogInRequest(authData);
+        response = await processSendingLogIn(authData);
 
         if (response.status === StatusCodes.UNAUTHORIZED) {
             return { status: StatusCodes.UNAUTHORIZED, ok: false, message: "Invalid email or password", mode: mode };
@@ -33,7 +41,7 @@ export async function action({ request }) {
 
     } else if (mode === 'signup') {
         response = await processSendingSignUpRequest(authData);
-
+        processSendingSignUp
         if (response.status === StatusCodes.CONFLICT) {
             return { status: StatusCodes.CONFLICT, ok: false, message: "User with this email already exists", mode: mode };
         }
@@ -65,17 +73,17 @@ async function processResponse(response) {
     localStorage.setItem("tokenExpiration", expiration.toISOString());
 }
 
-async function processSendingLogInRequest(authData) {
+async function processSendingCustomerLogInRequest(authData) {
     // @TODO add verification 
     const logInData = {
         email: authData.get('email'),
         password: authData.get('password')
     }
 
-    return sendLogInRequest(logInData);
+    return sendLogInCustomerRequest(logInData);
 }
 
-async function processSendingSignUpRequest(authData) {
+async function processSendingCustomerSignUpRequest(authData) {
     // @TODO add verification 
     const signUpData = {
         name: authData.get('firstName'),
@@ -85,5 +93,28 @@ async function processSendingSignUpRequest(authData) {
         password: authData.get('password')
     }
 
-    return sendSignUpRequest(signUpData);
+    return sendSignUpCustomerRequest(signUpData);
+}
+
+async function processSendingBusinessLogInRequest(authData) {
+    // @TODO add verification 
+    const logInData = {
+        email: authData.get('email'),
+        password: authData.get('password')
+    }
+
+    return sendLogInBusinessRequest(logInData);
+}
+
+async function processSendingBusinessSignUpRequest(authData) {
+    // @TODO add verification 
+    const signUpData = {
+        name: authData.get('firstName'),
+        surname: authData.get('lastName'),
+        phone: authData.get('email'), // authData.get('phoneNumber'), // uncomment when phone number is added to form
+        email: authData.get('email'),
+        password: authData.get('password')
+    }
+
+    return sendSignUpBusinessRequest(signUpData);
 }

@@ -97,8 +97,8 @@ export async function fetchTopBusinesses() {
 
 }
 
-export async function sendLogInRequest(logInData) {
-    const link = API_BASE_URL + "/auth/login/client";
+export async function sendLogInRequest(logInData, userType) {
+    const link = API_BASE_URL + "/auth/login/" + userType;
 
     const response = await fetch(link, {
         method: "POST",
@@ -110,18 +110,11 @@ export async function sendLogInRequest(logInData) {
     });
 
     return response;
-    // const data = await response.json();
-
-    // console.log("loged in");
-    // return new Response(JSON.stringify({ token: "ok" }), {
-    //     status: StatusCodes.OK,
-    //     headers: { "Content-Type": "application/json" }
-    // });
 
 }
 
-export async function sendSignUpRequest(signUpData) {
-    const link = API_BASE_URL + "/auth/register/client";
+export async function sendSignUpRequest(signUpData, userType) {
+    const link = API_BASE_URL + "/auth/register/" + userType;
 
     const response = await fetch(link, {
         method: "POST",
@@ -134,11 +127,14 @@ export async function sendSignUpRequest(signUpData) {
 
     return response;
 
-    // console.log("signed up");
-    // return new Response(JSON.stringify({ token: "ok" }), {
-    //     status: StatusCodes.OK,
-    //     headers: { "Content-Type": "application/json" }
-    // });
+}
+
+export async function sendLogInCustomerRequest(logInData) {
+    return sendLogInRequest(logInData, "client");
+}
+
+export async function sendLogInBusinessRequest(logInData) {
+    return sendLogInRequest(logInData, "business");
 }
 
 export async function sendLoginStatusRequest() {
@@ -153,21 +149,13 @@ export async function sendLoginStatusRequest() {
     });
 
     return response;
-    // console.log("checking loging status");
-    // return new Promise((resolve) => {
-    //     setTimeout(() => {
-    //         resolve(new Response(JSON.stringify({
-    //             name: "Jan",
-    //             surname: "Kowalski",
-    //             email: "testtest@gmail.com",
-    //             phoneNumber: "+48123456789",
-    //             isLoggedIn: true
-    //         }), {
-    //             status: StatusCodes.OK,
-    //             headers: { "Content-Type": "application/json" }
-    //         }));
-    //     }, 1000);
-    // });
+}
+
+export async function sendSignUpCustomerRequest(signUpData) {
+    return sendSignUpRequest(signUpData, "client");
+}
+export async function sendSignUpBusinessRequest(signUpData) {
+    return sendSignUpRequest(signUpData, "business");
 }
 
 export async function sendGetUserTypeRequest() {
