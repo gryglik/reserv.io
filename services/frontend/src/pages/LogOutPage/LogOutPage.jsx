@@ -1,10 +1,11 @@
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useSearchParams } from "react-router-dom";
 import { logout } from "../../util/auth.js";
 import { useEffect, useState, useContext } from "react";
 import { LoginContext } from "../../../store/LoginContextProvider";
 
 export default function LogOutPage() {
     const navigate = useNavigate();
+    const [searchParams] = useSearchParams();
     const [didLogoutFinish, setDidLogoutFinish] = useState(false);
     const { setIsLoggedIn, setUserName, setUserSurname } = useContext(LoginContext);
 
