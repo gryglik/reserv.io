@@ -1,0 +1,23 @@
+.result-screen {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px;
+    max-width: 600px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.result-icon {
+    margin-bottom: 16px;
+}
+
+.result-message {
+    margin-bottom: 16px;
+    font-size: 18px;
+    font-weight: 500;
+}
+
+.result-content {
+    width: 100%;
+}
