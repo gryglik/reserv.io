@@ -69,22 +69,39 @@ export function prepareRouter() {
     ])
 }
 
-async function isUserLoggedIn(userClass) {
+async function isUserLoggedIn(userClass, request) {
     const response = await sendGetUserTypeRequest();
-    const responseData = await response.json();
-    if (response.ok && responseData.type == userClass) {
-        return null;
+    if (!response.ok) {
+        // If the request fails, redirect to auth page
+        const url = new URL(request.url);
+        const returnTo = url.pathname + url.search;
+        const encodedReturnTo = encodeURIComponent(returnTo);
+        
+        return redirect(`/auth?returnTo=${encodedReturnTo}`);
+    } else {
+        try {
+            const responseData = await response.json();
+            if (responseData.type !== userClass) {
+                // If the user type does not match, redirect to auth page
+                const url = new URL(request.url);
+                const returnTo = url.pathname + url.search;
+                return redirect('/auth', { state: { returnTo } });
+            }
+            return null;
+        } catch (error) {
+            console.error("Error parsing response data:", error);
+            throw new Error("Failed to parse user type response");
+        }
     }
 
-    return redirect('/auth');  // User is not logged in or not of the specified type
 }
 
 // Loader function for client protected routes
-async function clientProtectedLoader() {
-    return isUserLoggedIn("client");
+async function clientProtectedLoader({ request }) {
+    return isUserLoggedIn("client", request);
 }
 
 // Loader function for business protected routes
-async function bizProtectedLoader() {
-    return isUserLoggedIn("business");
+async function bizProtectedLoader({ request }) {
+    return isUserLoggedIn("business", request);
 }
