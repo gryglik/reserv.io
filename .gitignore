@@ -9,3 +9,4 @@ instance
 .vscode/settings.json
 restart-db-and-backend.sh
 xl.meta
+services/storage/.minio.sys/tmp/.trash/*

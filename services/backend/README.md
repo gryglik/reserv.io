@@ -55,10 +55,22 @@ Domyślnie: `False`
    - [POST /salon/upload?salon_id=<id>](#post-photo-salon)
    - [GET /photo/salon/filename](#get-photo-salon)
 
-- [Harnmonogram endpoints](#endpoints)
-  - [GET /schedule/salon/:salon_id/service/:service_id/start-date/:start_date/end-date/:end_date](#get-schedule-salon)
-  - [GET /schedule/get-timeslots/specialist/:specialist_id/start-date/:start_date/end-date/:end_date](#get-schedule-specialist)
-  - [ POST /schedule/make-appointment/specialist/:specialist_id/user/:user_id/start-time/:start_time/end-time/:end_time](#post-schedule)
+ - [Appointments](#appointments)
+   - [GET /appointment/for-logged-in-user](#get-appointment-user)
+   - [GET /appointment/for-logged-in-specialist](#get-appointment-specialist)
+   - [GET /appointment/for-salon?salon_id=<id>](#get-appointment-salon)
+   - [POST /appointment/make](#post-appointment-make)
+   - [POST /appointment/cancel](#post-appointment-cancel)
+   - [POST /appointment/confirm](#post-appointment-confirm)
+
+ - [Timeslot](#timeslot)
+   - [GET /timeslot/free/for-salon-and-service](#get-timeslot-salon-service)
+   - [GET /timeslot/free/for-specialist](#get-timeslot-specialist)
+
+ - [Specialist](#specialist)
+   - [GET /specialist](#get-specialist)
+   - [GET /specialist/delete](#get-specialist-delete)
+   - [POST /specialist/add](#post-specialist-add)
 
 ---
 
@@ -305,58 +317,174 @@ Query Parameters:
     - 404 Not Found: Plik nie istnieje.
 ```
 
+## 🗓 Appointments
+### 🔹 GET `/appointment/for-logged-in-user`
+<a id="get-appointment-user"></a>
+**Opis:** Zwraca wszystkie wizyty dla zalogowanego użytkownika (klienta).
 
+**Przykład:**  
+`GET http://localhost:8000/appointment/for-logged-in-user`
 
-# 📅 Harmonogram
+**Przykładowa odpowiedź (200):**
+```json
+{
+  "appointments": [
+    {
+      "id": 1,
+      "status": "not confirmed",
+      "deposit_status": "not paid",
+      "date": "2025-06-01",
+      "client_id": 2,
+      "specialist_id": 1,
+      "service_id": 3,
+      "timeslot_id": 4
+    }
+  ]
+}
+```
 
-#### 🔹 GET /schedule/salon/:salon_id/service/:service_id/start-date/:start_date/end-date/:end_date
+---
 
-<a id="get-schedule-salon"></a>
+### 🔹 GET `/appointment/for-logged-in-specialist`
+<a id="get-appointment-specialist"></a>
+**Opis:** Zwraca wszystkie wizyty dla zalogowanego specjalisty.
 
-**Opis:** Zwraca dostępne sloty czasowe dla danego salonu i usługi w wybranym zakresie dat.
+**Przykład:**  
+`GET http://localhost:8000/appointment/for-logged-in-specialist`
 
-**Parametry:**
-- `salon_id`: ID salonu
-- `service_id`: ID usługi
-- `start_date`, `end_date`: daty w formacie `YYYY-MM-DD`
+**Przykładowa odpowiedź (200):**
+```json
+{
+  "appointments": [
+    {
+      "id": 2,
+      "status": "confirmed",
+      "deposit_status": "paid",
+      "date": "2025-06-02",
+      "client_id": 3,
+      "specialist_id": 1,
+      "service_id": 2,
+      "timeslot_id": 5
+    }
+  ]
+}
+```
+
+---
+
+### 🔹 GET `/appointment/for-salon?salon_id=1`
+<a id="get-appointment-salon"></a>
+**Opis:** Zwraca wszystkie wizyty dla danego salonu.
+
+**Przykład:**  
+`GET http://localhost:8000/appointment/for-salon?salon_id=1`
+
+**Przykładowa odpowiedź (200):**
+```json
+{
+  "appointments": [
+    {
+      "id": 3,
+      "status": "not confirmed",
+      "deposit_status": "not paid",
+      "date": "2025-06-03",
+      "client_id": 4,
+      "specialist_id": 2,
+      "service_id": 1,
+      "timeslot_id": 6
+    }
+  ]
+}
+```
+
+---
+
+### 🔹 POST `/appointment/make?specialist_id=1&service_id=2&date=2025-06-01&start_time=10:00&end_time=11:00`
+<a id="post-appointment-make"></a>
+**Opis:** Tworzy nową wizytę dla zalogowanego użytkownika.
+
+**Przykład:**  
+`POST http://localhost:8000/appointment/make?specialist_id=1&service_id=2&date=2025-06-01&start_time=10:00&end_time=11:00`
 
 **Przykładowa odpowiedź (200):**
 ```
+Appointment created successfully
+```
+
+---
+
+### 🔹 POST `/appointment/cancel?appointment_id=1`
+<a id="post-appointment-cancel"></a>
+**Opis:** Anuluje wizytę jako użytkownik.
+
+**Przykład:**  
+`POST http://localhost:8000/appointment/cancel?appointment_id=1`
+
+**Przykładowa odpowiedź (200):**
+```
+Appointment cancelled successfully
+```
+
+---
+
+### 🔹 POST `/appointment/confirm?appointment_id=1`
+<a id="post-appointment-confirm"></a>
+**Opis:** Potwierdza wizytę jako specjalista.
+
+**Przykład:**  
+`POST http://localhost:8000/appointment/confirm?appointment_id=1`
+
+**Przykładowa odpowiedź (200):**
+```
+Appointment confirmed successfully
+```
+
+---
+
+## ⏰ Timeslot
+
+### 🔹 GET `/timeslot/free/for-salon-and-service?salon_id=1&service_id=2&start_date=2025-06-01&end_date=2025-06-30`
+<a id="get-timeslot-salon-service"></a>
+**Opis:** Zwraca dostępne sloty czasowe dla specjalistów w danym salonie i usłudze w wybranym zakresie dat.
+
+**Przykład:**  
+`GET http://localhost:8000/timeslot/free/for-salon-and-service?salon_id=1&service_id=2&start_date=2025-06-01&end_date=2025-06-30`
+
+**Przykładowa odpowiedź (200):**
+```json
 [
   {
-    "date": "2025-06-10",
+    "date": "2025-06-01",
     "slots": [
       {
         "specialist_id": 1,
-        "start_hour": "10:00",
-        "end_hour": "11:00"
+        "start_hour": "8:00",
+        "end_hour": "9:00"
       }
     ]
-  }
+  },
+  ...
 ]
 ```
 
 ---
 
-#### 🔹 GET /schedule/get-timeslots/specialist/:specialist_id/start-date/:start_date/end-date/:end_date
+### 🔹 GET `/timeslot/free/for-specialist?specialist_id=1&start_date=2025-01-01&end_date=2025-01-01`
+<a id="get-timeslot-specialist"></a>
+**Opis:** Zwraca dostępne sloty czasowe dla wybranego specjalisty w wybranym zakresie dat.
 
-<a id="get-schedule-specialist"></a>
-
-**Opis:** Zwraca dostępne sloty czasowe dla danego specjalisty w określonym zakresie dat.
-
-**Parametry:**
-- `specialist_id`: ID specjalisty
-- `start_date`, `end_date`: daty w formacie `YYYY-MM-DD`
+**Przykład:**  
+`GET http://localhost:8000/timeslot/free/for-specialist?specialist_id=1&start_date=2025-01-01&end_date=2025-01-01`
 
 **Przykładowa odpowiedź (200):**
-```
+```json
 [
   {
-    "date": "2025-06-10",
+    "date": "2025-01-01",
     "slots": [
       {
-        "start_hour": "10:00",
-        "end_hour": "11:00"
+        "start_hour": "8:00",
+        "end_hour": "9:00"
       }
     ]
   }
@@ -365,20 +493,59 @@ Query Parameters:
 
 ---
 
-#### 🔹 🆕 POST /schedule/make-appointment/specialist/:specialist_id/user/:user_id/start-time/:start_time/end-time/:end_time
+## 👩‍🔬 Specialist
 
-<a id="post-schedule"></a>
+### 🔹 GET `/specialist?salon_id=1`
+<a id="get-specialist"></a>
+**Opis:** Zwraca wszystkich specjalistów przypisanych do danego salonu.
 
-**Opis:** Tworzy nowe spotkanie (wizytę) dla danego specjalisty i użytkownika w podanym przedziale czasu.
+**Przykład:**  
+`GET http://localhost:8000/specialist?salon_id=1`
 
-**Parametry:**
-- `specialist_id`: ID specjalisty
-- `user_id`: ID użytkownika
-- `start_time`, `end_time`: w formacie ISO `YYYY-MM-DDTHH:MM:SS`
+**Przykładowa odpowiedź (200):**
+```json
+{
+  "specialists": [
+    {
+      "id": 1,
+      "name": "Anna",
+      "surname": "Nowak",
+      "salon_id": 1,
+      "user_id": 2,
+      "images_id": 3
+    }
+  ]
+}
+```
 
-**Odpowiedzi:**
-- `201 Created` – Spotkanie zostało utworzone
-- `404 Not Found` – Brak klienta lub wolnego slotu
+---
 
-**Przykład odpowiedzi (201):**
-"Appointment created successfully"
+### 🔹 GET `/specialist/delete?specialist_id=1`
+<a id="get-specialist-delete"></a>
+**Opis:** Usuwa specjalistę o podanym ID (tylko właściciel salonu).
+
+**Przykład:**  
+`GET http://localhost:8000/specialist/delete?specialist_id=1`
+
+**Przykładowa odpowiedź (200):**
+```json
+{
+  "message": "Specialist deleted successfully"
+}
+```
+
+---
+
+### 🔹 POST `/specialist/add?user_id=1&salon_id=1&images_id=1`
+<a id="post-specialist-add"></a>
+**Opis:** Dodaje nowego specjalistę do salonu (tylko właściciel salonu).
+
+**Przykład:**  
+`POST http://localhost:8000/specialist/add?user_id=1&salon_id=1&images_id=1`
+
+**Przykładowa odpowiedź (200):**
+```json
+{
+  "message": "Specialist added successfully"
+}
+```
