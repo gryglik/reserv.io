@@ -6,7 +6,8 @@
         "dashboard": "Panel",
         "signUp": "Zarejestruj się",
         "mybusinesses": "Moje biznesy",
-        "timetable": "Terminarz"
+        "timetable": "Terminarz",
+        "logOut": "Wyloguj"
     },
     "footer": {
         "allRightsReserved": "Wszelkie prawa zastrzeżone",
