@@ -38,8 +38,21 @@ def test_get_appointment_for_user(app, client):  # noqa: F811
     with app.app_context():
         client_id = db.session.query(Client.id).filter(Client.user_id == 3).first()[0]
         appointments = db.session.query(Appointment).filter(Appointment.client_id == client_id).all()
-        assert {"appointments": [a.json() for a in appointments]} == response.get_json()
         assert response.status_code == 200
+        assert [
+            {
+                "id": a.id,
+                "date": a.date,
+                "status": a.status,
+                "deposit_status": a.deposit_status,
+                "client": a.client.user.name + " " + a.client.user.surname,
+                "specialist": a.specialist.user.name + " " + a.specialist.user.surname,
+                "service": a.service.name,
+                "start_hour": a.timeslot.start_hourtime,
+                "end_hour": a.timeslot.end_hourtime,
+            }
+            for a in appointments
+        ] == response.get_json()
 
 
 def test_get_appointment_for_specialist(app, client):  # noqa: F811
@@ -51,8 +64,21 @@ def test_get_appointment_for_specialist(app, client):  # noqa: F811
     with app.app_context():
         specialist_id = db.session.query(Specialist.id).filter(Specialist.user_id == 2).first()[0]
         appointments = db.session.query(Appointment).filter(Appointment.specialist_id == specialist_id).all()
-        assert {"appointments": [a.json() for a in appointments]} == response.get_json()
         assert response.status_code == 200
+        assert [
+            {
+                "id": a.id,
+                "date": a.date,
+                "status": a.status,
+                "deposit_status": a.deposit_status,
+                "client": a.client.user.name + " " + a.client.user.surname,
+                "specialist": a.specialist.user.name + " " + a.specialist.user.surname,
+                "service": a.service.name,
+                "start_hour": a.timeslot.start_hourtime,
+                "end_hour": a.timeslot.end_hourtime,
+            }
+            for a in appointments
+        ] == response.get_json()
 
 
 def test_make_appointment_for_user(app, client):  # noqa: F811
