@@ -24,7 +24,7 @@ export async function businessAction({ request }) {
 
 export async function action(request, processSendingLogIn, processSendingSignUp) {
     const authData = await request.formData();
-    const mode = authData.get('mode');
+    const mode = extractMode(request) || 'login';
 
     let response;
     if (mode === 'login') {
@@ -63,15 +63,7 @@ function extractMode(request) {
     return searchParams.get('mode');
 }
 
-async function processResponse(response) {
-    const responseData = await response.json();
-    const token = responseData.token; // configure according to backend configuration
 
-    localStorage.setItem("token", token);
-    const expiration = new Date();
-    expiration.setHours(expiration.getHours() + 1) // configure according to backend config
-    localStorage.setItem("tokenExpiration", expiration.toISOString());
-}
 
 async function processSendingCustomerLogInRequest(authData) {
     // @TODO add verification 

@@ -10,17 +10,17 @@ import { useState, } from "react";
 
 export default function AuthenticationForm() {
     const [searchParams] = useSearchParams();
-    const [isLogin, setIsLogin] = useState(true);
+
     const navigate = useNavigate();
 
-    // Get returnTo URL from location state, fallback to search params, then fallback to home page
+    const isLogin = searchParams.get('mode') === 'login' || searchParams.get('mode') === null;
     const returnTo = searchParams.get('returnTo') || '/';
 
     const actionData = useActionData();
 
     let contentToRender;
     if (!actionData) {
-        contentToRender = <MyForm onBackClick={() => navigate(returnTo)} isLogin={isLogin} setIsLogin={setIsLogin} />;
+        contentToRender = <MyForm onBackClick={() => navigate("/")} isLogin={isLogin} setIsLogin={setIsLogin} />;
     } else {
         contentToRender = <ResultScreen message={actionData.message} isSuccessful={actionData.ok} />;
         setTimeout(() => {
@@ -29,13 +29,20 @@ export default function AuthenticationForm() {
                     navigate(returnTo);
                 }
                 else { // previous submission was a successful signup
-                    setIsLogin(true)
+                    setIsLogin(true);
                 }
             }
             else {
-                // zrobić zeby nie wpadl w poprzedniego ifa
+                setIsLogin(actionData.mode === 'login');
             }
         }, 2000); // Redirect after 2 seconds
+    }
+
+    function setIsLogin(value) {
+        const newSearchParams = new URLSearchParams(searchParams);
+        newSearchParams.set('mode', value ? 'login' : 'signup');
+        newSearchParams.set('returnTo', returnTo);
+        navigate(`?${newSearchParams.toString()}`);
     }
 
     return (
@@ -55,14 +62,7 @@ function MyForm({ onBackClick, isLogin, setIsLogin }) {
         <h1>{t("welcomeBackMessage")}</h1>
         <p>{t("promptText")}</p>
         <hr />
-
-        <Segmented
-            options={[{ label: t("login"), value: "login" }, { label: t("signup"), value: "signup" }]}
-            onChange={(value) => { setIsLogin(value === "login"); }}
-        />
-
         <Form method="POST">
-            <input type="hidden" name="mode" value={isLogin ? "login" : "signup"} />
             {!isLogin && <div>
                 <div className={classes.inputWithLabel}>
                     <label>{t("firstName")}</label>
@@ -97,7 +97,7 @@ function MyForm({ onBackClick, isLogin, setIsLogin }) {
 
         <div >
             <pre>{isLogin ? t("doNotHaveAccount") : t("doHaveAccount")}</pre>
-            <Link to={`?mode=${isLogin ? 'signup' : 'login'}`}>
+            <Link onClick={() => setIsLogin(!isLogin)}>
                 {!isLogin ? t("logIn") : t("signUp")}
             </Link>
         </div>
