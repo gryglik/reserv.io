@@ -1,8 +1,8 @@
-from flask import Blueprint, Response, request, session, jsonify, Response, redirect, request
+from flask import Blueprint, Response, request, session, jsonify
 from ..models.salon import Salon
 from ..serializers.salon_seralizer import SalonSerializer
 import json
-from ..models import Address, Salon, Owner, User, Images, Image
+from ..models import Address, Owner, User, Images, Image
 import os
 
 from minio.error import S3Error

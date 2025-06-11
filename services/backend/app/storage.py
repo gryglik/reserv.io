@@ -41,7 +41,7 @@ def clean_filename(file):
 
 
 def init_storage():
-    buckets = ["salon", "review", "specialist", "types"]
+    buckets = ["salon", "review", "specialist"]
     for bucket in buckets:
         if not storage.bucket_exists(bucket):
             storage.make_bucket(bucket)
