@@ -30,11 +30,18 @@ def get_salon_info():
 
 
 # URL
-# /salon/owner?owner_id=<owner_id>
+# /salon/owner
 @bp.route("/owner", methods=["GET"])
 def get_salons_by_owner():
-    owner_id = request.args.get("owner_id", type=int)
-    salons = db.session.query(Salon).filter_by(owner_id=owner_id).all()
+    user_id = session.get("user_id")
+    if not user_id:
+        return "User not logged in", 401
+
+    owner = db.session.query(Owner).filter(Owner.user_id == user_id).one_or_none()
+    if not owner:
+        return "You are not an owner", 403
+
+    salons = db.session.query(Salon).filter_by(owner=owner).all()
 
     if not salons:
         return {"error": "No salons found for this owner"}, 404
