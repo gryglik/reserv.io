@@ -328,18 +328,15 @@ Query Parameters:
 **Przykładowa odpowiedź (200):**
 ```json
 {
-  "appointments": [
-    {
-      "id": 1,
-      "status": "not confirmed",
-      "deposit_status": "not paid",
-      "date": "2025-06-01",
-      "client_id": 2,
-      "specialist_id": 1,
-      "service_id": 3,
-      "timeslot_id": 4
-    }
-  ]
+  {
+    "id": 1,
+    "date": "2000-01-01",
+    "status": "confirmed",
+    "specialist": "Jan Kowalski",
+    "service": "Golenie",
+    "start_hour": "8:00",
+    "end_hour": "9:00"
+  }
 }
 ```
 
@@ -355,18 +352,17 @@ Query Parameters:
 **Przykładowa odpowiedź (200):**
 ```json
 {
-  "appointments": [
-    {
-      "id": 2,
-      "status": "confirmed",
-      "deposit_status": "paid",
-      "date": "2025-06-02",
-      "client_id": 3,
-      "specialist_id": 1,
-      "service_id": 2,
-      "timeslot_id": 5
-    }
-  ]
+  {
+    "id": 1,
+    "date": "2000-01-01",
+    "status": "confirmed",
+    "deposit_status": "paid",
+    "client": "Jan Kowaslki",
+    "specialist": "Ewa Kowalska",
+    "service": "Golenie",
+    "start_hour": "8:00",
+    "end_hour": "9:00"
+  }
 }
 ```
 
@@ -382,18 +378,17 @@ Query Parameters:
 **Przykładowa odpowiedź (200):**
 ```json
 {
-  "appointments": [
-    {
-      "id": 3,
-      "status": "not confirmed",
-      "deposit_status": "not paid",
-      "date": "2025-06-03",
-      "client_id": 4,
-      "specialist_id": 2,
-      "service_id": 1,
-      "timeslot_id": 6
-    }
-  ]
+  {
+    "id": 1,
+    "date": "2000-01-01",
+    "status": "confirmed",
+    "deposit_status": "paid",
+    "client": "Jan Kowaslki",
+    "specialist": "Ewa Kowalska",
+    "service": "Golenie",
+    "start_hour": "8:00",
+    "end_hour": "9:00"
+  }
 }
 ```
 
