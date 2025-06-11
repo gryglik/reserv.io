@@ -22,3 +22,12 @@ class Specialist(db.Model):
     images: Mapped["Images"] = db.relationship("Images", foreign_keys=[images_id])
 
     offers: Mapped[List["Offer"]] = relationship("Offer", back_populates="specialist", cascade="all, delete-orphan")
+
+    def json(self):
+        return {
+            "id": self.id,
+            "user_id": self.user_id,
+            "salon_id": self.salon_id,
+            "images_id": self.images_id,
+            "offers": [offer.service.json() for offer in self.offers],
+        }
