@@ -78,7 +78,12 @@ async function isUserLoggedIn(userClass, request) {
         const returnTo = url.pathname + url.search;
         const encodedReturnTo = encodeURIComponent(returnTo);
 
-        return redirect(`/auth?returnTo=${encodedReturnTo}`);
+        if (userClass === "client") {
+            return redirect(`/auth?returnTo=${encodedReturnTo}`);
+        }
+        else if (userClass === "owner") {
+            return redirect(`/auth/business?returnTo=${encodedReturnTo}`);
+        }
     } else {
         try {
             const responseData = await response.json();
@@ -87,10 +92,10 @@ async function isUserLoggedIn(userClass, request) {
                 const url = new URL(request.url);
                 const returnTo = url.pathname + url.search;
                 if (userClass === "client") {
-                    return redirect('/auth', { state: { returnTo } });
+                    return redirect(`/auth?returnTo=${encodedReturnTo}`);
                 }
                 else if (userClass === "owner") {
-                    return redirect('/auth/business', { state: { returnTo } });
+                    return redirect(`/auth/business?returnTo=${encodedReturnTo}`);
                 }
             }
             return null;
