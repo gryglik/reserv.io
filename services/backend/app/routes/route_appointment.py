@@ -22,7 +22,26 @@ def get_appointments_for_user():
         return "Client not registered as user", 403
 
     appointments = db.session.query(Appointment).filter(Appointment.client_id == client_id).all()
-    return {"appointments": [a.json() for a in appointments]}, 200
+    return [a.json() for a in appointments], 200
+
+
+# URL
+# /appointment/for-logged-in-user
+# @bp.route("/for-logged-in-user/past", methods=["GET"])
+# def get_appointments_for_user():
+#     """
+#     Get all appointments for the logged-in user.
+#     """
+#     user_id = session.get("user_id")
+#     if not user_id:
+#         return "User not logged in", 401
+
+#     client_id = db.session.query(Client.id).filter(Client.user_id == user_id).first()[0]
+#     if not client_id:
+#         return "Client not registered as user", 403
+
+#     appointments = db.session.query(Appointment).filter(Appointment.client_id == client_id).all()
+#     return {"appointments": [a.json() for a in appointments]}, 200
 
 
 # URL
@@ -41,7 +60,7 @@ def get_appointments_for_specialist():
         return "Specialist not registered as user", 403
 
     appointments = db.session.query(Appointment).filter(Appointment.specialist_id == specialist_id).all()
-    return {"appointments": [a.json() for a in appointments]}, 200
+    return [a.json() for a in appointments], 200
 
 
 # URL
@@ -62,7 +81,7 @@ def get_appointments_for_salon():
         .all()
     )
 
-    return {"appointments": [a.json() for a in appointments]}, 200
+    return [a.json() for a in appointments], 200
 
 
 # URL
