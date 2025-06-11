@@ -28,34 +28,42 @@ export async function action(request, processSendingLogIn, processSendingSignUp)
 
     let response;
     if (mode === 'login') {
-        response = await processSendingLogIn(authData);
-
-        if (response.status === StatusCodes.UNAUTHORIZED) {
-            return { status: StatusCodes.UNAUTHORIZED, ok: false, message: "Invalid email or password", mode: mode };
-        }
-        else if (response.ok) {
-            return { status: StatusCodes.OK, ok: true, message: "User logged in", mode: mode };
-        }
-
-        return { status: StatusCodes.INTERNAL_SERVER_ERROR, ok: false, message: "An error occurred during login", mode: mode };
+        return handleLogIn(authData);
 
     } else if (mode === 'signup') {
-        response = await processSendingSignUp(authData);
-
-        if (response.status === StatusCodes.CONFLICT) {
-            return { status: StatusCodes.CONFLICT, ok: false, message: "User with this email already exists", mode: mode };
-        }
-        else if (response.status === StatusCodes.BAD_REQUEST) {
-            return { status: StatusCodes.BAD_REQUEST, ok: false, message: "Invalid data provided", mode: mode };
-        }
-        else if (response.ok) {
-            return { status: StatusCodes.OK, ok: true, message: "User created", mode: mode };
-        }
-        return { status: StatusCodes.INTERNAL_SERVER_ERROR, ok: false, message: "An error occurred during signup", mode: mode };
+        return handleSignUp(authData);
 
     } else {
         throw JSON.stringify({ message: "unsupported mode" }, { status: StatusCodes.NOT_FOUND })
     }
+}
+
+async function handleLogIn(authData) {
+    response = await processSendingLogIn(authData);
+
+    if (response.status === StatusCodes.UNAUTHORIZED) {
+        return { status: StatusCodes.UNAUTHORIZED, ok: false, message: "Invalid email or password", mode: mode };
+    }
+    else if (response.ok) {
+        return { status: StatusCodes.OK, ok: true, message: "User logged in", mode: mode };
+    }
+
+    return { status: StatusCodes.INTERNAL_SERVER_ERROR, ok: false, message: "An error occurred during login", mode: mode };
+}
+
+async function handleSignUp(authData) {
+    response = await processSendingSignUp(authData);
+
+    if (response.status === StatusCodes.CONFLICT) {
+        return { status: StatusCodes.CONFLICT, ok: false, message: "User with this email already exists", mode: mode };
+    }
+    else if (response.status === StatusCodes.BAD_REQUEST) {
+        return { status: StatusCodes.BAD_REQUEST, ok: false, message: "Invalid data provided", mode: mode };
+    }
+    else if (response.ok) {
+        return { status: StatusCodes.OK, ok: true, message: "User created", mode: mode };
+    }
+    return { status: StatusCodes.INTERNAL_SERVER_ERROR, ok: false, message: "An error occurred during signup", mode: mode };
 }
 
 function extractMode(request) {

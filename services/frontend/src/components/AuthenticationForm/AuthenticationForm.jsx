@@ -1,12 +1,10 @@
 import classes from "./AuthenticationForm.module.css"
-import { Segmented } from "antd";
 
-import { useActionData, useNavigate, useLocation } from "react-router-dom";
+import { useActionData, useNavigate, } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { useSearchParams } from "react-router-dom";
 import { Link, Form } from "react-router-dom";
 import ResultScreen from "../ResultScreen/ResultScreen";
-import { useState, } from "react";
 
 export default function AuthenticationForm() {
     const [searchParams] = useSearchParams();
@@ -20,29 +18,31 @@ export default function AuthenticationForm() {
 
     let contentToRender;
     if (!actionData) {
-        contentToRender = <MyForm onBackClick={() => navigate("/")} isLogin={isLogin} setIsLogin={setIsLogin} />;
+        contentToRender = <MyForm onBackClick={() => navigate("/")} isLogin={isLogin} switchToMode={switchToMode} />;
     } else {
         contentToRender = <ResultScreen message={actionData.message} isSuccessful={actionData.ok} />;
-        setTimeout(() => {
-            if (actionData.ok) {
-                if (actionData.mode === 'login') { // previous submission was a successful login 
-                    navigate(returnTo);
-                }
-                else { // previous submission was a successful signup
-                    setIsLogin(true);
-                }
-            }
-            else {
-                setIsLogin(actionData.mode === 'login');
-            }
-        }, 2000); // Redirect after 2 seconds
+        setTimeout(handleNavigationAfterDisplayingResult, 2000); // Redirect after 2 seconds
     }
 
-    function setIsLogin(value) {
+    function switchToMode(mode) {
         const newSearchParams = new URLSearchParams(searchParams);
-        newSearchParams.set('mode', value ? 'login' : 'signup');
+        newSearchParams.set('mode', mode);
         newSearchParams.set('returnTo', returnTo);
         navigate(`?${newSearchParams.toString()}`);
+    }
+
+    function handleNavigationAfterDisplayingResult() {
+        if (actionData.ok) {
+            if (actionData.mode === 'login') { // previous submission was a successful login 
+                navigate(returnTo);
+            }
+            else { // previous submission was a successful signup
+                switchToMode('login');
+            }
+        }
+        else { // previous submission was not successful - keep the same mode
+            switchToMode(actionData.mode);
+        }
     }
 
     return (
@@ -52,7 +52,7 @@ export default function AuthenticationForm() {
     );
 }
 
-function MyForm({ onBackClick, isLogin, setIsLogin }) {
+function MyForm({ onBackClick, isLogin, switchToMode }) {
     const { t } = useTranslation("authenticationPage");
 
     return <>
@@ -97,7 +97,7 @@ function MyForm({ onBackClick, isLogin, setIsLogin }) {
 
         <div >
             <pre>{isLogin ? t("doNotHaveAccount") : t("doHaveAccount")}</pre>
-            <Link onClick={() => setIsLogin(!isLogin)}>
+            <Link onClick={() => switchToMode(isLogin ? "signup" : "login")} className={classes.switchModeLink}>
                 {!isLogin ? t("logIn") : t("signUp")}
             </Link>
         </div>
