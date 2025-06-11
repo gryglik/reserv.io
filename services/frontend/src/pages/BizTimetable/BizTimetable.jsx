@@ -1,25 +1,8 @@
-import { useState, useEffect } from "react";
+import { useEffect, useState, useCallback } from "react";
 import Timetable from "../../components/Timetable/Timetable";
 import classes from "./BizTimetable.module.css";
-
-const salons = [
-  { id: "salon1", name: "Salon Piękności Kraków" },
-  { id: "salon2", name: "Salon Fryzjerski Warszawa" },
-];
-
-const allAppointments = {
-  salon1: [
-    { id: "a1", client: "Anna Kowalska", start: "2025-06-02T09:00:00", end: "2025-06-02T10:30:00", employee: "Marta" },
-    { id: "a2", client: "Jan Nowak", start: "2025-06-03T11:00:00", end: "2025-06-03T12:00:00", employee: "Marta" },
-    { id: "a3", client: "Ewa Zielińska", start: "2025-06-05T14:00:00", end: "2025-06-05T15:00:00", employee: "Tomek" },
-  ],
-  salon2: [
-    { id: "b1", client: "Paweł Wiśniewski", start: "2025-06-02T08:30:00", end: "2025-06-02T09:30:00", employee: "Kasia" },
-    { id: "b2", client: "Magda Kaczmarek", start: "2025-06-04T13:00:00", end: "2025-06-04T14:30:00", employee: "Kasia" },
-    { id: "b3", client: "Tomasz Lis", start: "2025-06-06T10:00:00", end: "2025-06-06T11:00:00", employee: "Łukasz" },
-    { id: "b4", client: "Ewa Zielińska", start: "2025-06-06T09:00:00", end: "2025-06-06T15:00:00", employee: "Tomek" },
-  ],
-};
+import { fetchOwnerSalons, fetchAppointmentsForSalon } from "../../util/ApiCalls";
+import { useFetch } from "../../hooks/useFetch";
 
 function getWeekStart(date) {
   const d = new Date(date);
@@ -35,30 +18,40 @@ function formatDate(date) {
 }
 
 export default function BizTimetable() {
-  const [selectedSalon, setSelectedSalon] = useState("");
+  const [selectedSalonId, setSelectedSalonId] = useState("");
   const [selectedEmployee, setSelectedEmployee] = useState("");
   const [weekStart, setWeekStart] = useState(getWeekStart(new Date()));
   const [appointments, setAppointments] = useState([]);
   const [employees, setEmployees] = useState([]);
 
-  useEffect(() => {
-    if (selectedSalon) {
-      const salonAppointments = allAppointments[selectedSalon] || [];
-      setAppointments(salonAppointments);
+  const fetchSalons = useCallback(() => fetchOwnerSalons(), []);
+  const [isFetching, error, salons] = useFetch(fetchSalons, []);
 
-      const uniqueEmployees = Array.from(new Set(salonAppointments.map(a => a.employee)));
+  useEffect(() => {
+    if (selectedSalonId) {
+      const selectedSalon = salons.find((s) => s.id === parseInt(selectedSalonId));
+      const uniqueEmployees = selectedSalon?.personel?.map(p => `${p.name} ${p.surname}`) || [];
       setEmployees(uniqueEmployees);
       setSelectedEmployee("");
-    } else {
       setAppointments([]);
-      setEmployees([]);
-      setSelectedEmployee("");
     }
-  }, [selectedSalon]);
+  }, [selectedSalonId, salons]);
 
-  const filteredAppointments = selectedEmployee
-    ? appointments.filter(a => a.employee === selectedEmployee)
-    : [];
+  useEffect(() => {
+    const fetchAppointments = async () => {
+      if (!selectedSalonId || !selectedEmployee) return;
+      try {
+        const data = await fetchAppointmentsForSalon(selectedSalonId);
+        const filtered = data.filter(a => a.specialist === selectedEmployee);
+        setAppointments(filtered);
+      } catch (err) {
+        console.error("Błąd pobierania wizyt:", err);
+      }
+    };
+    fetchAppointments();
+  }, [selectedSalonId, selectedEmployee]);
+
+  const filteredAppointments = appointments;
 
   function changeWeek(delta) {
     setWeekStart(prev => {
@@ -81,8 +74,8 @@ export default function BizTimetable() {
           <select
             id="salon-select"
             className={classes.select}
-            value={selectedSalon}
-            onChange={(e) => setSelectedSalon(e.target.value)}
+            value={selectedSalonId}
+            onChange={(e) => setSelectedSalonId(e.target.value)}
           >
             <option value="">-- wybierz salon --</option>
             {salons.map((salon) => (
@@ -98,7 +91,7 @@ export default function BizTimetable() {
             className={classes.select}
             value={selectedEmployee}
             onChange={(e) => setSelectedEmployee(e.target.value)}
-            disabled={!selectedSalon}
+            disabled={!selectedSalonId}
           >
             <option value="">-- wybierz pracownika --</option>
             {employees.map((emp) => (
@@ -112,7 +105,7 @@ export default function BizTimetable() {
         <button
           className={classes.button}
           onClick={() => changeWeek(-1)}
-          disabled={!selectedSalon || !selectedEmployee}
+          disabled={!selectedSalonId || !selectedEmployee}
         >
           « Poprzedni tydzień
         </button>
@@ -124,13 +117,13 @@ export default function BizTimetable() {
         <button
           className={classes.button}
           onClick={() => changeWeek(1)}
-          disabled={!selectedSalon || !selectedEmployee}
+          disabled={!selectedSalonId || !selectedEmployee}
         >
           Następny tydzień »
         </button>
       </div>
 
-      {!selectedSalon ? (
+      {!selectedSalonId ? (
         <p className={classes.message}>Proszę wybrać salon, aby wyświetlić terminarz.</p>
       ) : !selectedEmployee ? (
         <p className={classes.message}>Proszę wybrać pracownika, aby wyświetlić terminarz.</p>

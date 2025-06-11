@@ -353,3 +353,15 @@ export async function uploadSalonImage(salonId, file) {
 
     return response.json();
 }
+
+export async function fetchAppointmentsForSalon(salonId) {
+  const res = await fetch(`${API_BASE_URL}/appointment/for-salon?salon_id=${salonId}`, {
+    method: "GET",
+    headers: {
+            "Content-Type": "application/json",
+    },
+    credentials: "include",
+  });
+  if (!res.ok) throw new Error("Błąd pobierania wizyt");
+  return await res.json();
+}
