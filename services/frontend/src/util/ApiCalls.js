@@ -134,7 +134,7 @@ export async function sendLogInCustomerRequest(logInData) {
 }
 
 export async function sendLogInBusinessRequest(logInData) {
-    return sendLogInRequest(logInData, "business");
+    return sendLogInRequest(logInData, "owner");
 }
 
 export async function sendLoginStatusRequest() {
@@ -155,7 +155,7 @@ export async function sendSignUpCustomerRequest(signUpData) {
     return sendSignUpRequest(signUpData, "client");
 }
 export async function sendSignUpBusinessRequest(signUpData) {
-    return sendSignUpRequest(signUpData, "business");
+    return sendSignUpRequest(signUpData, "owner");
 }
 
 export async function sendGetUserTypeRequest() {
