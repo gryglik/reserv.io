@@ -37,12 +37,12 @@ def test_login_successful_with_session(client):     # noqa: F811
 
 def test_login_invalid_password(client):     # noqa: F811
     response = client.post('/auth/login/client', json={
-        "email": "test@email.com",
+        "email": "test_email3",
         "password": "Testpass"
     })
 
     assert response.status_code == 401
-    assert response.data == b"Invalid username or password"
+    assert response.data == b"Invalid password"
     assert response.headers.get("Set-Cookie", None) is None
 
 
@@ -53,7 +53,7 @@ def test_login_invalid_email(client):     # noqa: F811
     })
 
     assert response.status_code == 401
-    assert response.data == b"Invalid username or password"
+    assert response.data == b"Invalid username"
 
 
 def test_login_missing_fields(client):     # noqa: F811

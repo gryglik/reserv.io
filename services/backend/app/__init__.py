@@ -13,15 +13,12 @@ def create_app(test_config=None, instance_path=None):
     Talisman(app, content_security_policy=None)
 
     # Configure CORS to allow requests from frontend
-    CORS(app, 
+    CORS(app,
          resources={r"/*": {"origins": ["http://localhost:8001", "http://localhost:3000"]}},
          supports_credentials=True,
          allow_headers=["Content-Type", "Authorization"],
          methods=["GET", "POST", "PUT", "DELETE", "OPTIONS"])
-         
-    # set instance path if provided
 
-    # CORS(app, origins=["http://localhost:8001", "http://localhost:3000"], supports_credentials=True)    # set instance path if provided
     if instance_path:
         app.instance_path = instance_path
 
@@ -49,7 +46,9 @@ def create_app(test_config=None, instance_path=None):
 
     # initialise database
     db.init_app(app)
-    storage.init_storage()
+
+    if mode == "production":
+        storage.init_storage()
 
     # register blueprints
     from .routes.auth import bp as auth_bp
