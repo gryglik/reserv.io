@@ -19,3 +19,14 @@ class Service(db.Model):
     salon = relationship("Salon", back_populates="services")
 
     # TODO: station
+
+    def json(self):
+        return {
+            "id": self.id,
+            "name": self.name,
+            "description": self.description,
+            "cost": self.cost,
+            "time": self.time,
+            "service_type_id": self.service_type_id,
+            "salon_id": self.salon_id,
+        }
