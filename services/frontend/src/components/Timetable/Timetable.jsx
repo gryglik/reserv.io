@@ -1,7 +1,7 @@
 import classes from './Timetable.module.css';
 
 const days = ['Pon', 'Wt', 'Śr', 'Czw', 'Pt', 'Sob', 'Nd'];
-const hours = Array.from({ length: 13 }, (_, i) => i + 8);
+const hours = Array.from({ length: 9 }, (_, i) => i + 8);
 const hourHeight = 60;
 
 export default function Timetable({ appointments = [], weekStart = new Date() }) {
