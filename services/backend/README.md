@@ -46,7 +46,7 @@ Domyślnie: `False`
 - [Endpoints](#endpoints)
   - [GET /info/types](#get-types)
   - [GET /salon?salon_id=<id>](#get-salon)
-  - [GET /salon/owner?owner_id=<id>](#get-owner-salons)
+  - [GET /salon/owner](#get-owner-salons)
   - [POST /salon/create](#post-create-salon)
   - [GET /user/details](#get-user-details)
   - [GET /user/type](#get-type)
@@ -181,11 +181,11 @@ http://localhost:8000/salon?salon_id=1
 ```
 
 
-### 🔹 GET `/salon/owner?owner_id=id`
+### 🔹 GET `/salon/owner`
 <a id="get-owner-salons"></a>
-http://localhost:8000/salon/owner?owner_id=1
+http://localhost:8000/salon/owner
 
-**Opis:** Zwraca listę wszystkich salonów przypisanych do właściciela o podanym ID.
+**Opis:** Zwraca listę wszystkich salonów przypisanych do właściciela, który jest obecnie zalogowany. Zwróci błąd 401 jeśli nie zalogowany użytkownik lub 403 jeśli nie jest właścicielem.
 
 **Przykładowa odpowiedź (200):**
 ```json

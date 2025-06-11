@@ -89,37 +89,14 @@ def test_get_salon_nonexesitent_salon(client, app):  # noqa: F811
 
 
 def test_get_salons_by_owner(client, app):  # noqa: F811
-    user = User(id=None, name="John", surname="Doe", phone="1234567890", email="", permissions_id=1)
 
-    address = Address(street_name="Kwiatowa", street_number="12A", postcode="00-001", city="Warszawa", country="Polska")
+    response = client.post('/auth/login/owner', json={
+        "email": "test_email1",
+        "password": "testpass"
+    })
+    assert response.status_code == 200
 
-    owner = Owner(user=user)
-
-    folder = Images()
-    image = Image(path="fryzjer.jpg")
-    image2 = Image(path="barber.jpg")
-    folder.images.append(image)
-    folder.images.append(image2)
-
-    salon = Salon(
-        id=None,
-        name="Wolę kręcone",
-        images=folder,
-        type="fryzjer",
-        description="Specjalizuję się w strzyżeniu oraz dbaniu o włosy kręcone",
-        phone="+48 123 456 789",
-        owner=owner,
-        address=address
-    )
-
-    with app.app_context():
-        db.session.add(salon)
-        db.session.commit()
-        assert salon.id is not None
-        assert salon.owner.id == 2
-        assert salon.owner.user.surname == "Doe"
-
-    response = client.get('/salon/owner?owner_id=2')
+    response = client.get('/salon/owner')
 
     assert response.status_code == 200
     data = response.get_json()
@@ -127,4 +104,4 @@ def test_get_salons_by_owner(client, app):  # noqa: F811
     assert isinstance(data, list)
     assert len(data) == 1
 
-    assert data[0]["name"] == "Wolę kręcone"
+    assert data[0]["name"] == "test_salonname"
