@@ -114,7 +114,7 @@ def test_register_user_already_exists(client):     # noqa: F811
         "password": "testpass"
     })
 
-    assert response.status_code == 400
+    assert response.status_code == 409
     assert response.data == b"User with this email or phone already exists"
 
 
@@ -127,7 +127,7 @@ def test_register_phone_already_exists(client):     # noqa: F811
         "password": "new_test_pass"
     })
 
-    assert response.status_code == 400
+    assert response.status_code == 409
     assert response.data == b"User with this email or phone already exists"
 
 
@@ -140,7 +140,7 @@ def test_register_email_already_exists(client):     # noqa: F811
         "password": "new_test_pass"
     })
 
-    assert response.status_code == 400
+    assert response.status_code == 409
     assert response.data == b"User with this email or phone already exists"
 
 
