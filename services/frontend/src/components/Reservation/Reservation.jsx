@@ -1,13 +1,16 @@
 import classes from './Reservation.module.css';
 import { useTranslation } from "react-i18next";
+import CompactTile from '../CompactTile/CompactTile';
 
 export default function Reservation({ reservationDetails }) {
+    const isContentLoading = !reservationDetails;
+
     return (
-        <div className={classes.reservation}>
+        <CompactTile isLoading={isContentLoading} className={classes.reservation}>
             <DateDisplay date={reservationDetails.startDateTime} />
             <InformationPanel reservationDetails={reservationDetails} />
             <ButtonPanel reservationDetails={reservationDetails} />
-        </div>
+        </CompactTile>
     );
 }
 
