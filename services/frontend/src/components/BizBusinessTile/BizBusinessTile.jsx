@@ -14,7 +14,7 @@ export default function BizBusinessTile({ salon }) {
   }, [imagePath]);
   const [isImgLoading, imgError, imageUrl] = useFetch(fetchImage, null);
   return (
-    <Link to={`/biz/businesses/${salon.id}`} className={classes.linkWrapper}>
+    <Link to={`/biz/mybusiness/${salon.id}`} className={classes.linkWrapper}>
       <div className={classes.tile}>
           <div className={classes.imageSection}>
           {isImgLoading && <p>Ładowanie zdjęcia...</p>}

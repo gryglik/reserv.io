@@ -22,9 +22,8 @@ export default function BizMyBusinesses() {
       <div className={classes.page}>
         <div className={classes.main}>
           {isFetching && <p>Ładowanie salonów...</p>}
-          {error && <p className={classes.error}>Błąd: {error.message}</p>}
 
-          {!isFetching && !error && filtered.length === 0 && (
+          {!isFetching && error && filtered.length === 0 && (
             <p>Brak salonów do wyświetlenia.</p>
           )}
 
