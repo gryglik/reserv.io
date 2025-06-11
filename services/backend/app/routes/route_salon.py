@@ -106,7 +106,7 @@ def create_salon():
         id=None,
         name=name,
         images=folder,
-        type=type,
+        type=stype,
         description=description,
         phone="+48 123 456 789",
         owner=owner,
