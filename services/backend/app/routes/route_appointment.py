@@ -120,7 +120,7 @@ def cancel_appointment_for_user():
     Cancel an appointment as user.
     """
     appointment_id = request.args.get("appointment_id", type=int)
-    
+
     user_id = session.get("user_id")
     client_id = db.session.query(Client.id).filter(Client.user_id == user_id).first()[0]
     appointment = db.session.query(Appointment).get(appointment_id)

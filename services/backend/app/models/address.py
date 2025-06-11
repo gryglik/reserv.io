@@ -15,6 +15,6 @@ class Address(db.Model):
 
     def __repr__(self) -> str:
         return (
-            f"{self.street_name} {self.street_number}"
+            f"{self.street_name} {self.street_number} "
             f"{self.postcode} {self.city}"
         )
