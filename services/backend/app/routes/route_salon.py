@@ -1,11 +1,16 @@
-from flask import Blueprint, Response, request, session
+from flask import Blueprint, Response, request, session, jsonify, Response, redirect, request
 from ..models.salon import Salon
 from ..serializers.salon_seralizer import SalonSerializer
 import json
-from ..models import Address, Salon, Owner, User, Images
+from ..models import Address, Salon, Owner, User, Images, Image
+import os
+
+from minio.error import S3Error
+from ..storage import storage, upload_object, allowed_file, clean_filename
 from ..db import db
 
 bp = Blueprint("salon", __name__, url_prefix="/salon")
+
 
 # URL
 # /salon?salon_id=<salon_id>
@@ -22,6 +27,7 @@ def get_salon_info():
     return Response(
         json.dumps(data, ensure_ascii=False, indent=2), mimetype="application/json"
     )
+
 
 # URL
 # /salon/owner?owner_id=<owner_id>
@@ -111,3 +117,46 @@ def create_salon():
     db.session.commit()
 
     return "Salon registered successfully", 201
+
+
+# URL
+# /salon?salon_id=<salon_id>
+@bp.route("/upload", methods=["POST"])
+def upload_photo_for_salon():
+    id = request.args.get("salon_id", type=int)
+    salon = db.session.get(Salon, id)
+
+    if salon is None:
+        return {"error": "Salon not found"}, 404
+
+    if "file" not in request.files:
+        return jsonify({"error": "No file part in request"}), 400
+
+    file = request.files["file"]
+
+    if file.filename == "":
+        return jsonify({"error": "No selected file"}), 400
+
+    if file and allowed_file(file.filename):
+        filename = clean_filename(file)
+        size = os.fstat(file.fileno()).st_size
+
+        try:
+            storage.stat_object("salon", filename)
+            return jsonify({"error": "Filename already exists, try again"}), 400
+        except S3Error as e:
+            if e.code in ("NoSuchKey", "NoSuchObject"):
+                pass
+            else:
+                return jsonify({"error": f"Storage error: {e.code}"}), 500
+
+        upload_object(storage, "salon", filename, file, size)
+
+        image = Image(path=filename)
+        salon.images.images.append(image)
+        db.session.add(salon)
+        db.session.commit()
+
+        return jsonify({"message": "File uploaded successfully", "filename": filename}), 200
+
+    return jsonify({"error": "Invalid file type"}), 400

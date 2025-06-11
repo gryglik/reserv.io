@@ -1,4 +1,6 @@
 from minio import Minio
+from werkzeug.utils import secure_filename
+import uuid
 
 storage = Minio("storage:9000", "minioadmin", "minioadmin", secure=False)
 ALLOWED_EXTENSIONS = {"png", "jpg", "jpeg"}
@@ -30,3 +32,16 @@ def get_object(client, bucket, filename):
 
 def allowed_file(filename):
     return "." in filename and filename.rsplit(".", 1)[1].lower() in ALLOWED_EXTENSIONS
+
+
+def clean_filename(file):
+    filename = secure_filename(file.filename)
+    filename = f"{uuid.uuid4().hex}_{filename}"
+    return filename
+
+
+def init_storage():
+    buckets = ["salon", "review", "specialist", "types"]
+    for bucket in buckets:
+        if not storage.bucket_exists(bucket):
+            storage.make_bucket(bucket)

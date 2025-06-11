@@ -3,6 +3,7 @@ from flask import Flask
 from flask_talisman import Talisman
 from flask_cors import CORS
 from . import db
+from . import storage
 from . import config
 
 
@@ -48,12 +49,14 @@ def create_app(test_config=None, instance_path=None):
 
     # initialise database
     db.init_app(app)
+    storage.init_storage()
 
     # register blueprints
     from .routes.auth import bp as auth_bp
     from .routes.info import bp as service_bp
     from .routes.route_timeslot import bp as timeslot_bp
     from .routes.route_appointment import bp as appointment_bp
+    from .routes.route_photo import bp as photo_bp
     from .routes.route_specialist import bp as specialist_bp
     from .routes.route_user import bp as user_bp
     from .routes.route_salon import bp as salon_bp
@@ -65,6 +68,7 @@ def create_app(test_config=None, instance_path=None):
     app.register_blueprint(specialist_bp)
     app.register_blueprint(user_bp)
     app.register_blueprint(salon_bp)
+    app.register_blueprint(photo_bp)
 
     @app.route("/")
     def index():
