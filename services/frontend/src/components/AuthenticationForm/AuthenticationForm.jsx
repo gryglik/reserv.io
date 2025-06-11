@@ -20,7 +20,7 @@ export default function AuthenticationForm() {
 
     let contentToRender;
     if (!actionData) {
-        contentToRender = <MyForm onBackClick={() => navigate(-1)} isLogin={isLogin} setIsLogin={setIsLogin} />;
+        contentToRender = <MyForm onBackClick={() => navigate(returnTo)} isLogin={isLogin} setIsLogin={setIsLogin} />;
     } else {
         contentToRender = <ResultScreen message={actionData.message} isSuccessful={actionData.ok} />;
         setTimeout(() => {

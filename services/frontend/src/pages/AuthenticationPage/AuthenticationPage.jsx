@@ -40,8 +40,8 @@ export async function action(request, processSendingLogIn, processSendingSignUp)
         return { status: StatusCodes.INTERNAL_SERVER_ERROR, ok: false, message: "An error occurred during login", mode: mode };
 
     } else if (mode === 'signup') {
-        response = await processSendingSignUpRequest(authData);
-        processSendingSignUp
+        response = await processSendingSignUp(authData);
+
         if (response.status === StatusCodes.CONFLICT) {
             return { status: StatusCodes.CONFLICT, ok: false, message: "User with this email already exists", mode: mode };
         }
