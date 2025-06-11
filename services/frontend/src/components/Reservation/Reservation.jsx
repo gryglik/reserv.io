@@ -4,17 +4,21 @@ import CompactTile from '../CompactTile/CompactTile';
 
 export default function Reservation({ reservationDetails }) {
     const isContentLoading = !reservationDetails;
+    if (isContentLoading) {
+        return <CompactTile isLoading={isContentLoading} className={classes.reservation} />;
+    }
 
     return (
         <CompactTile isLoading={isContentLoading} className={classes.reservation}>
-            <DateDisplay date={reservationDetails.startDateTime} />
+            <DateDisplay date={reservationDetails} />
             <InformationPanel reservationDetails={reservationDetails} />
             <ButtonPanel reservationDetails={reservationDetails} />
         </CompactTile>
     );
 }
 
-function DateDisplay({ date }) {
+function DateDisplay({ reservationDetails }) {
+    const date = reservationDetails.startDateTime;
     const { t } = useTranslation("common");
 
     const dateObject = new Date(date);

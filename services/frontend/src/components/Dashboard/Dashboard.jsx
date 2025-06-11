@@ -2,14 +2,19 @@ import classes from "./Dashboard.module.css"
 import TabViewBase from "../TabViewBase/TabViewBase";
 import Reservation from "../Reservation/Reservation";
 import Review from "../Rewiev/Review";
+import { fetchUpcomingReservations } from "../../util/ApiCalls";
+import { useFetch } from "../../hooks/useFetch";
 
 export default function Dashboard({ className }) {
     const tabsHeaderContent = <UserProfile />;
+    const [isFetching, error, upcomingReservations] = useFetch(
+        fetchUpcomingReservations, [undefined, undefined, undefined]);
+
 
     const tabsAndContents = [
         {
             tab: "My Reservations",
-            content: <ReservationsTab />
+            content: <ReservationsTab upcomingReservations={upcomingReservations} />
         },
         {
             tab: "My Reviews",
@@ -56,20 +61,20 @@ const MOCK_RESERVATIONS = [{
     location: 'Warszawa, ul. Plac Politechniki 1',
 }];
 
-function ReservationsTab() {
+function ReservationsTab({ upcomingReservations }) {
     return <div className={`${classes.tab} ${classes.reservationsTab}`}>
         <h1>Upcomming Reservations</h1>
         <div className={classes.reservationsList}>
-            {MOCK_RESERVATIONS.map(reservation => (
-                <Reservation reservationDetails={reservation} key={reservation.reservationId} />
+            {upcomingReservations.map((reservation, index) => (
+                <Reservation reservationDetails={reservation} key={reservation?.reservationId || index} />
             ))}
         </div>
         <h1>Past Reservations</h1>
-        <div className={classes.reservationsList}>
+        {/* <div className={classes.reservationsList}>
             {MOCK_RESERVATIONS.map(reservation => (
                 <Reservation reservationDetails={reservation} key={reservation.reservationId} />
             ))}
-        </div>
+        </div> */}
         <button>See more</button>
     </div>
 }

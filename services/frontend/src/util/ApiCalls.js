@@ -242,3 +242,17 @@ export async function sendBookingRequest(personnelId, businessId, serviceId, dat
     });
 
 }
+
+export async function fetchUpcomingReservations() {
+    const link = API_BASE_URL + "/appointment/for-logged-in-user";
+
+    const response = await fetch(link, {
+        method: "GET",
+        headers: {
+            "Content-Type": "application/json",
+        },
+        credentials: 'include', // Add this to send and receive cookies
+    });
+
+    return response;
+}
