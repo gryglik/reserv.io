@@ -104,5 +104,5 @@ async function clientProtectedLoader({ request }) {
 
 // Loader function for business protected routes
 async function bizProtectedLoader({ request }) {
-    return isUserLoggedIn("business", request);
+    return isUserLoggedIn("owner", request);
 }
