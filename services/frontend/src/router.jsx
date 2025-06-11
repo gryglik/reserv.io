@@ -76,23 +76,29 @@ export function prepareRouter() {
     ])
 }
 
+function handleRedirectToAuthPage(userClass, request) {
+    const url = new URL(request.url);
+    const returnTo = url.pathname + url.search;
+    const encodedReturnTo = encodeURIComponent(returnTo);
+
+    if (userClass === "client") {
+        return redirect(`/auth?returnTo=${encodedReturnTo}`);
+    }
+    else if (userClass === "owner") {
+        return redirect(`/auth/business?returnTo=${encodedReturnTo}`);
+    }
+}
+
 async function isUserLoggedIn(userClass, request) {
     const response = await sendGetUserTypeRequest();
     if (!response.ok) {
         // If the request fails, redirect to auth page
-        const url = new URL(request.url);
-        const returnTo = url.pathname + url.search;
-        const encodedReturnTo = encodeURIComponent(returnTo);
-
-        return redirect(`/auth?returnTo=${encodedReturnTo}`);
+        return handleRedirectToAuthPage(userClass, request);
     } else {
         try {
             const responseData = await response.json();
             if (responseData.type !== userClass) {
-                // If the user type does not match, redirect to auth page
-                const url = new URL(request.url);
-                const returnTo = url.pathname + url.search;
-                return redirect('/auth', { state: { returnTo } });
+                return handleRedirectToAuthPage(userClass, request);
             }
             return null;
         } catch (error) {
@@ -110,5 +116,5 @@ async function clientProtectedLoader({ request }) {
 
 // Loader function for business protected routes
 async function bizProtectedLoader({ request }) {
-    return isUserLoggedIn("business", request);
+    return isUserLoggedIn("owner", request);
 }
