@@ -51,6 +51,10 @@ Domyślnie: `False`
   - [GET /user/details](#get-user-details)
   - [GET /user/type](#get-type)
 
+ - [Photos](#phothos)
+   - [POST /salon/upload?salon_id=<id>](#post-photo-salon)
+   - [GET /photo/salon/filename](#get-photo-salon)
+
 - [Harnmonogram endpoints](#endpoints)
   - [GET /schedule/salon/:salon_id/service/:service_id/start-date/:start_date/end-date/:end_date](#get-schedule-salon)
   - [GET /schedule/get-timeslots/specialist/:specialist_id/start-date/:start_date/end-date/:end_date](#get-schedule-specialist)
@@ -269,6 +273,38 @@ Jeśli użytkownik o podanym `user_id` nie istnieje w bazie.
     "type": "owner"
 }
 ```
+
+### 🔹 POST `/salon/upload?salon_id=<id>`  
+<a id="post-photo-salon"></a>
+**Opis:** Dodaje zdjęcie do folderu salonu.  
+
+```
+Query Parameters:
+    - salon_id (int, required): ID of the salon to which the photo will be attached.
+
+    Form Data:
+    - file (file, required): Image file to upload. Allowed file types must pass be 'jpg', 'png', 'jpeg'.
+
+    Responses:
+    - 200 OK: File uploaded successfully. Returns JSON with message and filename.
+    - 400 Bad Request: Missing file, invalid file type, no selected file, or filename already exists.
+    - 404 Not Found: Salon with the given ID does not exist.
+    - 500 Internal Server Error: Storage-related error occurred during upload.
+```
+
+
+### 🔹 GET `/photo/salon/filename`  
+<a id="get-photo"></a>
+
+**Opis:** Pobranie zdjęcia salonu po ścieżce, trzeba sprawdzić ścieżkę w danych salonu, bo dodawany unikalny identyfikator przy dodawaniu.
+
+
+```
+    Responses:
+    - 200 OK: Zwraca obrazek z odpowiednim nagłówkiem MIME.
+    - 404 Not Found: Plik nie istnieje.
+```
+
 
 
 # 📅 Harmonogram
