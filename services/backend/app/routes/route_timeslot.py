@@ -84,40 +84,47 @@ def get_free_timeslots_for_specialist():
     start_date_str = request.args.get("start_date")
     end_date_str = request.args.get("end_date")
 
+    specialist = db.session.query(Specialist).filter(Specialist.id == specialist_id).first()
+    if not specialist:
+        return {"error": "No specialists found for this id"}, 404
+
     start_date = datetime.strptime(start_date_str, "%Y-%m-%d")
     end_date = datetime.strptime(end_date_str, "%Y-%m-%d")
     if start_date > end_date:
         return {"error": "Start date cannot be after end date"}, 400
     date_range = ((start_date + timedelta(days=i)).date().isoformat() for i in range((end_date - start_date).days + 1))
 
-    booked_timeslots_ids = (row[0] for row in [
-        db.session.query(Appointment.timeslot_id)
-        .filter(
-            Appointment.specialist_id == specialist_id,
-            Appointment.status != "cancelled",
-            Appointment.date.in_(date_range)
-        )
-        .all()
-    ])
-
-    specialist_timeslots = (
-        db.session.query(Timeslot)
-        .join(Availability, Timeslot.id == Availability.timeslot_id)
-        .filter(Availability.specialist_id == specialist_id)
-    )
-
     availability = []
     for date in date_range:
-        open_timeslots = specialist_timeslots.filter(Timeslot.id.notin_(booked_timeslots))
+        availability_for_date = {"date": date, "slots": []}
+        booked_timeslot_ids = [
+            row[0]
+            for row in (
+                db.session.query(Appointment.timeslot_id)
+                .filter(Appointment.specialist_id == specialist_id, Appointment.status != "cancelled", Appointment.date == date)
+                .all()
+            )
+        ]
+        open_timeslots = (
+            db.session.query(Timeslot)
+            .join(Availability, Timeslot.id == Availability.timeslot_id)
+            .filter(
+                Availability.specialist_id == specialist_id,
+                Timeslot.id.notin_(booked_timeslot_ids),
+            )
+        )
+
         slots = []
         for timeslot in open_timeslots:
             slots.append({"start_hour": timeslot.start_hourtime, "end_hour": timeslot.end_hourtime})
 
-        availability.append(
-            {
-                "date": date,
-                "slots": slots,
-            }
-        )
+            availability_for_date["slots"].append(
+                {
+                    "start_hour": timeslot.start_hourtime,
+                    "end_hour": timeslot.end_hourtime,
+                }
+            )
+
+        availability.append(availability_for_date)
 
     return availability, 200
