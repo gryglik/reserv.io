@@ -28,18 +28,24 @@ export async function action(request, processSendingLogIn, processSendingSignUp)
 
     let response;
     if (mode === 'login') {
-        return handleLogIn(authData);
+        return handleLogIn(authData, mode, processSendingLogIn);
 
     } else if (mode === 'signup') {
-        return handleSignUp(authData);
+        return handleSignUp(authData, mode, processSendingSignUp);
 
     } else {
         throw JSON.stringify({ message: "unsupported mode" }, { status: StatusCodes.NOT_FOUND })
     }
 }
 
-async function handleLogIn(authData) {
-    response = await processSendingLogIn(authData);
+async function handleLogIn(authData, mode, processSendingLogIn) {
+    let response;
+    try {
+        response = await processSendingLogIn(authData);
+
+    } catch (error) {
+        return { status: StatusCodes.BAD_REQUEST, ok: false, message: error.message, mode: mode };
+    }
 
     if (response.status === StatusCodes.UNAUTHORIZED) {
         return { status: StatusCodes.UNAUTHORIZED, ok: false, message: "Invalid email or password", mode: mode };
@@ -51,8 +57,13 @@ async function handleLogIn(authData) {
     return { status: StatusCodes.INTERNAL_SERVER_ERROR, ok: false, message: "An error occurred during login", mode: mode };
 }
 
-async function handleSignUp(authData) {
-    response = await processSendingSignUp(authData);
+async function handleSignUp(authData, mode, processSendingSignUp) {
+    let response;
+    try {
+        response = await processSendingSignUp(authData);
+    } catch (error) {
+        return { status: StatusCodes.BAD_REQUEST, ok: false, message: error.message, mode: mode };
+    }
 
     if (response.status === StatusCodes.CONFLICT) {
         return { status: StatusCodes.CONFLICT, ok: false, message: "User with this email already exists", mode: mode };
@@ -71,10 +82,28 @@ function extractMode(request) {
     return searchParams.get('mode');
 }
 
+function isSignUpDataValid(authData) {
+    if (authData.get('password') !== authData.get('confirmPassword')) {
+        throw new Error("Passwords do not match");
+    }
+    if (!authData.has('phoneNumber') || authData.get('phoneNumber').trim() === '') {
+        throw new Error("Phone number is required");
+    }
+    if (!authData.has('email') || !authData.get('email').trim() === "") {
+        throw new Error("Valid email is required");
+    }
+    if (!authData.has('firstName') || !authData.get('firstName').trim()) {
+        throw new Error("First name is required");
+    }
+    if (!authData.has('lastName') || !authData.get('lastName').trim()) {
+        throw new Error("Last name is required");
+    }
+
+}
+
 
 
 async function processSendingCustomerLogInRequest(authData) {
-    // @TODO add verification 
     const logInData = {
         email: authData.get('email'),
         password: authData.get('password')
@@ -84,11 +113,13 @@ async function processSendingCustomerLogInRequest(authData) {
 }
 
 async function processSendingCustomerSignUpRequest(authData) {
-    // @TODO add verification 
+    isSignUpDataValid(authData)
+
+
     const signUpData = {
         name: authData.get('firstName'),
         surname: authData.get('lastName'),
-        phone: authData.get('email'), // authData.get('phoneNumber'), // uncomment when phone number is added to form
+        phone: authData.get('phoneNumber'),
         email: authData.get('email'),
         password: authData.get('password')
     }
@@ -97,7 +128,7 @@ async function processSendingCustomerSignUpRequest(authData) {
 }
 
 async function processSendingBusinessLogInRequest(authData) {
-    // @TODO add verification 
+
     const logInData = {
         email: authData.get('email'),
         password: authData.get('password')
@@ -107,11 +138,11 @@ async function processSendingBusinessLogInRequest(authData) {
 }
 
 async function processSendingBusinessSignUpRequest(authData) {
-    // @TODO add verification 
+    isSignUpDataValid(authData)
     const signUpData = {
         name: authData.get('firstName'),
         surname: authData.get('lastName'),
-        phone: authData.get('email'), // authData.get('phoneNumber'), // uncomment when phone number is added to form
+        phone: authData.get('phoneNumber'),
         email: authData.get('email'),
         password: authData.get('password')
     }

@@ -63,7 +63,7 @@ function MyForm({ onBackClick, isLogin, switchToMode }) {
         <p>{t("promptText")}</p>
         <hr />
         <Form method="POST">
-            {!isLogin && <div>
+            {!isLogin && <div className={classes.alignInOneRowContainer}>
                 <div className={classes.inputWithLabel}>
                     <label>{t("firstName")}</label>
                     <input required name="firstName" placeholder={t("exampleFirstName")} minLength={2} maxLength={50} />
@@ -85,7 +85,7 @@ function MyForm({ onBackClick, isLogin, switchToMode }) {
                     pattern="[a-z0-9._%+-]+@[a-z0-9.-]+.[a-z]{2,}$"
                 />
             </div>
-            <div className={classes.inputWithLabel}>
+            {!isLogin && <div className={classes.inputWithLabel}>
                 <label>{t("phoneNumber")}</label>
                 <input
                     required
@@ -99,7 +99,7 @@ function MyForm({ onBackClick, isLogin, switchToMode }) {
                     placeholder="+48 123 456 789"
                     title={t("phoneNumber")}
                 />
-            </div>
+            </div>}
             <div className={classes.inputWithLabel}>
                 <label>{t("password")}</label>
                 <input required name="password" placeholder={t("examplePassword")} type="password" minLength={8} maxLength={100} />
@@ -116,7 +116,7 @@ function MyForm({ onBackClick, isLogin, switchToMode }) {
 
         </Form >
 
-        <div >
+        <div className={classes.alignInOneRowContainer}>
             <pre>{isLogin ? t("doNotHaveAccount") : t("doHaveAccount")}</pre>
             <Link onClick={() => switchToMode(isLogin ? "signup" : "login")} className={classes.switchModeLink}>
                 {!isLogin ? t("logIn") : t("signUp")}
