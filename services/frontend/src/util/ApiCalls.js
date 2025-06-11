@@ -318,3 +318,38 @@ export async function sendCreateSalon(salonData) {
 
     return response;
 }
+
+export async function fetchSalonImage(imagePath) {
+    const response = await fetch(imagePath, {
+        method: "GET",
+        headers: {
+            "Content-Type": "application/json",
+        },
+        credentials: "include",
+    });
+
+    if (!response.ok) {
+        throw new Error(`Failed to fetch image: ${response.statusText}`);
+    }
+
+    const blob = await response.blob();
+    return URL.createObjectURL(blob);
+}
+
+export async function uploadSalonImage(salonId, file) {
+    const link = `${API_BASE_URL}/salon/upload?salon_id=${salonId}`;
+    const formData = new FormData();
+    formData.append("file", file);
+
+    const response = await fetch(link, {
+        method: "POST",
+        credentials: "include",
+        body: formData,
+    });
+
+    if (!response.ok) {
+        throw new Error("Nie udało się przesłać zdjęcia.");
+    }
+
+    return response.json();
+}

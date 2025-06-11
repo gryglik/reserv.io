@@ -1,8 +1,16 @@
 import { useState } from "react";
-import { NavLink } from "react-router-dom";
+import { NavLink, useNavigate } from "react-router-dom";
 import classes from "./BizAddNewBusiness.module.css";
-import { sendCreateSalon } from "../../util/ApiCalls";
+import {
+  sendCreateSalon,
+  fetchOwnerSalons,
+  uploadSalonImage,
+} from "../../util/ApiCalls";
+
 export default function BizAddNewBusiness() {
+  const navigate = useNavigate();
+  const ownerId = 3;
+
   const [formData, setFormData] = useState({
     name: "",
     type: "",
@@ -14,6 +22,8 @@ export default function BizAddNewBusiness() {
     country: "",
   });
 
+  const [imageFile, setImageFile] = useState(null);
+
   const handleChange = (e) => {
     setFormData((prev) => ({
       ...prev,
@@ -21,11 +31,34 @@ export default function BizAddNewBusiness() {
     }));
   };
 
+  const handleImageChange = (e) => {
+    setImageFile(e.target.files[0]);
+  };
+
   const handleSubmit = async (e) => {
     e.preventDefault();
-    console.log(typeof formData.type, formData.type);
-    const response = await sendCreateSalon(formData);
-    navigate("/biz/mybusinesses");
+    try {
+      const createResponse = await sendCreateSalon(formData);
+      if (!createResponse.ok) {
+        throw new Error("Błąd podczas tworzenia salonu");
+      }
+      const salons = await fetchOwnerSalons(ownerId);
+      const createdSalon = salons.find(
+        (s) =>
+          s.name === formData.name
+      );
+
+      if (!createdSalon) {
+        throw new Error("Nie znaleziono nowo utworzonego salonu");
+      }
+      if (imageFile) {
+        await uploadSalonImage(createdSalon.id, imageFile);
+      }
+      navigate("/biz/mybusinesses");
+    } catch (err) {
+      console.error(err);
+      alert("Wystąpił błąd: " + err.message);
+    }
   };
 
   return (
@@ -37,99 +70,44 @@ export default function BizAddNewBusiness() {
       <h2 className={classes.title}>Dodaj nowy biznes</h2>
 
       <form className={classes.form} onSubmit={handleSubmit}>
+        {[
+          ["name", "Nazwa"],
+          ["type", "Typ"],
+          ["description", "Opis", "textarea"],
+          ["street_name", "Ulica"],
+          ["street_number", "Numer"],
+          ["postcode", "Kod pocztowy"],
+          ["city", "Miasto"],
+          ["country", "Kraj"],
+        ].map(([field, label, type]) => (
+          <div className={classes.inputWithLabel} key={field}>
+            <label htmlFor={field}>{label}</label>
+            {type === "textarea" ? (
+              <textarea
+                id={field}
+                name={field}
+                value={formData[field]}
+                onChange={handleChange}
+                required
+              />
+            ) : (
+              <input
+                id={field}
+                name={field}
+                value={formData[field]}
+                onChange={handleChange}
+                required
+              />
+            )}
+          </div>
+        ))}
         <div className={classes.inputWithLabel}>
-          <label htmlFor="name">Nazwa</label>
+          <label htmlFor="photo">Zdjęcie salonu</label>
           <input
-            id="name"
-            name="name"
-            placeholder="Nazwa"
-            value={formData.name}
-            onChange={handleChange}
-            required
-          />
-        </div>
-
-        <div className={classes.inputWithLabel}>
-          <label htmlFor="type">Typ</label>
-          <input
-            id="type"
-            name="type"
-            placeholder="Typ"
-            value={formData.type}
-            onChange={handleChange}
-            required
-          />
-        </div>
-
-        <div className={classes.inputWithLabel}>
-          <label htmlFor="description">Opis</label>
-          <textarea
-            id="description"
-            name="description"
-            placeholder="Opis"
-            value={formData.description}
-            onChange={handleChange}
-            required
-          />
-        </div>
-
-        <div className={classes.inputWithLabel}>
-          <label htmlFor="street_name">Ulica</label>
-          <input
-            id="street_name"
-            name="street_name"
-            placeholder="Ulica"
-            value={formData.street_name}
-            onChange={handleChange}
-            required
-          />
-        </div>
-
-        <div className={classes.inputWithLabel}>
-          <label htmlFor="street_number">Numer</label>
-          <input
-            id="street_number"
-            name="street_number"
-            placeholder="Numer"
-            value={formData.street_number}
-            onChange={handleChange}
-            required
-          />
-        </div>
-
-        <div className={classes.inputWithLabel}>
-          <label htmlFor="postcode">Kod pocztowy</label>
-          <input
-            id="postcode"
-            name="postcode"
-            placeholder="Kod pocztowy"
-            value={formData.postcode}
-            onChange={handleChange}
-            required
-          />
-        </div>
-
-        <div className={classes.inputWithLabel}>
-          <label htmlFor="city">Miasto</label>
-          <input
-            id="city"
-            name="city"
-            placeholder="Miasto"
-            value={formData.city}
-            onChange={handleChange}
-            required
-          />
-        </div>
-
-        <div className={classes.inputWithLabel}>
-          <label htmlFor="country">Kraj</label>
-          <input
-            id="country"
-            name="country"
-            placeholder="Kraj"
-            value={formData.country}
-            onChange={handleChange}
-            required
+            type="file"
+            id="photo"
+            accept="image/png, image/jpeg"
+            onChange={handleImageChange}
           />
         </div>
 

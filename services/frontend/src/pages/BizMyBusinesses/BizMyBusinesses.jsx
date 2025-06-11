@@ -16,7 +16,7 @@ export default function BizMyBusinesses() {
   const filtered = salons.filter((biz) =>
     biz.name.toLowerCase().includes(filter.toLowerCase())
   );
-
+  console.log(salons);
   return (
     <div className={classes.container}>
       <div className={classes.page}>

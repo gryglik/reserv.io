@@ -1,17 +1,29 @@
-import { useState } from "react";
+import { useCallback, useState } from "react";
+import { useFetch } from "../../hooks/useFetch";
+import { fetchSalonImage } from "../../util/ApiCalls";
 import { Link } from "react-router-dom";
 import classes from "./BizBusinessTile.module.css";
 
 export default function BizBusinessTile({ salon }) {
   const [activeTab, setActiveTab] = useState("services");
 
+  const imagePath = salon.image_paths?.[0];
+  const fetchImage = useCallback(() => {
+    if (!imagePath) throw new Error("No image path");
+    return fetchSalonImage(imagePath);
+  }, [imagePath]);
+  const [isImgLoading, imgError, imageUrl] = useFetch(fetchImage, null);
   return (
     <Link to={`/biz/businesses/${salon.id}`} className={classes.linkWrapper}>
       <div className={classes.tile}>
-        <div className={classes.imageSection}>
-          <img src={salon.image_paths?.[0]} alt={salon.name} className={classes.image} />
+          <div className={classes.imageSection}>
+          {isImgLoading && <p>Ładowanie zdjęcia...</p>}
+          {imgError && <p>Błąd ładowania zdjęcia</p>}
+          {!isImgLoading && !imgError && imageUrl && (
+            <img src={imageUrl} alt={salon.name} className={classes.image} />
+          )}
+          {!imagePath && <div className={classes.imagePlaceholder}>Brak zdjęcia</div>}
         </div>
-
         <div className={classes.infoSection}>
           <h2 className={classes.title}>{salon.name}</h2>
           <p className={classes.address}>{salon.address}</p>
