@@ -25,6 +25,7 @@ def get_user_details():
     }
     return user_details, 200
 
+
 @bp.route("/type", methods=["GET"])
 def get_type():
     user_id = session.get("user_id")
@@ -43,6 +44,7 @@ def get_type():
         return "This user account does not have a valid role", 401
 
     return {"type": role}, 200
+
 
 def get_user_role(user):
     if db.session.query(Owner).filter_by(user=user).one_or_none() is not None:

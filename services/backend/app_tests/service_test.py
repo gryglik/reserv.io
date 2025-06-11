@@ -79,6 +79,6 @@ def test_service_insert(app):  # noqa: F811
         assert service1.salon.owner.user.surname == "Doe"
         assert service1.salon.type == "fryzjer"
         assert service1.salon.address.street_name == "Kwiatowa"
-        assert service1.service_type.name == "Fryzjer"
+        assert service1.service_type.name == "test_name"
         assert service2.cost == 150
         assert salon.services == [service1, service2]

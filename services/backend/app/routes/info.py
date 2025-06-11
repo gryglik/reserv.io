@@ -1,8 +1,5 @@
-from flask import Blueprint, jsonify, url_for, send_from_directory, Response
+from flask import Blueprint, jsonify, url_for, send_from_directory
 from ..models.service_type import ServiceType
-from ..models.salon import Salon
-from ..serializers.salon_seralizer import SalonSerializer
-import json
 
 from ..db import db
 
@@ -23,6 +20,7 @@ def get_service_types():
             for t in types
         ]
     )
+
 
 @bp.route("/images/<path:filename>", methods=["GET"])
 def serve_image(filename):

@@ -28,7 +28,10 @@ def login(choice):
     user = db.session.query(User).filter_by(email=email).one_or_none()
 
     if user is None:
-        return "Invalid username or password", 401
+        return "Invalid username", 401
+
+    if choice != get_user_role(user):
+        return f"This user account is not a {choice}", 401
 
     if choice != get_user_role(user):
         return f"This user account is not a {choice}", 401
@@ -38,7 +41,7 @@ def login(choice):
         session["user_id"] = user.id
         return "Login successful", 200
     else:
-        return "Invalid username or password", 401
+        return "Invalid password", 401
 
 
 @bp.route("/register/<choice>", methods=["POST"])
@@ -63,7 +66,7 @@ def register(choice):
         ).one_or_none()
         is not None
     ):
-        return "User with this email or phone already exists", 400
+        return "User with this email or phone already exists", 409
 
     user = User(
         id=None,

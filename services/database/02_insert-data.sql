@@ -55,7 +55,7 @@ INSERT INTO "user" (name, surname, phone, email, permissions_id) VALUES
     ('Krzysztof', 'Szuman', '+48 901 234 567', 'krzysztof@email.com', 3);   -- Client 2
 
 
--- User credentials (all the same idk whats the unhasded version ask michal XD)
+-- User credentials (all the same idk whats the unhasded version ask michal or zuzia XD)
 INSERT INTO user_credentials(user_id, hashed_password) VALUES 
     (1, 'scrypt:32768:8:1$16wml1novyyNs8WH$f24ffca86b7bfcab03de0fdfbd4887cb54b784f49bbcc9849f9db047ced4de10bd361a445a27b7819fa3acb03db524a3b2eb08ff547e1a3aaf5b6ca4b5511018'),
     (1, 'scrypt:32768:8:1$16wml1novyyNs8WH$f24ffca86b7bfcab03de0fdfbd4887cb54b784f49bbcc9849f9db047ced4de10bd361a445a27b7819fa3acb03db524a3b2eb08ff547e1a3aaf5b6ca4b5511018'), 
@@ -204,17 +204,17 @@ INSERT INTO "availability" (specialist_id, timeslot_id) VALUES
 -- TODO: Add reviews
 
 
--- Appointments
--- TODO: Add review id
+-- -- Appointments
+-- -- TODO: Add review id
 INSERT INTO "appointment" (status, deposit_status, date, client_id, specialist_id, service_id, timeslot_id) VALUES
     -- Client 1 appointments
     ('confirmed', 'paid', '2025-01-01', 1, 1, 1, 17), -- Damskie włosy długie: strzyżenie
-    ('not confirmed', 'not paid', '2025-01-01', 1, 2, 2, 25), -- Damskie włosy długie: strzyżenie i stylizacja
-    ('cancelled', 'not paid', '2025-01-01', 1, 3, 1, 18), -- Damskie włosy długie: strzyżenie
+    ('pending', 'not_paid', '2025-01-01', 1, 2, 2, 25), -- Damskie włosy długie: strzyżenie i stylizacja
+    ('cancelled', 'not_paid', '2025-01-01', 1, 3, 1, 18), -- Damskie włosy długie: strzyżenie
     -- Client 2 appointments
     ('confirmed', 'paid', '2025-01-01', 2, 4, 4, 26), -- Strzyżenie włosów
-    ('not confirmed', 'not paid', '2025-01-01', 2, 5, 4, 1), -- Strzyżenie brody
-    ('cancelled', 'not paid', '2025-01-01', 2, 6, 5, 2); -- Strzyżenie wąsów
+    ('pending', 'not_paid', '2025-01-01', 2, 5, 4, 1), -- Strzyżenie brody
+    ('cancelled', 'not_paid', '2025-01-01', 2, 6, 5, 2); -- Strzyżenie wąsów
 
 
 COMMIT;
