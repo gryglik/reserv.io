@@ -1,4 +1,4 @@
-from flask import Blueprint, request
+from flask import Blueprint, request, session
 
 from ..db import db
 from ..models import Timeslot, Appointment, Client, Specialist
@@ -13,16 +13,16 @@ def get_appointments_for_user():
     """
     Get all appointments for the logged-in user.
     """
-    user_id = db.session.get("user_id", type=int)
+    user_id = session.get("user_id")
     if not user_id:
-        return "User not logged in", 404
+        return "User not logged in", 401
 
-    client_id = db.session.query(Client.id).filter(Client.user_id == user_id).first()
+    client_id = db.session.query(Client.id).filter(Client.user_id == user_id).first()[0]
     if not client_id:
-        return "Client not registered as user", 404
+        return "Client not registered as user", 403
 
     appointments = db.session.query(Appointment).filter(Appointment.client_id == client_id).all()
-    return {"appointments": [a.to_dict() for a in appointments]}
+    return {"appointments": [a.json() for a in appointments]}, 200
 
 
 # URL
@@ -32,16 +32,16 @@ def get_appointments_for_specialist():
     """
     Get all appointments for the logged-in specialist.
     """
-    user_id = db.session.get("user_id", type=int)
+    user_id = session.get("user_id")
     if not user_id:
-        return "User not logged in", 404
+        return "User not logged in", 401
 
-    specialist_id = db.session.query(Specialist.id).filter(Specialist.user_id == user_id).first()
+    specialist_id = db.session.query(Specialist.id).filter(Specialist.user_id == user_id).first()[0]
     if not specialist_id:
-        return "Specialist not registered as user", 404
+        return "Specialist not registered as user", 403
 
     appointments = db.session.query(Appointment).filter(Appointment.specialist_id == specialist_id).all()
-    return {"appointments": [a.to_dict() for a in appointments]}
+    return {"appointments": [a.json() for a in appointments]}, 200
 
 
 # URL
@@ -62,7 +62,7 @@ def get_appointments_for_salon():
         .all()
     )
 
-    return {"appointments": [a.to_dict() for a in appointments]}
+    return {"appointments": [a.json() for a in appointments]}, 200
 
 
 # URL
@@ -78,21 +78,21 @@ def make_appointment_for_user():
     start_time = request.args.get("start_time")
     end_time = request.args.get("end_time")
 
-    user_id = db.session.get("user_id", type=int)
+    user_id = session.get("user_id")
     if not user_id:
-        return "User not logged in", 404
+        return "User not logged in", 401
 
-    client_id = db.session.query(Client.id).filter(Client.user_id == user_id).first()
+    client_id = db.session.query(Client.id).filter(Client.user_id == user_id).first()[0]
     if not client_id:
-        return "Client not registered as user", 404
+        return "Client not registered as user", 403
 
     timeslot_id = (
         db.session.query(Timeslot.id)
         .filter(
-            Timeslot.start_time == start_time,
-            Timeslot.end_time == end_time,
+            Timeslot.start_hourtime == start_time,
+            Timeslot.end_hourtime == end_time,
         )
-        .first()
+        .first()[0]
     )
     if not timeslot_id:
         return "No salon accepts such hours", 404
@@ -109,7 +109,7 @@ def make_appointment_for_user():
     db.session.add(appointment)
     db.session.commit()
 
-    return "Appointment created successfully"
+    return "Appointment created successfully", 200
 
 
 # URL
@@ -121,23 +121,23 @@ def cancel_appointment_for_user():
     """
     appointment_id = request.args.get("appointment_id", type=int)
 
-    user_id = db.session.get("user_id", type=int)
-    client_id = db.session.query(Client.id).filter(Client.user_id == user_id).first()
+    user_id = session.get("user_id")
+    client_id = db.session.query(Client.id).filter(Client.user_id == user_id).first()[0]
     appointment = db.session.query(Appointment).get(appointment_id)
 
     if not appointment:
         return "Appointment not found", 404
 
     elif appointment.client_id != client_id:
-        return "Appointment isn't yours", 404
+        return "Appointment isn't yours", 403
 
     elif appointment.status == "cancelled":
-        return "Appointment already cancelled", 404
+        return "Appointment already cancelled", 409
 
     else:
         appointment.status = "cancelled"
         db.session.commit()
-        return "Appointment cancelled successfully"
+        return "Appointment cancelled successfully", 200
 
 
 # URL
@@ -149,20 +149,20 @@ def confirm_appointment_for_specialist():
     """
     appointment_id = request.args.get("appointment_id", type=int)
 
-    user_id = db.session.get("user_id", type=int)
-    specialist_id = db.session.query(Specialist.id).filter(Specialist.user_id == user_id).first()
+    user_id = session.get("user_id")
+    specialist_id = db.session.query(Specialist.id).filter(Specialist.user_id == user_id).first()[0]
     appointment = db.session.query(Appointment).get(appointment_id)
 
     if not appointment:
         return "Appointment not found", 404
 
     elif appointment.specialist_id != specialist_id:
-        return "Appointment isn't yours", 404
+        return "Appointment isn't yours", 403
 
     elif appointment.status == "confirmed":
-        return "Appointment already confirmed", 404
+        return "Appointment already confirmed", 409
 
     else:
         appointment.status = "confirmed"
         db.session.commit()
-        return "Appointment confirmed successfully"
+        return "Appointment confirmed successfully", 200

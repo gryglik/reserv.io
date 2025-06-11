@@ -1,42 +1,109 @@
 import pytest  # noqa: F401
 from .app_test import client, app  # noqa: F401
-from backend.app.models.appointment import Appointment
-from backend.app.models.client import Client
-from backend.app.models.specialist import Specialist
-from backend.app.models.timeslot import Timeslot
+from backend.app.models import Appointment, Client, Specialist
 from backend.app.db import db
 
 
-def test_appointment_insert(app):
-    client_obj = Client(user_id=2, address_id=2)
-    specialist = Specialist(user_id=2, salon_id=1, images_id=1)
-    timeslot = Timeslot(start_hourtime="10:00", end_hourtime="11:00")
-    date = "2023-10-01"
-    service_id = 1
-
+def test_appointment_insert(app):  # noqa: F811
+    appointment = Appointment(
+        status="confirmed",
+        deposit_status="paid",
+        client_id=1,
+        specialist_id=1,
+        timeslot_id=1,
+        date="2025-01-02",
+        service_id=1,
+        # TODO: add review
+        # review_id=None,
+    )
     with app.app_context():
-        db.session.add(client_obj)
-        db.session.add(specialist)
-        db.session.add(timeslot)
-        db.session.commit()
-
-        appointment = Appointment(
-            status="confirmed",
-            deposit_status="paid",
-            client_id=client_obj.id,
-            specialist_id=specialist.id,
-            timeslot_id=timeslot.id,
-            date=date,
-            service_id=service_id,
-            # TODO: add review
-            # review_id=None,
-        )
         db.session.add(appointment)
         db.session.commit()
 
+        appointment = db.session.query(Appointment).filter(Appointment.id == appointment.id).one_or_none()
         assert appointment.id is not None
-        assert appointment.client_id == client_obj.id
-        assert appointment.specialist_id == specialist.id
-        assert appointment.timeslot_id == timeslot.id
-        assert appointment.date == date
-        assert appointment.service_id == service_id
+        assert appointment.client_id == 1
+        assert appointment.specialist_id == 1
+        assert appointment.timeslot_id == 1
+        assert appointment.date == "2025-01-02"
+        assert appointment.service_id == 1
+
+
+def test_get_appointment_for_user(app, client):  # noqa: F811
+    with client.session_transaction() as session:
+        session["user_id"] = 3
+
+    response = client.get("/appointment/for-logged-in-user")
+
+    with app.app_context():
+        client_id = db.session.query(Client.id).filter(Client.user_id == 3).first()[0]
+        appointments = db.session.query(Appointment).filter(Appointment.client_id == client_id).all()
+        assert {"appointments": [a.json() for a in appointments]} == response.get_json()
+        assert response.status_code == 200
+
+
+def test_get_appointment_for_specialist(app, client):  # noqa: F811
+    with client.session_transaction() as session:
+        session["user_id"] = 2
+
+    response = client.get("/appointment/for-logged-in-specialist")
+
+    with app.app_context():
+        specialist_id = db.session.query(Specialist.id).filter(Specialist.user_id == 2).first()[0]
+        appointments = db.session.query(Appointment).filter(Appointment.specialist_id == specialist_id).all()
+        assert {"appointments": [a.json() for a in appointments]} == response.get_json()
+        assert response.status_code == 200
+
+
+def test_make_appointment_for_user(app, client):  # noqa: F811
+    with client.session_transaction() as session:
+        session["user_id"] = 3
+
+    with app.app_context():
+        client_id = db.session.query(Client.id).filter(Client.user_id == 3).first()[0]
+        appointments = db.session.query(Appointment).filter(Appointment.client_id == client_id).all()
+        starting_count = len(appointments)
+
+        response = client.post("/appointment/make?specialist_id=1&service_id=1&date=2025-01-02&start_time=8:00&end_time=9:00")
+        assert response.status_code == 200
+        assert response.data.decode() == "Appointment created successfully"
+
+        appointments = db.session.query(Appointment).filter(Appointment.client_id == client_id).all()
+        assert len(appointments) == starting_count + 1
+        assert appointments[2].specialist_id == 1
+        assert appointments[2].service_id == 1
+        assert appointments[2].date == "2025-01-02"
+        assert appointments[2].timeslot.start_hourtime == "8:00"
+        assert appointments[2].timeslot.end_hourtime == "9:00"
+
+
+def test_cancel_appointment_for_user(app, client):  # noqa: F811
+    with client.session_transaction() as session:
+        session["user_id"] = 3
+
+    with app.app_context():
+        a = db.session.query(Appointment).filter(Appointment.id == 1).one_or_none()
+        assert a.status == "confirmed"
+
+        response = client.post("/appointment/cancel?appointment_id=1")
+        assert response.status_code == 200
+        assert response.data.decode() == "Appointment cancelled successfully"
+
+        a = db.session.query(Appointment).filter(Appointment.id == 1).one_or_none()
+        assert a.status == "cancelled"
+
+
+def test_confirm_appointment_for_specialist(app, client):  # noqa: F811
+    with client.session_transaction() as session:
+        session["user_id"] = 2
+
+    with app.app_context():
+        a = db.session.query(Appointment).filter(Appointment.id == 2).one_or_none()
+        assert a.status == "not confirmed"
+
+        response = client.post("/appointment/confirm?appointment_id=2")
+        assert response.status_code == 200
+        assert response.data.decode() == "Appointment confirmed successfully"
+
+        a = db.session.query(Appointment).filter(Appointment.id == 2).one_or_none()
+        assert a.status == "confirmed"

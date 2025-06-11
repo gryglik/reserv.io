@@ -7,13 +7,13 @@ class SalonSerializer:
         return {
             "id": salon.id,
             "image_paths": [
-                url_for("info.serve_image", filename=image.path, _external=True)
+                url_for("photo.get_file", bucket="salon", filename=image.path, _external=True)
                 for image in salon.images.images
             ],
             "name": salon.name,
             "phone": salon.phone,
             "type": salon.type,
-            "address": f"{salon.address.street_name} {salon.address.street_number} {salon.address.postcode} {salon.address.city}",
+            "address": f"{str(salon.address)}",
             "services": [
                 {
                     "id": s.id,

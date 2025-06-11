@@ -95,16 +95,19 @@ def test_create_salon_same_address(client):     # noqa: F811
 
     assert response.status_code == 200
 
-    response = client.post('/salon/create', json={
-        "name": "Salon Urody Bella",
-        "type": "Fryzjer",
-        "description": "Nowoczesny salon fryzjerski i kosmetyczny",
-        "street_name": "teststreetname",
-        "street_number": "0",
-        "postcode": "00-000",
-        "city": "testcity",
-        "country": "testcountry"
-    })
+    response = client.post(
+        "/salon/create",
+        json={
+            "name": "Salon Urody Bella",
+            "type": "Fryzjer",
+            "description": "Nowoczesny salon fryzjerski i kosmetyczny",
+            "street_name": "test_streetname",
+            "street_number": "test_streetnumber",
+            "postcode": "test_postcode",
+            "city": "test_city",
+            "country": "test_country",
+        },
+    )
 
     assert response.status_code == 409
     assert response.data == b"Salon already exists at this address"

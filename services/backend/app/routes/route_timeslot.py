@@ -1,7 +1,7 @@
 from flask import Blueprint, request
 
 from ..db import db
-from ..models import Specialist, Timeslot, Appointment, Availability, Offer, Client
+from ..models import Specialist, Timeslot, Appointment, Availability, Offer
 from datetime import datetime, timedelta
 
 

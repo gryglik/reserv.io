@@ -1,5 +1,6 @@
 import { StatusCodes } from "http-status-codes";
 
+const API_BASE_URL = "http://localhost:8000"
 
 export async function fetchPopularCategories(signal) {
     const mockCategories = [
@@ -96,21 +97,102 @@ export async function fetchTopBusinesses() {
 
 }
 
-export async function sendLogInRequest(logInData) {
-    console.log("loged in");
-    return new Response(JSON.stringify({ token: "ok" }), {
-        status: StatusCodes.OK,
-        headers: { "Content-Type": "application/json" }
+export async function sendLogInRequest(logInData, userType) {
+    const link = API_BASE_URL + "/auth/login/" + userType;
+
+    const response = await fetch(link, {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        credentials: 'include', // Add this to send and receive cookies
+        body: JSON.stringify(logInData)
     });
+
+    return response;
 
 }
 
-export async function sendSignUpRequest(signUpData) {
-    console.log("signed up");
-    return new Response(JSON.stringify({ token: "ok" }), {
-        status: StatusCodes.OK,
-        headers: { "Content-Type": "application/json" }
+export async function sendSignUpRequest(signUpData, userType) {
+    const link = API_BASE_URL + "/auth/register/" + userType;
+
+    const response = await fetch(link, {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        credentials: 'include', // Add this to send and receive cookies
+        body: JSON.stringify(signUpData)
     });
+
+    return response;
+
+}
+
+export async function sendLogInCustomerRequest(logInData) {
+    return sendLogInRequest(logInData, "client");
+}
+
+export async function sendLogInBusinessRequest(logInData) {
+    return sendLogInRequest(logInData, "business");
+}
+
+export async function sendLoginStatusRequest() {
+    const link = API_BASE_URL + "/user/type";
+
+    const response = await fetch(link, {
+        method: "GET",
+        headers: {
+            "Content-Type": "application/json",
+        },
+        credentials: 'include', // Add this to send and receive cookies
+    });
+
+    return response;
+}
+
+export async function sendSignUpCustomerRequest(signUpData) {
+    return sendSignUpRequest(signUpData, "client");
+}
+export async function sendSignUpBusinessRequest(signUpData) {
+    return sendSignUpRequest(signUpData, "business");
+}
+
+export async function sendGetUserTypeRequest() {
+    const link = API_BASE_URL + "/user/type";
+
+    const response = await fetch(link, {
+        method: "GET",
+        headers: {
+            "Content-Type": "application/json",
+        },
+        credentials: 'include',
+    });
+
+    return response;
+}
+
+export async function sendLogoutRequest() {
+    const link = API_BASE_URL + "/auth/logout";
+    const response = await fetch(link, {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json",
+        },
+        credentials: 'include', // Add this to send and receive cookies
+    });
+
+    return response;
+
+    // console.log("logging out");
+    // return new Promise((resolve) => {
+    //     setTimeout(() => {
+    //         resolve(new Response(JSON.stringify({ success: true }), {
+    //             status: StatusCodes.OK,
+    //             headers: { "Content-Type": "application/json" }
+    //         }));
+    //     }, 1000);
+    // });
 }
 
 export async function fetchAvailabilityForWeek(businessId, personnelId, weekStartDate) {

@@ -1,4 +1,4 @@
-from flask import Blueprint, request
+from flask import Blueprint, request, session
 
 from ..db import db
 from ..models import Owner, Specialist, Salon
@@ -14,12 +14,12 @@ def get_specialists_for_salon():
     Get all specialists for a specific salon.
     """
     salon_id = request.args.get("salon_id", type=int)
-    salon = db.session.query(Salon).filter(Salon.id == salon_id).first()
+    salon = db.session.query(Salon).filter(Salon.id == salon_id).first()[0]
     if not salon:
         return "Salon ID not provided or found", 404
 
-    user_id = db.session.get("user_id", type=int)
-    owner_id = db.session.query(Owner.id).filter(Owner.user_id == user_id).first()
+    user_id = session.get("user_id")
+    owner_id = db.session.query(Owner.id).filter(Owner.user_id == user_id).first()[0]
     if not owner_id:
         return "User not registered as owner", 404
 
@@ -42,12 +42,12 @@ def delete_specialist():
     if not specialist_id:
         return "Specialist ID is required", 400
 
-    user_id = db.session.get("user_id", type=int)
-    owner_id = db.session.query(Owner.id).filter(Owner.user_id == user_id).first()
+    user_id = session.get("user_id")
+    owner_id = db.session.query(Owner.id).filter(Owner.user_id == user_id).first()[0]
     if not owner_id:
         return "User not registered as owner", 404
 
-    specialist = db.session.query(Specialist).filter(Specialist.id == specialist_id).first()
+    specialist = db.session.query(Specialist).filter(Specialist.id == specialist_id).first()[0]
     if not specialist:
         return "Specialist not found", 404
 
@@ -67,7 +67,7 @@ def add_specialist():
     """
     Add a new specialist to a salon.
     """
-    user_id = db.session.get("user_id", type=int)
+    user_id = session.get("user_id")
     if not user_id:
         return "User not logged in", 401
 
@@ -75,11 +75,11 @@ def add_specialist():
     if not salon_id:
         return "Salon ID is required", 400
 
-    owner_id = db.session.query(Owner.id).filter(Owner.user_id == user_id).first()
+    owner_id = db.session.query(Owner.id).filter(Owner.user_id == user_id).first()[0]
     if not owner_id:
         return "User not registered as owner", 404
 
-    salon = db.session.query(Salon).filter(Salon.id == salon_id).first()
+    salon = db.session.query(Salon).filter(Salon.id == salon_id).first()[0]
     if not salon:
         return "Salon ID not provided or found", 404
 
