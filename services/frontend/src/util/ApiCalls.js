@@ -2,63 +2,20 @@ import { StatusCodes } from "http-status-codes";
 
 const API_BASE_URL = "http://localhost:8000"
 
-export async function fetchPopularCategories(signal) {
-    const mockCategories = [
-        {
-            id: 1,
-            title: "Haircuts",
-            imageURL: "https://cdn.pixabay.com/photo/2016/02/04/17/14/hairdresser-1179459_1280.jpg"
-        },
-        {
-            id: 2,
-            title: "Manicure",
-            imageURL: "https://cdn.pixabay.com/photo/2016/02/04/17/14/hairdresser-1179459_1280.jpg"
-        },
-        {
-            id: 3,
-            title: "Massage",
-            imageURL: "https://cdn.pixabay.com/photo/2016/02/04/17/14/hairdresser-1179459_1280.jpg"
-        },
-        {
-            id: 4,
-            title: "Manicure",
-            imageURL: "https://cdn.pixabay.com/photo/2016/02/04/17/14/hairdresser-1179459_1280.jpg"
-        },
-        {
-            id: 5,
-            title: "Manicure",
-            imageURL: "https://cdn.pixabay.com/photo/2016/02/04/17/14/hairdresser-1179459_1280.jpg"
-        },
-        {
-            id: 6,
-            title: "Manicure",
-            imageURL: "https://cdn.pixabay.com/photo/2016/02/04/17/14/hairdresser-1179459_1280.jpg"
-        },
-        {
-            id: 7,
-            title: "Manicure",
-            imageURL: "https://cdn.pixabay.com/photo/2016/02/04/17/14/hairdresser-1179459_1280.jpg"
-        },
-    ];
+export async function fetchPopularCategories() {
+    const link = API_BASE_URL + "/info/types";
 
-    return new Promise((resolve, reject) => {
-        if (signal?.aborted) {
-            return reject(new DOMException("Aborted", "AbortError"));
+    const response = await fetch(link,
+        {
+            method: "GET",
+            headers: {
+                "Content-Type": "application/json",
+            },
+            credentials: 'include'
         }
+    )
 
-        // return data after 2s
-        const timerId = setTimeout(() => {
-            resolve(mockCategories);
-        }, 2000);
-
-        // Set up abort handler to cancel timeout
-        if (signal) {
-            signal.addEventListener("abort", () => {
-                clearTimeout(timerId);
-                reject(new DOMException("Aborted", "AbortError"));
-            });
-        }
-    });
+    return response;
 
 }
 

@@ -10,9 +10,12 @@ export function useFetch(fetchFunction, initialValue) {
         async function fetchData() {
             setIsFetching(true);
             try {
-                const data = await fetchFunction();
+                const response = await fetchFunction();
+                const data = await response.json();
+
                 setFetchedData(data);
             } catch (error) {
+                console.error('Error fetching data:', error);
                 setError({ message: error.message || 'Failed to fetch data' });
             }
 
