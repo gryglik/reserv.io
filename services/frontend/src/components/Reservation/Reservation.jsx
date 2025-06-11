@@ -10,7 +10,7 @@ export default function Reservation({ reservationDetails }) {
 
     return (
         <CompactTile isLoading={isContentLoading} className={classes.reservation}>
-            <DateDisplay date={reservationDetails} />
+            <DateDisplay reservationDetails={reservationDetails} />
             <InformationPanel reservationDetails={reservationDetails} />
             <ButtonPanel reservationDetails={reservationDetails} />
         </CompactTile>
@@ -18,7 +18,7 @@ export default function Reservation({ reservationDetails }) {
 }
 
 function DateDisplay({ reservationDetails }) {
-    const date = reservationDetails.startDateTime;
+    const date = reservationDetails.date;
     const { t } = useTranslation("common");
 
     const dateObject = new Date(date);
