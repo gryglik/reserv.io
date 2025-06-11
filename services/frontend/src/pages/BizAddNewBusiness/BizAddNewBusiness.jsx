@@ -9,7 +9,6 @@ import {
 
 export default function BizAddNewBusiness() {
   const navigate = useNavigate();
-  const ownerId = 3;
 
   const [formData, setFormData] = useState({
     name: "",
@@ -42,7 +41,7 @@ export default function BizAddNewBusiness() {
       if (!createResponse.ok) {
         throw new Error("Błąd podczas tworzenia salonu");
       }
-      const salons = await fetchOwnerSalons(ownerId);
+      const salons = await fetchOwnerSalons();
       const createdSalon = salons.find(
         (s) =>
           s.name === formData.name

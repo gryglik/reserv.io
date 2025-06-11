@@ -6,8 +6,7 @@ import classes from "./BizBusiness.module.css";
 
 export default function BizBusiness() {
     const { businessId } = useParams();
-    const ownerId = 3;
-    const fetchSalons = useCallback(() => fetchOwnerSalons(ownerId), [ownerId]);
+    const fetchSalons = useCallback(() => fetchOwnerSalons(), []);
     const [isFetching, error, salons] = useFetch(fetchSalons, []);
 
     const salon = salons.find((salon) => salon.id.toString() === businessId);

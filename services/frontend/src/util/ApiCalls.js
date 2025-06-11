@@ -286,8 +286,8 @@ export async function sendBookingRequest(personnelId, businessId, serviceId, dat
 
 }
 
-export async function fetchOwnerSalons(ownerId) {
-    const link = `${API_BASE_URL}/salon/owner?owner_id=${ownerId}`;
+export async function fetchOwnerSalons() {
+    const link = `${API_BASE_URL}/salon/owner`;
 
     const response = await fetch(link, {
         method: "GET",
