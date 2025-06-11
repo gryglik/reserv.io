@@ -33,6 +33,9 @@ def login(choice):
     if choice != get_user_role(user):
         return f"This user account is not a {choice}", 401
 
+    if choice != get_user_role(user):
+        return f"This user account is not a {choice}", 401
+
     if check_password_hash(user.user_credentials.hashed_password, password):
         session.permanent = True
         session["user_id"] = user.id
