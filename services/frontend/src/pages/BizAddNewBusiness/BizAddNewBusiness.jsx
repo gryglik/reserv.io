@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { NavLink } from "react-router-dom";
 import classes from "./BizAddNewBusiness.module.css";
-
+import { sendCreateSalon } from "../../util/ApiCalls";
 export default function BizAddNewBusiness() {
   const [formData, setFormData] = useState({
     name: "",
@@ -21,9 +21,11 @@ export default function BizAddNewBusiness() {
     }));
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    console.log("Mock send:", formData);
+    console.log(typeof formData.type, formData.type);
+    const response = await sendCreateSalon(formData);
+    navigate("/biz/mybusinesses");
   };
 
   return (

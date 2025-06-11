@@ -7,7 +7,7 @@ import { NavLink } from "react-router-dom";
 
 export default function BizMyBusinesses() {
   const [filter, setFilter] = useState("");
-  const ownerId = 1;
+  const ownerId = 3;
 
   const fetchSalons = useCallback(() => fetchOwnerSalons(ownerId), [ownerId]);
 
