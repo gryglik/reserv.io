@@ -9,9 +9,9 @@ bp = Blueprint("timeslot", __name__, url_prefix="/timeslot")
 
 
 # URL
-# /timeslot?salon_id=1&service_id=2&start_date=2025-06-01&end_date=2025-06-30
-@bp.route("", methods=["GET"])
-def get_free_timeslots_for_service():
+# /timeslot/free/for-salon-and-service?salon_id=1&service_id=2&start_date=2025-06-01&end_date=2025-06-30
+@bp.route("/free/for-salon-and-service", methods=["GET"])
+def get_free_timeslots_for_salon_and_service():
     """
     Get available timeslots for specialists in a salon for a specific service within a date range.
     """
@@ -22,6 +22,9 @@ def get_free_timeslots_for_service():
 
     start_date = datetime.strptime(start_date_str, "%Y-%m-%d")
     end_date = datetime.strptime(end_date_str, "%Y-%m-%d")
+    if start_date > end_date:
+        return {"error": "Start date cannot be after end date"}, 400
+    date_range = ((start_date + timedelta(days=i)).date().isoformat() for i in range((end_date - start_date).days + 1))
 
     staff = (
         db.session.query(Specialist)
@@ -30,27 +33,29 @@ def get_free_timeslots_for_service():
         .all()
     )
     if not staff:
-        return "No specialists found for this salon or service", 404
+        return {"error": "No specialists found for this salon or service"}, 404
 
     availability = []
-    for date in (start_date + timedelta(days=i) for i in range((end_date - start_date).days + 1)):
-        availability_for_date = {"date": date.date().isoformat(), "slots": []}
+    for date in date_range:
+        availability_for_date = {"date": date, "slots": []}
         for s in staff:
-            booked_timeslots = (
-                db.session.query(Appointment.timeslot_id)
-                .filter(
-                    Appointment.specialist_id == s.id,
-                    Appointment.status != "cancelled",
+            booked_timeslot_ids = [
+                row[0]
+                for row in (
+                    db.session.query(Appointment.timeslot_id)
+                    .filter(Appointment.specialist_id == s.id, Appointment.status != "cancelled", Appointment.date == date)
+                    .all()
                 )
-                .all()
-            )
-            specialist_timeslots = (
+            ]
+            open_timeslots = (
                 db.session.query(Timeslot)
                 .join(Availability, Timeslot.id == Availability.timeslot_id)
-                .filter(Availability.specialist_id == s.id)
+                .filter(
+                    Availability.specialist_id == s.id,
+                    Timeslot.id.notin_(booked_timeslot_ids),
+                )
             )
 
-            open_timeslots = specialist_timeslots.filter(Timeslot.id.notin_(booked_timeslots))
             slots = []
             for timeslot in open_timeslots:
                 slots.append({"start_hour": timeslot.start_hourtime, "end_hour": timeslot.end_hourtime})
@@ -58,7 +63,6 @@ def get_free_timeslots_for_service():
                 availability_for_date["slots"].append(
                     {
                         "specialist_id": s.id,
-                        "timeslot_id": timeslot.id,
                         "start_hour": timeslot.start_hourtime,
                         "end_hour": timeslot.end_hourtime,
                     }
@@ -66,31 +70,36 @@ def get_free_timeslots_for_service():
 
         availability.append(availability_for_date)
 
-    return availability
+    return availability, 200
 
 
 # URL
-# /timeslot?specialist_id=1&start_date=2025-01-01&end_date=2025-01-01
-@bp.route("", methods=["GET"])
+# /timeslot/free/for-specialist?specialist_id=1&start_date=2025-01-01&end_date=2025-01-01
+@bp.route("/free/for-specialist", methods=["GET"])
 def get_free_timeslots_for_specialist():
     """
     Get available timeslots for a specific specialist within a date range.
     """
     specialist_id = request.args.get("specialist_id", type=int)
-    start_date = request.args.get("start_date")
-    end_date = request.args.get("end_date")
+    start_date_str = request.args.get("start_date")
+    end_date_str = request.args.get("end_date")
 
-    booked_timeslots = (
+    start_date = datetime.strptime(start_date_str, "%Y-%m-%d")
+    end_date = datetime.strptime(end_date_str, "%Y-%m-%d")
+    if start_date > end_date:
+        return {"error": "Start date cannot be after end date"}, 400
+    date_range = ((start_date + timedelta(days=i)).date().isoformat() for i in range((end_date - start_date).days + 1))
+
+    booked_timeslots_ids = (row[0] for row in [
         db.session.query(Appointment.timeslot_id)
         .filter(
             Appointment.specialist_id == specialist_id,
             Appointment.status != "cancelled",
+            Appointment.date.in_(date_range)
         )
         .all()
-    )
+    ])
 
-    start_date = datetime.strptime(start_date, "%Y-%m-%d")
-    end_date = datetime.strptime(end_date, "%Y-%m-%d")
     specialist_timeslots = (
         db.session.query(Timeslot)
         .join(Availability, Timeslot.id == Availability.timeslot_id)
@@ -98,19 +107,17 @@ def get_free_timeslots_for_specialist():
     )
 
     availability = []
-    for date in (start_date + timedelta(days=i) for i in range((end_date - start_date).days + 1)):
+    for date in date_range:
         open_timeslots = specialist_timeslots.filter(Timeslot.id.notin_(booked_timeslots))
         slots = []
         for timeslot in open_timeslots:
-            slots.append(
-                {"timeslot_id": timeslot.id, "start_hour": timeslot.start_hourtime, "end_hour": timeslot.end_hourtime}
-            )
+            slots.append({"start_hour": timeslot.start_hourtime, "end_hour": timeslot.end_hourtime})
 
         availability.append(
             {
-                "date": date.date().isoformat(),
+                "date": date,
                 "slots": slots,
             }
         )
 
-    return availability
+    return availability, 200
