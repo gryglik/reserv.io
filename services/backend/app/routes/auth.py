@@ -66,7 +66,7 @@ def register(choice):
         ).one_or_none()
         is not None
     ):
-        return "User with this email or phone already exists", 400
+        return "User with this email or phone already exists", 409
 
     user = User(
         id=None,
