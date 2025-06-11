@@ -38,7 +38,7 @@ def test_get_appointment_for_user(app, client):  # noqa: F811
     with app.app_context():
         client_id = db.session.query(Client.id).filter(Client.user_id == 3).first()[0]
         appointments = db.session.query(Appointment).filter(Appointment.client_id == client_id).all()
-        assert {"appointments": [a.json() for a in appointments]} == response.get_json()
+        assert [a.json() for a in appointments] == response.get_json()
         assert response.status_code == 200
 
 
@@ -51,7 +51,7 @@ def test_get_appointment_for_specialist(app, client):  # noqa: F811
     with app.app_context():
         specialist_id = db.session.query(Specialist.id).filter(Specialist.user_id == 2).first()[0]
         appointments = db.session.query(Appointment).filter(Appointment.specialist_id == specialist_id).all()
-        assert {"appointments": [a.json() for a in appointments]} == response.get_json()
+        assert [a.json() for a in appointments] == response.get_json()
         assert response.status_code == 200
 
 
