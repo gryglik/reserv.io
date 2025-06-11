@@ -14,6 +14,16 @@
     box-sizing: border-box;
 }
 
+.inputWithLabel input:valid {
+    border-color: #4CAF50;
+    background-color: rgba(76, 175, 80, 0.05);
+}
+
+.inputWithLabel input:invalid:not(:placeholder-shown) {
+    border-color: #f44336;
+    background-color: rgba(244, 67, 54, 0.05);
+}
+
 .switchMode {
     padding: var(--padding);
     box-sizing: border-box;
@@ -62,4 +72,11 @@
 
 .authenticationForm label {
     color: var(--lighter-text-color);
+}
+
+.alignInOneRowContainer {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    gap: 10px;
 }
