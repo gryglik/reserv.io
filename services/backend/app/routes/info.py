@@ -5,8 +5,6 @@ from ..models.service_type import ServiceType
 from ..models.salon import Salon
 from ..serializers.salon_seralizer import SalonSerializer
 import json
-import base64
-import traceback
 
 from ..db import db
 from ..storage import get_object, storage, upload_object, allowed_file
@@ -100,44 +98,28 @@ def get_file(bucket, filename):
         image_data = get_object(storage, bucket, filename)
 
         return Response(image_data, mimetype="image/jpeg")
-    except Exception as e:
+    except Exception as _:
         return "This image doesnt exist", 404
 
 
-@bp.route("/upload", methods=["GET", "POST"])
+@bp.route("/upload", methods=["POST"])
 def upload_file():
-    if request.method == "POST":
-        # check if the post request has the file part
-        if "file" not in request.files:
-            return redirect(request.url)
-        file = request.files["file"]
-        # If the user does not select a file, the browser submits an
-        # empty file without a filename.
-        if file.filename == "":
-            return redirect(request.url)
-        if file and allowed_file(file.filename):
-            filename = secure_filename(file.filename)
-            size = os.fstat(file.fileno()).st_size
-            upload_object(storage, "images", filename, file, size)
-            return redirect(request.url)
+    if "file" not in request.files:
+        return jsonify({"error": "No file part in request"}), 400
 
-    return """
-        <!DOCTYPE html>
-        <html lang="en">
-        <head>
-          <meta charset="UTF-8">
-          <meta name="viewport" content="width=device-width, initial-scale=1.0">
-          <title>UPLOAD</title>
-        </head>
-        <body>
-          <h1>Upload File</h1>
-          <form method=post enctype=multipart/form-data>
-            <input type=file name=file>
-            <input type=submit value=Upload>
-          </form>
-        </body>
-        </html>
-        """
+    file = request.files["file"]
+
+    if file.filename == "":
+        return jsonify({"error": "No selected file"}), 400
+
+    if file and allowed_file(file.filename):
+        filename = secure_filename(file.filename)
+        size = os.fstat(file.fileno()).st_size
+        upload_object(storage, "images", filename, file, size)
+
+        return jsonify({"message": "File uploaded successfully", "filename": filename}), 200
+
+    return jsonify({"error": "Invalid file type"}), 400
 
 
 
