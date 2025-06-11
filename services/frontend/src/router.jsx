@@ -86,7 +86,12 @@ async function isUserLoggedIn(userClass, request) {
                 // If the user type does not match, redirect to auth page
                 const url = new URL(request.url);
                 const returnTo = url.pathname + url.search;
-                return redirect('/auth', { state: { returnTo } });
+                if (userClass === "client") {
+                    return redirect('/auth', { state: { returnTo } });
+                }
+                else if (userClass === "owner") {
+                    return redirect('/auth/business', { state: { returnTo } });
+                }
             }
             return null;
         } catch (error) {
