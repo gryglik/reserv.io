@@ -2,6 +2,7 @@ import pytest  # noqa: F401
 from .app_test import client, app  # noqa: F401
 from backend.app.models import Appointment, Client, Specialist
 from backend.app.db import db
+from datetime import datetime, date
 
 
 def test_appointment_insert(app):  # noqa: F811
@@ -53,6 +54,17 @@ def test_get_appointment_for_user(app, client):  # noqa: F811
             }
             for a in appointments
         ] == response.get_json()
+
+
+def test_get_past_appointment_for_user(app, client):  # noqa: F811
+    with client.session_transaction() as session:
+        session["user_id"] = 3
+
+    response = client.get("/appointment/for-logged-in-user")
+
+    assert response.status_code == 200
+    for a in response.get_json():
+        assert a["date"] < date.today().isoformat()
 
 
 def test_get_appointment_for_specialist(app, client):  # noqa: F811
