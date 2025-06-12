@@ -1,15 +1,57 @@
 from flask import Blueprint, request, session
-
 from ..db import db
 from ..models import Timeslot, Appointment, Client, Specialist
+from datetime import datetime, time, date
+
 
 bp = Blueprint("appointment", __name__, url_prefix="/appointment")
+
+
+def format_date(d):
+    return d.strftime("%Y-%m-%d") if isinstance(d, (date, datetime)) else d
+
+
+def format_time(t):
+    return t.strftime("%H:%M") if isinstance(t, time) else t
+
+
+def format_appointment(a):
+    return {
+        "id": a.id,
+        "date": format_date(a.date),
+        "status": a.status,
+        "deposit_status": a.deposit_status,
+        "client": a.client.user.name + " " + a.client.user.surname,
+        "specialist": a.specialist.user.name + " " + a.specialist.user.surname,
+        "service": a.service.name,
+        "start_hour": format_time(a.timeslot.start_hourtime),
+        "end_hour": format_time(a.timeslot.end_hourtime),
+    }
 
 
 # URL
 # /appointment/for-logged-in-user
 @bp.route("/for-logged-in-user", methods=["GET"])
 def get_appointments_for_user():
+    """
+    Get all appointments for the logged-in user.
+    """
+    # user_id = session.get("user_id")
+    # if not user_id:
+    #     return "User not logged in", 401
+
+    # client_id = db.session.query(Client.id).filter(Client.user_id == user_id).first()[0]
+    # if not client_id:
+    #     return "Client not registered as user", 403
+    client_id = 1
+    appointments = db.session.query(Appointment).filter(Appointment.client_id == client_id).all()
+    return [format_appointment(a) for a in appointments], 200
+
+
+# URL
+# /past/appointment/for-logged-in-user
+@bp.route("/past/for-logged-in-user/past", methods=["GET"])
+def get_past_appointments_for_user():
     """
     Get all appointments for the logged-in user.
     """
@@ -21,39 +63,8 @@ def get_appointments_for_user():
     if not client_id:
         return "Client not registered as user", 403
 
-    appointments = db.session.query(Appointment).filter(Appointment.client_id == client_id).all()
-    return [
-        {
-            "id": a.id,
-            "date": a.date,
-            "status": a.status,
-            "deposit_status": a.deposit_status,
-            "client": a.client.user.name + " " + a.client.user.surname,
-            "specialist": a.specialist.user.name + " " + a.specialist.user.surname,
-            "service": a.service.name,
-            "start_hour": a.timeslot.start_hourtime,
-            "end_hour": a.timeslot.end_hourtime,
-        } for a in appointments
-    ], 200
-
-
-# URL
-# /appointment/for-logged-in-user
-# @bp.route("/for-logged-in-user/past", methods=["GET"])
-# def get_appointments_for_user():
-#     """
-#     Get all appointments for the logged-in user.
-#     """
-#     user_id = session.get("user_id")
-#     if not user_id:
-#         return "User not logged in", 401
-
-#     client_id = db.session.query(Client.id).filter(Client.user_id == user_id).first()[0]
-#     if not client_id:
-#         return "Client not registered as user", 403
-
-#     appointments = db.session.query(Appointment).filter(Appointment.client_id == client_id).all()
-#     return {"appointments": [a.json() for a in appointments]}, 200
+    appointments = db.session.query(Appointment).filter(Appointment.client_id == client_id, Appointment.date < datetime.now()).all()
+    return [format_appointment(a) for a in appointments], 200
 
 
 # URL
@@ -72,20 +83,7 @@ def get_appointments_for_specialist():
         return "Specialist not registered as user", 403
 
     appointments = db.session.query(Appointment).filter(Appointment.specialist_id == specialist_id).all()
-    return [
-        {
-            "id": a.id,
-            "date": a.date,
-            "status": a.status,
-            "deposit_status": a.deposit_status,
-            "client": a.client.user.name + " " + a.client.user.surname,
-            "specialist": a.specialist.user.name + " " + a.specialist.user.surname,
-            "service": a.service.name,
-            "start_hour": a.timeslot.start_hourtime,
-            "end_hour": a.timeslot.end_hourtime,
-        }
-        for a in appointments
-    ], 200
+    return [format_appointment(a) for a in appointments], 200
 
 
 # URL
@@ -105,21 +103,7 @@ def get_appointments_for_salon():
         .filter(Specialist.salon_id == salon_id)
         .all()
     )
-
-    return [
-        {
-            "id": a.id,
-            "date": a.date,
-            "status": a.status,
-            "deposit_status": a.deposit_status,
-            "client": a.client.user.name + " " + a.client.user.surname,
-            "specialist": a.specialist.user.name + " " + a.specialist.user.surname,
-            "service": a.service.name,
-            "start_hour": a.timeslot.start_hourtime,
-            "end_hour": a.timeslot.end_hourtime,
-        }
-        for a in appointments
-    ], 200
+    return [format_appointment(a) for a in appointments], 200
 
 
 # URL

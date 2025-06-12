@@ -49,7 +49,7 @@ def test_get_appointment_for_user(app, client):  # noqa: F811
                 "specialist": a.specialist.user.name + " " + a.specialist.user.surname,
                 "service": a.service.name,
                 "start_hour": a.timeslot.start_hourtime,
-                "end_hour": a.timeslot.end_hourtime,
+                "end_hour": a.timeslot.end_hourtime
             }
             for a in appointments
         ] == response.get_json()
@@ -75,7 +75,7 @@ def test_get_appointment_for_specialist(app, client):  # noqa: F811
                 "specialist": a.specialist.user.name + " " + a.specialist.user.surname,
                 "service": a.service.name,
                 "start_hour": a.timeslot.start_hourtime,
-                "end_hour": a.timeslot.end_hourtime,
+                "end_hour": a.timeslot.end_hourtime
             }
             for a in appointments
         ] == response.get_json()
