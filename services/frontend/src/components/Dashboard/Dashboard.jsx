@@ -2,7 +2,7 @@ import classes from "./Dashboard.module.css"
 import TabViewBase from "../TabViewBase/TabViewBase";
 import Reservation from "../Reservation/Reservation";
 import Review from "../Rewiev/Review";
-import { fetchUpcomingReservations } from "../../util/ApiCalls";
+import { fetchUpcomingReservations, sendCancelReservationRequest } from "../../util/ApiCalls";
 import { useFetch } from "../../hooks/useFetch";
 
 export default function Dashboard({ className }) {
@@ -61,12 +61,26 @@ const MOCK_RESERVATIONS = [{
     location: 'Warszawa, ul. Plac Politechniki 1',
 }];
 
+
+
 function ReservationsTab({ upcomingReservations }) {
+
+    async function handleReservationCancel(id) {
+        await sendCancelReservationRequest(id);
+        window.location.reload();
+
+    }
+
+
     return <div className={`${classes.tab} ${classes.reservationsTab}`}>
         <h1>Upcomming Reservations</h1>
         <div className={classes.reservationsList}>
             {upcomingReservations.map((reservation, index) => (
-                <Reservation reservationDetails={reservation} key={reservation?.reservationId || index} />
+                <Reservation
+                    reservationDetails={reservation}
+                    key={reservation?.id || index}
+                    onReservationCancel={() => handleReservationCancel(reservation.id)}
+                />
             ))}
         </div>
         <h1>Past Reservations</h1>

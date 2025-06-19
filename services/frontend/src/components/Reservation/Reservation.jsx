@@ -1,18 +1,28 @@
 import classes from './Reservation.module.css';
 import { useTranslation } from "react-i18next";
 import CompactTile from '../CompactTile/CompactTile';
+import { useState } from 'react';
 
-export default function Reservation({ reservationDetails }) {
-    const isContentLoading = !reservationDetails;
+
+export default function Reservation({ reservationDetails, onReservationCancel }) {
+    const [isCanceling, setIsCanceling] = useState(false);
+
+    const isContentLoading = !reservationDetails || isCanceling;
     if (isContentLoading) {
         return <CompactTile isLoading={isContentLoading} className={classes.reservation} />;
+    }
+
+    async function handleCancelButtonClick() {
+        setIsCanceling(true);
+        await onReservationCancel();
+        setIsCanceling(false);
     }
 
     return (
         <CompactTile isLoading={isContentLoading} className={classes.reservation}>
             <DateDisplay reservationDetails={reservationDetails} />
             <InformationPanel reservationDetails={reservationDetails} />
-            <ButtonPanel reservationDetails={reservationDetails} />
+            <ButtonPanel reservationDetails={reservationDetails} onReservationCancel={handleCancelButtonClick} />
         </CompactTile>
     );
 }
@@ -42,9 +52,15 @@ function InformationPanel({ reservationDetails }) {
         </div>);
 }
 
-function ButtonPanel({ reservationDetails }) {
+
+function ButtonPanel({ reservationDetails, onReservationCancel }) {
     return <div className={classes.buttonPanel}>
-        <button>Cancel</button>
+        <button onClick={() => {
+            const userConfirmed = window.confirm("Are you sure you want to cancel?");
+            if (userConfirmed) {
+                onReservationCancel(reservationDetails.id);
+            }
+        }}>Cancel</button>
         <button>Reschedule</button>
         <button>Contact</button>
     </div>;

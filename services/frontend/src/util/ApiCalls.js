@@ -256,3 +256,17 @@ export async function fetchUpcomingReservations() {
 
     return response;
 }
+
+export async function sendCancelReservationRequest(reservationId) {
+    const link = API_BASE_URL + `/appointment/cancel?appointment_id=${reservationId}`;
+
+    const response = await fetch(link, {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json",
+        },
+        credentials: 'include', // Add this to send and receive cookies
+    });
+
+    return response;
+}
