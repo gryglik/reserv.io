@@ -2,6 +2,7 @@
     padding: var(--padding);
     background-color: var(--second-color);
     border-radius: var(--border-radius);
+    box-shadow: var(--default-shadow);
 }
 
 .input {

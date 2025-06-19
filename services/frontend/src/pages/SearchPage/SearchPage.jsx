@@ -9,7 +9,7 @@ export default function SearchPage() {
 
     return (
         <div className={classes.searchPage}>
-            <SearchBar />
+            <SearchBar className={classes.searchBar} />
             <div className={classes.filtersAndMainPanel}>
                 {!isNarrow && <Filters className={classes.filters} />}
                 <div className={classes.mainPanel}>

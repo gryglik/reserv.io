@@ -8,6 +8,15 @@
     flex-grow: 1;
 }
 
+.searchBar {
+    max-width: 600px;
+    margin: 40px auto;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: var(--hover-shadow);
+}
+
 .searchResults {
     display: flex;
     gap: 20px;
