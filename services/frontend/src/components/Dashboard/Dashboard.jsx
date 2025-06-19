@@ -64,20 +64,14 @@ const MOCK_RESERVATIONS = [{
     location: 'Warszawa, ul. Plac Politechniki 1',
 }];
 
-
-
 function ReservationsTab({ upcomingReservations, pastReservations }) {
 
     return <div className={`${classes.tab} ${classes.reservationsTab}`}>
         <h1>Upcomming Reservations</h1>
-        <div className={classes.list}>
-            <Reservations reservations={upcomingReservations} />
-        </div>
+        <Reservations reservations={upcomingReservations} />
 
         <h1>Past Reservations</h1>
-        <div className={classes.list}>
-            <Reservations reservations={pastReservations} />
-        </div>
+        <Reservations reservations={pastReservations} />
 
     </div>
 }
@@ -86,11 +80,10 @@ function Reservations({ reservations }) {
     async function handleReservationCancel(id) {
         await sendCancelReservationRequest(id);
         window.location.reload();
-
     }
 
     return (
-        <div className={classes.reservationsList}>
+        <div className={classes.list}>
             {reservations.map((reservation, index) => (
                 <Reservation
                     reservationDetails={reservation}

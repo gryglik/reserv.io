@@ -1,7 +1,8 @@
 .tabView {
     display: flex;
     flex-direction: row;
-    width: 100%;
+    padding: var(--padding);
+    /* box-sizing: inherit; */
 }
 
 .tabs {
@@ -21,6 +22,7 @@
 
 .tabsContent {
     width: 100%;
+    padding: var(--padding);
 }
 
 .userProfile {
