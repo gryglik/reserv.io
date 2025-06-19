@@ -3,6 +3,7 @@ from werkzeug.utils import secure_filename
 import uuid
 import os
 
+
 storage = Minio("storage:9000", "minioadmin", "minioadmin", secure=False)
 ALLOWED_EXTENSIONS = {"png", "jpg", "jpeg"}
 
