@@ -235,6 +235,62 @@ http://localhost:8000/salon/owner
 ]
 ```
 
+### 🔹 GET `/salon/top/<count>`
+<a id="get-top-salons"></a>
+http://localhost:8000/salon/top/<count>
+
+**Opis:** Zwraca listę najlepszych salonów. Minimalnie 1 maksymalnie 5. Zwraca błąd *404* jeśli nie ma wystarczającej liczby najlepszych salonów.
+
+**Przykładowa odpowiedź (200):**
+```json
+[
+    {
+        "id": 1,
+        "image_paths": [
+            "http://127.0.0.1:5000/info/images/fryzjer.jpg"
+        ],
+        "name": "Wolę kręcone",
+        "phone": "+48 223 456 789",
+        "type": "fryzjer",
+        "address": "Leśna 56B 00-003 Warszawa",
+        "services": [
+            {
+                "id": 1,
+                "name": "Damskie włosy długie: strzyżenie",
+                "description": "Mycie włosów i strzyżenie",
+                "cost": 150,
+                "time": "1h"
+            },
+        ...
+        ],
+        "personel": [
+            {
+                "id": 1,
+                "name": "Anna",
+                "surname": "Nowak",
+                "offers": [
+                    {
+                        "service_id": 1
+                    }
+                ]
+            },
+           ...
+        ]
+    }
+]
+```
+
+### 400 Wrong count
+
+Jeśli mniej niż 1 salon lub więcej niż 5.
+
+
+### 404 Not Found
+
+Jeśli nie znaleziono salonów.
+
+
+
 ### 🏗 POST `/salon/create`
 <a id="post-create-salon"></a>
 
