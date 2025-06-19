@@ -57,6 +57,7 @@ Domyślnie: `False`
 
  - [Appointments](#appointments)
    - [GET /appointment/for-logged-in-user](#get-appointment-user)
+   - [GET /appointment/past/for-logged-in-user](#get-appointment-past-user)
    - [GET /appointment/for-logged-in-specialist](#get-appointment-specialist)
    - [GET /appointment/for-salon?salon_id=<id>](#get-appointment-salon)
    - [POST /appointment/make](#post-appointment-make)
@@ -327,17 +328,45 @@ Query Parameters:
 
 **Przykładowa odpowiedź (200):**
 ```json
-{
+[
   {
+    "client": "Ewa Zielińska",
+    "date": "2025-01-01",
+    "deposit_status": "paid",
+    "end_hour": "08:30",
     "id": 1,
-    "date": "2000-01-01",
-    "status": "confirmed",
-    "specialist": "Jan Kowalski",
-    "service": "Golenie",
-    "start_hour": "8:00",
-    "end_hour": "9:00"
+    "service": "Damskie włosy długie: strzyżenie",
+    "specialist": "Anna Nowak",
+    "start_hour": "08:00",
+    "status": "confirmed"
   }
-}
+]
+```
+
+---
+
+### 🔹 GET `/appointment/past/for-logged-in-user`
+<a id="get-appointment-user"></a>
+**Opis:** Zwraca wszystkie wizyty dla zalogowanego użytkownika (klienta) z przeszłości.
+
+**Przykład:**  
+`GET http://localhost:8000/appointment/past//for-logged-in-user`
+
+**Przykładowa odpowiedź (200):**
+```json
+[
+  {
+    "client": "Ewa Zielińska",
+    "date": "2025-01-01",
+    "deposit_status": "paid",
+    "end_hour": "08:30",
+    "id": 1,
+    "service": "Damskie włosy długie: strzyżenie",
+    "specialist": "Anna Nowak",
+    "start_hour": "08:00",
+    "status": "confirmed"
+  }
+]
 ```
 
 ---
@@ -351,19 +380,19 @@ Query Parameters:
 
 **Przykładowa odpowiedź (200):**
 ```json
-{
+[
   {
-    "id": 1,
-    "date": "2000-01-01",
-    "status": "confirmed",
+    "client": "Ewa Zielińska",
+    "date": "2025-01-01",
     "deposit_status": "paid",
-    "client": "Jan Kowaslki",
-    "specialist": "Ewa Kowalska",
-    "service": "Golenie",
-    "start_hour": "8:00",
-    "end_hour": "9:00"
+    "end_hour": "08:30",
+    "id": 1,
+    "service": "Damskie włosy długie: strzyżenie",
+    "specialist": "Anna Nowak",
+    "start_hour": "08:00",
+    "status": "confirmed"
   }
-}
+]
 ```
 
 ---
@@ -377,19 +406,19 @@ Query Parameters:
 
 **Przykładowa odpowiedź (200):**
 ```json
-{
+[
   {
-    "id": 1,
-    "date": "2000-01-01",
-    "status": "confirmed",
+    "client": "Ewa Zielińska",
+    "date": "2025-01-01",
     "deposit_status": "paid",
-    "client": "Jan Kowaslki",
-    "specialist": "Ewa Kowalska",
-    "service": "Golenie",
-    "start_hour": "8:00",
-    "end_hour": "9:00"
+    "end_hour": "08:30",
+    "id": 1,
+    "service": "Damskie włosy długie: strzyżenie",
+    "specialist": "Anna Nowak",
+    "start_hour": "08:00",
+    "status": "confirmed"
   }
-}
+]
 ```
 
 ---
