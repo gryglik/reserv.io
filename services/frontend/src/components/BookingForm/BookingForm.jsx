@@ -151,7 +151,7 @@ export default function BookingForm({ businessId, serviceId, personnelId }) {
 
 function ConfirmationSection({ onConfirm }) {
     return <div className={classes.confirmationSection}>
-        <h1>confirm everything here</h1>
+        <h1>Confirm everything here</h1>
         <button className={'primary'} onClick={onConfirm}>Confirm</button>
     </div>;
 
