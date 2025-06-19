@@ -8,7 +8,9 @@ function Service({ serviceData, bookBaseURL }) {
             <span>{serviceData.title}</span>
             <span>{serviceData.duration}</span>
             <span>{serviceData.price} {serviceData.currency}</span>
-            <Link className={classes.bookLink} to={bookBaseURL + `?service=${serviceData.id}`}>Book</Link>
+            <button className='primary'>
+                <Link className={classes.bookLink} to={bookBaseURL + `?service=${serviceData.id}`}>Book</Link>
+            </button>
         </div>
     );
 }

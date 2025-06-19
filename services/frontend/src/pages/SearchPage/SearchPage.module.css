@@ -1,11 +1,5 @@
 .mainPanel {
-    text-align: right;
     width: 100%;
-}
-
-.mainPanel * {
-    text-align: left;
-    flex-grow: 1;
 }
 
 .searchBar {
@@ -19,7 +13,7 @@
 
 .searchResults {
     display: flex;
-    gap: 20px;
+    gap: var(--xl-gap);
     flex-direction: column;
     align-items: center;
 }

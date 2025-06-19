@@ -3,9 +3,9 @@
     --text-color: rgb(48, 48, 48);
     --lighter-text-color: #777777;
 
-    --first-layer-color: #C4C4C4;
-    --second-layer-color: #E2E5E6;
-    --third-layer-color: #F8FAFC;
+    --first-layer-color: #f1f1f1;
+    /* --second-layer-color: #E2E5E6;
+    --third-layer-color: #F8FAFC; */
 
     --default-shadow: 0px 5px 5px #C4C4C4;
     --hover-shadow: 0px 5px 10px var(--third-color);
@@ -45,6 +45,7 @@
 
     --xs-gap: 10px;
     --gap: 20px;
+    --xl-gap: 40px;
 }
 
 body {
@@ -82,7 +83,13 @@ button {
 
     box-shadow: var(--default-shadow);
 
+    text-align: center;
+
     cursor: pointer;
+}
+
+button.active {
+    box-shadow: var(--hover-shadow);
 }
 
 button.primary {
@@ -95,10 +102,6 @@ button:hover {
 
 button:hover.primary {
     background-color: var(--first-color-hover);
-}
-
-button:hover.dark {
-    background-color: var(--dark-button-background-hover);
 }
 
 input
