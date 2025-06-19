@@ -10,6 +10,22 @@ INSERT INTO images DEFAULT VALUES RETURNING id;
 INSERT INTO images DEFAULT VALUES RETURNING id; 
 INSERT INTO images DEFAULT VALUES RETURNING id; 
 INSERT INTO images DEFAULT VALUES RETURNING id; 
+-- Image group for salons
+INSERT INTO images DEFAULT VALUES RETURNING id; 
+INSERT INTO images DEFAULT VALUES RETURNING id; 
+INSERT INTO images DEFAULT VALUES RETURNING id; 
+INSERT INTO images DEFAULT VALUES RETURNING id; 
+INSERT INTO images DEFAULT VALUES RETURNING id; 
+INSERT INTO images DEFAULT VALUES RETURNING id; 
+INSERT INTO images DEFAULT VALUES RETURNING id; 
+INSERT INTO images DEFAULT VALUES RETURNING id; 
+INSERT INTO images DEFAULT VALUES RETURNING id; 
+INSERT INTO images DEFAULT VALUES RETURNING id; 
+INSERT INTO images DEFAULT VALUES RETURNING id; 
+INSERT INTO images DEFAULT VALUES RETURNING id; 
+INSERT INTO images DEFAULT VALUES RETURNING id; 
+INSERT INTO images DEFAULT VALUES RETURNING id; 
+INSERT INTO images DEFAULT VALUES RETURNING id; 
 
 
 -- Actual images
@@ -20,7 +36,26 @@ INSERT INTO image (path, images_id) VALUES
     ('brwi-rzesy.jpg', 4),
     ('salon.jpg', 5),
     ('masaz.jpg', 6),
-    ('inne.jpg', 7);
+    ('inne.jpg', 7),
+-- Salon images
+    ('salon1.jpeg', 8),
+    ('salon2.jpeg', 9),
+    ('salon3.jpeg', 10),
+    ('salon4.jpeg', 11),
+    ('salon5.jpeg', 12),
+    ('salon5v2.jpeg', 12),
+    ('salon6.jpeg', 13),
+    ('salon6v2.jpeg', 13),
+    ('salon7.jpeg', 14),
+-- to be added
+    ('salon8.jpg', 15),
+    ('salon9.jpg', 16),
+    ('salon10.jpg', 17),
+    ('salon11.jpg', 18),
+    ('salon12.jpg', 19),
+    ('salon13.jpg', 20),
+    ('salon14.jpg', 21),
+    ('salon15.jpg', 22);
 
 
 -- Service types
@@ -51,11 +86,22 @@ INSERT INTO "user" (name, surname, phone, email, permissions_id) VALUES
     ('Tomasz',      'Kowalczyk', '+48 567 890 123', 'tomasz@email.com', 2), -- Owner 2's salon specialist
     ('Agnieszka', 'Kamińska', '+48 678 901 234', 'agnieszka@email.com', 2), -- Owner 2's salon specialist
     ('Michał', 'Lewandowski', '+48 789 012 345', 'michal@email.com', 2),    -- Owner 2's salon specialist
+    ('Marian', 'Kulczyk', '+48 762 678 625', 'marian_kulczyk@email.com', 1),-- Owner 3 has 5 salons
+    ('Tomasz', 'Kowalczyk', '+48 567 890 123', 'tomasz@email.com', 2),      -- Owner 3's salon specialist
+    ('Agnieszka', 'Kamińska', '+48 678 901 234', 'agnieszka@email.com', 2), -- Owner 3's salon specialist
+    ('Michał', 'Lewandowski', '+48 789 012 345', 'michal@email.com', 2),    -- Owner 3's salon specialist
+    ('Karolina', 'Nowak', '+48 123 456 789', 'karolina@email.com', 2),      -- Owner 3's salon specialist
+    ('Paweł', 'Wiśniewski', '+48 234 567 890', 'pawel@email.com', 2),       -- Owner 3's salon specialist
+    ('Ewa', 'Wójcik', '+48 345 678 901', 'ewa@email.com', 2),               -- Owner 3's salon specialist
+    ('Marcin', 'Krawczyk', '+48 456 789 012', 'marcin@email.com', 2),       -- Owner 3's salon specialist
+    ('Anna', 'Zielińska', '+48 567 890 234', 'anna@email.com', 2),          -- Owner 3's salon specialist
+    ('Patryk', 'Szymański', '+48 678 901 345', 'patryk@email.com', 2),      -- Owner 3's salon specialist
+    ('Joanna', 'Dąbrowska', '+48 789 012 456', 'joanna@email.com', 2),      -- Owner 3's salon specialist
     ('Ewa', 'Zielińska', '+48 890 123 456', 'ewa@email.com', 3),            -- Client 1
     ('Krzysztof', 'Szuman', '+48 901 234 567', 'krzysztof@email.com', 3);   -- Client 2
 
 
--- User credentials (all the same idk whats the unhasded version ask michal or zuzia XD)
+-- User credentials
 INSERT INTO user_credentials(user_id, hashed_password) VALUES 
     (1, 'scrypt:32768:8:1$16wml1novyyNs8WH$f24ffca86b7bfcab03de0fdfbd4887cb54b784f49bbcc9849f9db047ced4de10bd361a445a27b7819fa3acb03db524a3b2eb08ff547e1a3aaf5b6ca4b5511018'),
     (1, 'scrypt:32768:8:1$16wml1novyyNs8WH$f24ffca86b7bfcab03de0fdfbd4887cb54b784f49bbcc9849f9db047ced4de10bd361a445a27b7819fa3acb03db524a3b2eb08ff547e1a3aaf5b6ca4b5511018'), 
@@ -67,20 +113,41 @@ INSERT INTO user_credentials(user_id, hashed_password) VALUES
     (7, 'scrypt:32768:8:1$16wml1novyyNs8WH$f24ffca86b7bfcab03de0fdfbd4887cb54b784f49bbcc9849f9db047ced4de10bd361a445a27b7819fa3acb03db524a3b2eb08ff547e1a3aaf5b6ca4b5511018'), 
     (8, 'scrypt:32768:8:1$16wml1novyyNs8WH$f24ffca86b7bfcab03de0fdfbd4887cb54b784f49bbcc9849f9db047ced4de10bd361a445a27b7819fa3acb03db524a3b2eb08ff547e1a3aaf5b6ca4b5511018'), 
     (9, 'scrypt:32768:8:1$16wml1novyyNs8WH$f24ffca86b7bfcab03de0fdfbd4887cb54b784f49bbcc9849f9db047ced4de10bd361a445a27b7819fa3acb03db524a3b2eb08ff547e1a3aaf5b6ca4b5511018'), 
-    (10, 'scrypt:32768:8:1$16wml1novyyNs8WH$f24ffca86b7bfcab03de0fdfbd4887cb54b784f49bbcc9849f9db047ced4de10bd361a445a27b7819fa3acb03db524a3b2eb08ff547e1a3aaf5b6ca4b5511018');
+    (10, 'scrypt:32768:8:1$16wml1novyyNs8WH$f24ffca86b7bfcab03de0fdfbd4887cb54b784f49bbcc9849f9db047ced4de10bd361a445a27b7819fa3acb03db524a3b2eb08ff547e1a3aaf5b6ca4b5511018'),
+    (11, 'scrypt:32768:8:1$16wml1novyyNs8WH$f24ffca86b7bfcab03de0fdfbd4887cb54b784f49bbcc9849f9db047ced4de10bd361a445a27b7819fa3acb03db524a3b2eb08ff547e1a3aaf5b6ca4b5511018'),
+    (12, 'scrypt:32768:8:1$16wml1novyyNs8WH$f24ffca86b7bfcab03de0fdfbd4887cb54b784f49bbcc9849f9db047ced4de10bd361a445a27b7819fa3acb03db524a3b2eb08ff547e1a3aaf5b6ca4b5511018'), 
+    (13, 'scrypt:32768:8:1$16wml1novyyNs8WH$f24ffca86b7bfcab03de0fdfbd4887cb54b784f49bbcc9849f9db047ced4de10bd361a445a27b7819fa3acb03db524a3b2eb08ff547e1a3aaf5b6ca4b5511018'), 
+    (14, 'scrypt:32768:8:1$16wml1novyyNs8WH$f24ffca86b7bfcab03de0fdfbd4887cb54b784f49bbcc9849f9db047ced4de10bd361a445a27b7819fa3acb03db524a3b2eb08ff547e1a3aaf5b6ca4b5511018'), 
+    (15, 'scrypt:32768:8:1$16wml1novyyNs8WH$f24ffca86b7bfcab03de0fdfbd4887cb54b784f49bbcc9849f9db047ced4de10bd361a445a27b7819fa3acb03db524a3b2eb08ff547e1a3aaf5b6ca4b5511018'), 
+    (16, 'scrypt:32768:8:1$16wml1novyyNs8WH$f24ffca86b7bfcab03de0fdfbd4887cb54b784f49bbcc9849f9db047ced4de10bd361a445a27b7819fa3acb03db524a3b2eb08ff547e1a3aaf5b6ca4b5511018'), 
+    (17, 'scrypt:32768:8:1$16wml1novyyNs8WH$f24ffca86b7bfcab03de0fdfbd4887cb54b784f49bbcc9849f9db047ced4de10bd361a445a27b7819fa3acb03db524a3b2eb08ff547e1a3aaf5b6ca4b5511018'), 
+    (18, 'scrypt:32768:8:1$16wml1novyyNs8WH$f24ffca86b7bfcab03de0fdfbd4887cb54b784f49bbcc9849f9db047ced4de10bd361a445a27b7819fa3acb03db524a3b2eb08ff547e1a3aaf5b6ca4b5511018'), 
+    (19, 'scrypt:32768:8:1$16wml1novyyNs8WH$f24ffca86b7bfcab03de0fdfbd4887cb54b784f49bbcc9849f9db047ced4de10bd361a445a27b7819fa3acb03db524a3b2eb08ff547e1a3aaf5b6ca4b5511018'), 
+    (20, 'scrypt:32768:8:1$16wml1novyyNs8WH$f24ffca86b7bfcab03de0fdfbd4887cb54b784f49bbcc9849f9db047ced4de10bd361a445a27b7819fa3acb03db524a3b2eb08ff547e1a3aaf5b6ca4b5511018'),
+    (21, 'scrypt:32768:8:1$16wml1novyyNs8WH$f24ffca86b7bfcab03de0fdfbd4887cb54b784f49bbcc9849f9db047ced4de10bd361a445a27b7819fa3acb03db524a3b2eb08ff547e1a3aaf5b6ca4b5511018');
 
 
 -- Owners
-INSERT INTO "owner" (user_id) VALUES (1), (5);
+INSERT INTO "owner" (user_id) VALUES (1), (5), (9);
 
 
--- Addresses - 2 for the clients, 2 for the salons
+-- Addresses - 15 for the salons
 INSERT INTO "address" (street_name, street_number, postcode, city, country) VALUES
-    ('Kwiatowa', '12A', '00-001', 'Warszawa', 'Polska'), 
-    ('Słoneczna', '34', '00-002', 'Warszawa', 'Polska'),
-    ('Leśna', '56B', '00-003', 'Warszawa', 'Polska'),
-    ('Wiosenna', '78C', '00-004', 'Warszawa', 'Polska');
-
+    ('Kwiatowa', '12A', '00-001', 'Warszawa', 'Polska'),                    -- Śródmieście
+    ('Słoneczna', '34', '00-002', 'Warszawa', 'Polska'),                    -- Śródmieście
+    ('Jana Ksprowicza', ' 119/U7', '01-949', 'Warszawa', 'Polska'),         -- Bielany Mickey Nails 1
+    ('Ludwika Kondratowicza', '22/U2', '03-289', 'Warszawa', 'Polska'),     -- Białołęka Mickey Nails 2
+    ('Stanisława Szobera', '5A', '01-318', 'Warszawa', 'Polska'),           -- Bemowo Mickey Nails 3
+    ('Powstańcwó Śląskich', '45 U17', '01-355', 'Warszawa', 'Polska'),      -- Wola Mickey Nails 4
+    ('aleja Stanów Zjednoczonych', '72 U10', '04-0363', 'Warszawa', 'Polska'),-- Praga Mickey Nails 5
+    ('Wiślana', '8A', '01-456', 'Warszawa', 'Polska'),                      -- Żoliborz
+    ('Brzozowa', '10B', '02-789', 'Warszawa', 'Polska'),                    -- Ursynów
+    ('Cicha', '5', '03-890', 'Warszawa', 'Polska'),                         -- Targówek
+    ('Łąkowa', '11C', '04-321', 'Warszawa', 'Polska'),                      -- Rembertów
+    ('Spacerowa', '44', '01-987', 'Warszawa', 'Polska'),                    -- Bielany
+    ('Graniczna', '7', '02-111', 'Warszawa', 'Polska'),                     -- Włochy
+    ('Topolowa', '19A', '03-222', 'Warszawa', 'Polska'),                    -- Białołęka
+    ('Promienna', '30', '05-001', 'Warszawa', 'Polska');                    -- Wawer
 
 -- Clients
 INSERT INTO "client" (user_id, address_id) VALUES (9, 1), (10, 2);
@@ -88,8 +155,18 @@ INSERT INTO "client" (user_id, address_id) VALUES (9, 1), (10, 2);
 
 -- Salons
 INSERT INTO "salon" (name, type, description, phone, owner_id, address_id, images_id) VALUES
-    ('Wolę kręcone', 'fryzjer', 'Specjalizuję się w strzyżeniu oraz dbaniu o włosy kręcone', '+48 223 456 789', 1, 3, 1),
-    ('Boki krótko & Góra długo', 'barber', 'Można nam powierzyć swoje włosy i zarost', '+48 334 567 890', 2, 4, 2);
+    ('Wolę kręcone', 'fryzjer', 'Specjalizuję się w strzyżeniu oraz dbaniu o włosy kręcone', '+48 223 456 789', 1, 1, 8),
+    ('Boki krótko & Góra długo', 'barber', 'Można nam powierzyć swoje włosy i zarost', '+48 334 567 890', 2, 2, 9),
+    ('Mickey Nails Bielany', 'paznokcie', 'Mickey Nails to profesjonalny salon paznokci oferujący szeroki zakres usług manicure i pedicure, które podkreślą piękno Twoich dłoni i stóp.'
+    , '+48 334 567 890', 3, 3, 10),
+    ('Mickey Nails Targówek', 'paznokcie', 'Mickey Nails to profesjonalny salon paznokci oferujący szeroki zakres usług manicure i pedicure, które podkreślą piękno Twoich dłoni i stóp.'
+    , '+48 334 567 890', 3, 4, 11),
+    ('Mickey Nails Bemowo', 'paznokcie', 'Mickey Nails to profesjonalny salon paznokci oferujący szeroki zakres usług manicure i pedicure, które podkreślą piękno Twoich dłoni i stóp.'
+    , '+48 334 567 890', 3, 5, 12),
+    ('Mickey Nails Wola', 'paznokcie', 'Mickey Nails to profesjonalny salon paznokci oferujący szeroki zakres usług manicure i pedicure, które podkreślą piękno Twoich dłoni i stóp.'
+    , '+48 334 567 890', 3, 6, 13),
+    ('Mickey Nails Praga', 'paznokcie', 'Mickey Nails to profesjonalny salon paznokci oferujący szeroki zakres usług manicure i pedicure, które podkreślą piękno Twoich dłoni i stóp.'
+    , '+48 334 567 890', 3, 7, 14);
 
 
 -- Services 

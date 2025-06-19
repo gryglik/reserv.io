@@ -1,5 +1,5 @@
 import pytest   # noqa: F401
-from .app_test import app  # noqa: F401
+from .app_test import app, client  # noqa: F401
 from backend.app.models.user import User
 from backend.app.models.owner import Owner
 from backend.app.models.salon import Salon
@@ -8,6 +8,16 @@ from backend.app.models.service import Service
 from backend.app.models.image import Image
 from backend.app.models.images import Images
 from backend.app.db import db
+
+
+def test_get_types(client):  # noqa: F811
+    response = client.get('/info/types')
+
+    assert response.status_code == 200
+
+    data = response.get_json()
+    assert isinstance(data, list)
+    assert len(data) == 1
 
 
 def test_service_insert(app):  # noqa: F811

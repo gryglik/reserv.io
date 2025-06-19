@@ -56,6 +56,23 @@ def get_salons_by_owner():
     return Response(json.dumps(result, ensure_ascii=False, indent=2), mimetype="application/json")
 
 
+@bp.route("/top/<int:count>", methods=["GET"])
+def get_top_salons(count):
+    if count < 1:
+        return jsonify({"error": "Count must be at least 1"}), 400
+    if count > 5:
+        return jsonify({"error": "Count must be lower than 5"}), 400
+
+    salons = (db.session.query(Salon).limit(count).all())
+
+    if not salons or len(salons) < count:
+        return jsonify({"error": "Not enough salons available"}), 404
+
+    result = [SalonSerializer.serialize(s) for s in salons]
+
+    return jsonify(result)
+
+
 @bp.route("/create", methods=["POST"])
 def create_salon():
     request_data = request.get_json()
