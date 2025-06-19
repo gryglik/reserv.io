@@ -23,9 +23,12 @@ def format_appointment(a):
         "deposit_status": a.deposit_status,
         "client": a.client.user.name + " " + a.client.user.surname,
         "specialist": a.specialist.user.name + " " + a.specialist.user.surname,
+        "specialist_id": a.specialist.id,
         "service": a.service.name,
+        "service_id": a.service.id,
         "start_hour": format_time(a.timeslot.start_hourtime),
         "end_hour": format_time(a.timeslot.end_hourtime),
+        "salon_id": a.specialist.salon.id,
     }
 
 
@@ -44,7 +47,7 @@ def get_appointments_for_user():
     # if not client_id:
     #     return "Client not registered as user", 403
     client_id = 1
-    appointments = db.session.query(Appointment).filter(Appointment.client_id == client_id).all()
+    appointments = db.session.query(Appointment).filter(Appointment.client_id == client_id, Appointment.status != "cancelled").all()
     return [format_appointment(a) for a in appointments], 200
 
 
@@ -82,7 +85,7 @@ def get_appointments_for_specialist():
     if not specialist_id:
         return "Specialist not registered as user", 403
 
-    appointments = db.session.query(Appointment).filter(Appointment.specialist_id == specialist_id).all()
+    appointments = db.session.query(Appointment).filter(Appointment.specialist_id == specialist_id, Appointment.status != "cancelled").all()
     return [format_appointment(a) for a in appointments], 200
 
 

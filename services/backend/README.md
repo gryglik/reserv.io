@@ -321,7 +321,7 @@ Query Parameters:
 ## 🗓 Appointments
 ### 🔹 GET `/appointment/for-logged-in-user`
 <a id="get-appointment-user"></a>
-**Opis:** Zwraca wszystkie wizyty dla zalogowanego użytkownika (klienta).
+**Opis:** Zwraca wszystkie wizyty dla zalogowanego użytkownika (klienta) nie anulowane.
 
 **Przykład:**  
 `GET http://localhost:8000/appointment/for-logged-in-user`
@@ -336,7 +336,10 @@ Query Parameters:
     "end_hour": "08:30",
     "id": 1,
     "service": "Damskie włosy długie: strzyżenie",
+    "service_id": 1,
     "specialist": "Anna Nowak",
+    "specialist_id": 1,
+    "salon_id": 1,
     "start_hour": "08:00",
     "status": "confirmed"
   }
@@ -347,10 +350,10 @@ Query Parameters:
 
 ### 🔹 GET `/appointment/past/for-logged-in-user`
 <a id="get-appointment-user"></a>
-**Opis:** Zwraca wszystkie wizyty dla zalogowanego użytkownika (klienta) z przeszłości.
+**Opis:** Zwraca wszystkie wizyty dla zalogowanego użytkownika (klienta) z przeszłości nie anulowane.
 
 **Przykład:**  
-`GET http://localhost:8000/appointment/past//for-logged-in-user`
+`GET http://localhost:8000/appointment/past/for-logged-in-user`
 
 **Przykładowa odpowiedź (200):**
 ```json
@@ -362,7 +365,10 @@ Query Parameters:
     "end_hour": "08:30",
     "id": 1,
     "service": "Damskie włosy długie: strzyżenie",
+    "service_id": 1,
     "specialist": "Anna Nowak",
+    "specialist_id": 1,
+    "salon_id": 1,
     "start_hour": "08:00",
     "status": "confirmed"
   }
@@ -388,7 +394,10 @@ Query Parameters:
     "end_hour": "08:30",
     "id": 1,
     "service": "Damskie włosy długie: strzyżenie",
+    "service_id": 1,
     "specialist": "Anna Nowak",
+    "specialist_id": 1,
+    "salon_id": 1,
     "start_hour": "08:00",
     "status": "confirmed"
   }
@@ -414,7 +423,10 @@ Query Parameters:
     "end_hour": "08:30",
     "id": 1,
     "service": "Damskie włosy długie: strzyżenie",
+    "service_id": 1,
     "specialist": "Anna Nowak",
+    "specialist_id": 1,
+    "salon_id": 1,
     "start_hour": "08:00",
     "status": "confirmed"
   }
