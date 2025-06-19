@@ -33,14 +33,12 @@ function DateDisplay({ reservationDetails }) {
 }
 
 function InformationPanel({ reservationDetails }) {
-    const startTime = (new Date(reservationDetails.startDateTime)).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
-    const endTime = (new Date(reservationDetails.endDateTime)).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
     return (
         <div className={classes.informationPanel}>
-            <h1>{reservationDetails.serviceName}</h1>
-            <h2>{reservationDetails.businessName}</h2>
-            <p>{startTime}-{endTime}</p>
-            <p>{reservationDetails.location}</p>
+            <h1>{reservationDetails.service}</h1>
+            <h2>{reservationDetails.specialist}</h2>
+            <p>{reservationDetails.start_hour}-{reservationDetails.end_hour}</p>
+            <p>{reservationDetails.status}</p>
         </div>);
 }
 
