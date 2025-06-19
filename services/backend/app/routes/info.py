@@ -14,14 +14,9 @@ def get_service_types():
             {
                 "name": t.name,
                 "image_url": url_for(
-                    "info.serve_image", filename=t.images.images[0].path, _external=True
-                ),
+                    "photo.get_file", bucket="servicetype", filename=t.images.images[0].path, _external=True
+                )
             }
             for t in types
         ]
     )
-
-
-@bp.route("/images/<path:filename>", methods=["GET"])
-def serve_image(filename):
-    return send_from_directory("images", filename)
