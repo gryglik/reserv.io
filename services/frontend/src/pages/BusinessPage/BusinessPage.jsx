@@ -160,6 +160,8 @@ const MOCK_DATA_BUSINESS_INFORMATION = {
     images: [
         "https://cdn.pixabay.com/photo/2018/04/05/02/52/room-3291779_1280.jpg",
         "https://cdn.pixabay.com/photo/2018/04/13/07/14/furniture-3315726_1280.jpg",
+        "https://cdn.pixabay.com/photo/2018/04/13/07/14/furniture-3315726_1280.jpg",
+        "https://cdn.pixabay.com/photo/2018/04/13/07/14/furniture-3315726_1280.jpg",
     ],
     title: "Barber Bartek",
     category: "Barber",
