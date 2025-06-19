@@ -560,12 +560,12 @@ Appointment confirmed successfully
 
 ---
 
-### 🔹 POST `/specialist/add?user_id=1&salon_id=1&images_id=1`
+### 🔹 POST `/specialist/add?email=email@gmail.com&salon_id=1&images_id=1`
 <a id="post-specialist-add"></a>
 **Opis:** Dodaje nowego specjalistę do salonu (tylko właściciel salonu).
 
 **Przykład:**  
-`POST http://localhost:8000/specialist/add?user_id=1&salon_id=1&images_id=1`
+`POST http://localhost:8000/specialist/add?email=email@gmail.com&salon_id=1&images_id=1`
 
 **Przykładowa odpowiedź (200):**
 ```json
