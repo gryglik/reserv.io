@@ -10,28 +10,23 @@
     transition: transform 0.5s ease-in-out;
 }
 
-.prevButton,
-.nextButton {
-    margin: 5px;
+.imageSlider button {
+    min-width: 0;
+    min-height: 0;
+    margin: 0;
+    background-color: none;
+    box-shadow: none;
+    cursor: pointer;
+    background: #ffffff;
+    margin: default;
+}
+
+/* min-width: 100px;
+    min-height: 30px;
+    margin: var(--xs-margin);
+    border: var(--border);
     border-radius: var(--border-radius);
-    opacity: 0.7;
-
-}
-
-.prevButton:hover,
-.nextButton:hover {
-    opacity: 1;
-    background-color: var(--light-button-background-hover);
-}
-
-.prevButton {
-    position: absolute;
-    top: 50%;
-    left: 0;
-}
-
-.nextButton {
-    position: absolute;
-    top: 50%;
-    right: 0;
-}
+    padding: var(--xs-padding);
+    background-color: var(--second-color);
+    box-shadow: var(--default-shadow);
+    cursor: pointer; */
