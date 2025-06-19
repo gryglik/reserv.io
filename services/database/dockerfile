@@ -1,4 +1,8 @@
 FROM postgres:17.4
 
 COPY 01_create-schema.sql /docker-entrypoint-initdb.d
-COPY 02_insert-data.sql /docker-entrypoint-initdb.d
+COPY 02_create-indexes.sql /docker-entrypoint-initdb.d
+COPY 03_define-functions.sql /docker-entrypoint-initdb.d
+COPY 04_define-procedures.sql /docker-entrypoint-initdb.d
+COPY 05_define-triggers.sql /docker-entrypoint-initdb.d
+COPY 06_insert-data.sql /docker-entrypoint-initdb.d
