@@ -9,7 +9,8 @@
     padding: var(--padding);
     margin: var(--margin);
 
-    width: 500px;
+    background-color: var(--first-layer-color);
+    width: 500px;;
 }
 
 .dateDisplay {

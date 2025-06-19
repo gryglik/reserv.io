@@ -32,20 +32,19 @@ export default function Dashboard({ className }) {
 
     return (
         <TabViewBase
-            tabsHeaderContent={tabsHeaderContent}
-            tabsClassName={classes.tabs}
             tabViewClassName={`${classes.tabView} ${className}`}
-            buttonClass={classes.tabButton}
-            buttonActiveClass={classes.tabButtonActive}
-            tabsAndContents={tabsAndContents}
             tabsWithHeaderClassName={classes.tabsWithHeader}
+            tabsClassName={classes.tabs}
+            tabsContentClassName={classes.tabsContent}
+            tabsHeaderContent={tabsHeaderContent}
+            tabsAndContents={tabsAndContents}
         />
 
     );
 }
 
 function UserProfile() {
-    return <div className={`${classes.tab} ${classes.userProfile}`}>User Profile</div>
+    return <div className={`${classes.userProfile}`}>User Profile</div>
 }
 
 const MOCK_RESERVATIONS = [{
@@ -69,15 +68,16 @@ const MOCK_RESERVATIONS = [{
 
 function ReservationsTab({ upcomingReservations, pastReservations }) {
 
-
-
-
     return <div className={`${classes.tab} ${classes.reservationsTab}`}>
         <h1>Upcomming Reservations</h1>
-        <Reservations reservations={upcomingReservations} />
+        <div className={classes.list}>
+            <Reservations reservations={upcomingReservations} />
+        </div>
 
         <h1>Past Reservations</h1>
-        <Reservations reservations={pastReservations} />
+        <div className={classes.list}>
+            <Reservations reservations={pastReservations} />
+        </div>
 
     </div>
 }
@@ -124,14 +124,14 @@ const MOCK_REVIEWS = [
 function ReviewsTab() {
     return <div className={`${classes.tab} ${classes.reviewsTab}`}>
         <h1>Appointments To Review</h1>
-        <div>
+        <div className={classes.list}>
             {MOCK_RESERVATIONS.map(reservation => (
                 <Reservation reservationDetails={reservation} key={reservation.reservationId} />
             ))}
         </div>
 
         <h1>My Reviews</h1>
-        <div className={classes.reviewsList}>
+        <div className={classes.list}>
             {MOCK_REVIEWS.map(review => (
                 <Review review={review} key={review.id} />
             ))}
