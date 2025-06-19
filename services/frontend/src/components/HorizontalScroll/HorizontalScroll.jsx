@@ -1,6 +1,6 @@
 import { useRef, useState, useEffect } from "react";
 
-export default function HorizontalScroll({ children = undefined, getMorePages, totalPages }) {
+export default function HorizontalScroll({ children = undefined, getMorePages, totalPages, controlButtonClassName, horizonalScrollContainerClassName }) {
     const areChildrenValid = Array.isArray(children) && children.length > 0;
 
     const [currentPage, setCurrentPage] = useState(0);
@@ -60,12 +60,10 @@ export default function HorizontalScroll({ children = undefined, getMorePages, t
     }
 
     return (
-        <div>
-            <button disabled={currentPage === 0 || isLoading} onClick={handleLeftClick}>left</button>
-            <div>
-                {isLoading ? <h1>loading..</h1> : getContentFromCurrentPage()}
-            </div>
-            <button disabled={currentPage === totalPages - 1 || isLoading} onClick={handleRightClick}>right</button>
+        <div className={horizonalScrollContainerClassName}>
+            <button className={`${controlButtonClassName} primary` } disabled={currentPage === 0 || isLoading} onClick={handleLeftClick}>left</button>
+            {isLoading ? <h1>loading..</h1> : getContentFromCurrentPage()}
+            <button className={`${controlButtonClassName} primary` } disabled={currentPage === totalPages - 1 || isLoading} onClick={handleRightClick}>right</button>
         </div>
     )
-} 
+}
