@@ -59,6 +59,7 @@ def create_app(test_config=None, instance_path=None):
     from .routes.route_specialist import bp as specialist_bp
     from .routes.route_user import bp as user_bp
     from .routes.route_salon import bp as salon_bp
+    from .routes.route_offer import bp as offer_bp
 
     app.register_blueprint(auth_bp)
     app.register_blueprint(service_bp)
@@ -68,6 +69,7 @@ def create_app(test_config=None, instance_path=None):
     app.register_blueprint(user_bp)
     app.register_blueprint(salon_bp)
     app.register_blueprint(photo_bp)
+    app.register_blueprint(offer_bp)
 
     @app.route("/")
     def index():
