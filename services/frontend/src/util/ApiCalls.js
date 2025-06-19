@@ -270,3 +270,18 @@ export async function sendCancelReservationRequest(reservationId) {
 
     return response;
 }
+
+export async function fetchPastReservations() {
+    const link = API_BASE_URL + "/appointment/for-logged-in-user";
+    // const link = API_BASE_URL + "/appointment/past/for-logged-in-user"; <- @TODO: switch to this when backend starts working properly
+
+    const response = await fetch(link, {
+        method: "GET",
+        headers: {
+            "Content-Type": "application/json",
+        },
+        credentials: 'include', // Add this to send and receive cookies
+    });
+
+    return response;
+}
