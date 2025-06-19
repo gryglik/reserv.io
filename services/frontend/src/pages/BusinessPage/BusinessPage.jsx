@@ -9,6 +9,8 @@ import PersonnelIcon from "../../components/PersonnelIcon/PersonnelIcon";
 import { useTranslation } from "react-i18next";
 import Review from "../../components/Rewiev/Review";
 
+import { fetchBusinessDetails, fetchReviews } from "../../util/ApiCalls";
+
 export default function BusinessPage() {
     const isScreenNarrow = useIsScreenNarrow(800);
 
@@ -24,7 +26,7 @@ function BusinessPageNormal() {
     return (
         <div className={classes.businessPageNormal}>
             <div className={classes.mainPanel}>
-                <ImageSlider images={businessData.images} className={classes.imageSlider} />
+                <ImageSlider images={businessData.image_paths} className={classes.imageSlider} />
                 <ServicesPanel services={businessData.services} personel={businessData.personel} businessId={businessData.id} />
                 <ReviewsPanel reviews={reviews} />
             </div>
@@ -149,7 +151,8 @@ function Workers({ workers }) {
 function mapServicesToPersonnel(services, personnel) {
     return personnel.map(person => {
         const personServices = services.filter(service =>
-            person.services.includes(service.id)
+            // Line 154 should be changed to:
+            person.offers.some(offer => offer.service_id === service.id)
         );
         return { ...person, services: personServices };
     });
@@ -222,6 +225,7 @@ const MOCK_DATA_BUSINESS_INFORMATION = {
     ]
 }
 
+
 const MOCK_DATA_REVIEWS = [
     {
         id: 1,
@@ -239,10 +243,12 @@ const MOCK_DATA_REVIEWS = [
     }
 ]
 
-export function loader({ request, params }) {
-    // const response = await fetch("https://api.github.com/users");   
-    // handle fetching data etc etc
-    console.log("loader did execute");
+export async function loader({ request, params }) {
 
-    return { businessData: MOCK_DATA_BUSINESS_INFORMATION, reviews: MOCK_DATA_REVIEWS };
+    const businessDetailsresponse = await fetchBusinessDetails(params.businessId);
+    const businessData = await businessDetailsresponse.json();
+    // const reviewsResponse = await fetchReviews(params.businessId);
+    // const reviews = await reviewsResponse.json();
+
+    return { businessData, reviews: MOCK_DATA_REVIEWS };
 }

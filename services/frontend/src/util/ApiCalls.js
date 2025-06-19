@@ -285,3 +285,28 @@ export async function fetchPastReservations() {
 
     return response;
 }
+
+export async function fetchBusinessDetails(businessId) {
+    const link = API_BASE_URL + "/salon?salon_id=" + businessId;
+    const response = await fetch(link, {
+        method: "GET",
+        headers: {
+            "Content-Type": "application/json",
+        },
+        credentials: 'include',
+    });
+
+    return response;
+}
+
+export async function fetchReviews(businessId) {
+
+    // return new Promise((resolve) => {
+    //     setTimeout(() => {
+    //         resolve(new Response(JSON.stringify({ success: true, data: MOCK_DATA_REVIEWS }), {
+    //             status: StatusCodes.OK,
+    //             headers: { "Content-Type": "application/json" }
+    //         }));
+    //     }, 2000);
+    // });
+}

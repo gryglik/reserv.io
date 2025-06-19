@@ -5,9 +5,9 @@ import { Link } from "react-router-dom";
 function Service({ serviceData, bookBaseURL }) {
     return (
         <div className={classes.service}>
-            <span>{serviceData.title}</span>
-            <span>{serviceData.duration}</span>
-            <span>{serviceData.price} {serviceData.currency}</span>
+            <span>{serviceData.name}</span>
+            <span>{serviceData.time}</span>
+            <span>{serviceData.cost} zł</span>  {/* Only for purpose of returning this project */}
             <Link className={classes.bookLink} to={bookBaseURL + `?service=${serviceData.id}`}>Book</Link>
         </div>
     );
