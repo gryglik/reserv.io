@@ -48,6 +48,7 @@ Domyślnie: `False`
   - [GET /salon?salon_id=<id>](#get-salon)
   - [GET /salon/owner](#get-owner-salons)
   - [POST /salon/create](#post-create-salon)
+  - [GET /salon/last-week-incomes](#get-salon-incomes)
   - [GET /user/details](#get-user-details)
   - [GET /user/type](#get-type)
 
@@ -72,6 +73,13 @@ Domyślnie: `False`
    - [GET /specialist](#get-specialist)
    - [GET /specialist/delete](#get-specialist-delete)
    - [POST /specialist/add](#post-specialist-add)
+
+ - [Oferta](#oferta)
+   - [GET /offer/for-specialist](#get-offer-for-specialist)
+   - [GET /offer/for-salon](#get-offer-for-salon)
+   - [POST /offer/add-to-specialist-offer](#post-offer-add-to-specialist-offer)
+   - [GET /offer/service-types](#get-offer-service-types)
+   - [POST /offer/create-service](#post-offer-create-service)
 
 ---
 
@@ -250,6 +258,24 @@ http://localhost:8000/salon/owner
   "country": "string"
 }
 ```
+
+### GET `/salon/last-week-incomes?salon_id=<salon_id>`  
+<a id="get-salon-incomes"></a>
+
+**Opis:** Zwraca zarobki z ostatniego tygodnia dla danego salonu.
+
+
+#### 🧾 Body (JSON)
+
+```
+{
+  '2000-01-01': 0,
+  '2000-01-02': 100,
+  ... itd
+  '2000-01-07': 0,
+}
+```
+
 ### 🔹 GET `/user/details`  
 <a id="get-user-details"></a>
 
@@ -321,7 +347,7 @@ Query Parameters:
 ## 🗓 Appointments
 ### 🔹 GET `/appointment/for-logged-in-user`
 <a id="get-appointment-user"></a>
-**Opis:** Zwraca wszystkie wizyty dla zalogowanego użytkownika (klienta).
+**Opis:** Zwraca wszystkie wizyty dla zalogowanego użytkownika (klienta) nie anulowane.
 
 **Przykład:**  
 `GET http://localhost:8000/appointment/for-logged-in-user`
@@ -336,7 +362,10 @@ Query Parameters:
     "end_hour": "08:30",
     "id": 1,
     "service": "Damskie włosy długie: strzyżenie",
+    "service_id": 1,
     "specialist": "Anna Nowak",
+    "specialist_id": 1,
+    "salon_id": 1,
     "start_hour": "08:00",
     "status": "confirmed"
   }
@@ -347,10 +376,10 @@ Query Parameters:
 
 ### 🔹 GET `/appointment/past/for-logged-in-user`
 <a id="get-appointment-user"></a>
-**Opis:** Zwraca wszystkie wizyty dla zalogowanego użytkownika (klienta) z przeszłości.
+**Opis:** Zwraca wszystkie wizyty dla zalogowanego użytkownika (klienta) z przeszłości nie anulowane.
 
 **Przykład:**  
-`GET http://localhost:8000/appointment/past//for-logged-in-user`
+`GET http://localhost:8000/appointment/past/for-logged-in-user`
 
 **Przykładowa odpowiedź (200):**
 ```json
@@ -362,7 +391,10 @@ Query Parameters:
     "end_hour": "08:30",
     "id": 1,
     "service": "Damskie włosy długie: strzyżenie",
+    "service_id": 1,
     "specialist": "Anna Nowak",
+    "specialist_id": 1,
+    "salon_id": 1,
     "start_hour": "08:00",
     "status": "confirmed"
   }
@@ -388,7 +420,10 @@ Query Parameters:
     "end_hour": "08:30",
     "id": 1,
     "service": "Damskie włosy długie: strzyżenie",
+    "service_id": 1,
     "specialist": "Anna Nowak",
+    "specialist_id": 1,
+    "salon_id": 1,
     "start_hour": "08:00",
     "status": "confirmed"
   }
@@ -414,7 +449,10 @@ Query Parameters:
     "end_hour": "08:30",
     "id": 1,
     "service": "Damskie włosy długie: strzyżenie",
+    "service_id": 1,
     "specialist": "Anna Nowak",
+    "specialist_id": 1,
+    "salon_id": 1,
     "start_hour": "08:00",
     "status": "confirmed"
   }
@@ -560,12 +598,12 @@ Appointment confirmed successfully
 
 ---
 
-### 🔹 POST `/specialist/add?user_id=1&salon_id=1&images_id=1`
+### 🔹 POST `/specialist/add?email=email@gmail.com&salon_id=1&images_id=1`
 <a id="post-specialist-add"></a>
 **Opis:** Dodaje nowego specjalistę do salonu (tylko właściciel salonu).
 
 **Przykład:**  
-`POST http://localhost:8000/specialist/add?user_id=1&salon_id=1&images_id=1`
+`POST http://localhost:8000/specialist/add?email=email@gmail.com&salon_id=1&images_id=1`
 
 **Przykładowa odpowiedź (200):**
 ```json
@@ -573,3 +611,117 @@ Appointment confirmed successfully
   "message": "Specialist added successfully"
 }
 ```
+
+---
+
+## 👔 Oferta
+
+### 🔹 GET `/offer/for-specialist?specialist_id=<specialist_id>`
+<a id="get-offer-for-specialist"></a>
+**Opis:** Zwraca listę usług (ofert) przypisanych do danego specjalisty.
+
+**Przykład:**  
+`GET http://localhost:8000/offer/for-specialist?specialist_id=1`
+
+**Przykładowa odpowiedź (200):**
+```json
+[
+  {
+    "id": 1,
+    "service_id": 2,
+    "specialist_id": 1
+  },
+  ...
+]
+```
+
+---
+
+### 🔹 GET `/offer/for-salon?salon_id=<salon_id>`
+<a id="get-offer-for-salon"></a>
+**Opis:** Zwraca listę usług (ofert) przypisanych do wszystkich specjalistów w danym salonie.
+
+**Przykład:**  
+`GET http://localhost:8000/offer/for-salon?salon_id=1`
+
+**Przykładowa odpowiedź (200):**
+```json
+[
+  {
+    "id": 1,
+    "service_id": 2,
+    "specialist_id": 1
+  },
+  ...
+]
+```
+
+---
+
+### 🔹 POST `/offer/add-to-specialist-offer?service_id=<service_id>&specialist_id=<specialist_id>`
+<a id="post-offer-add-to-specialist-offer"></a>
+**Opis:** Dodaje usługę do oferty specjalisty (tylko właściciel salonu).
+
+**Przykład:**  
+`POST http://localhost:8000/offer/add-to-specialist-offer?service_id=2&specialist_id=1`
+
+**Przykładowa odpowiedź (201):**
+```json
+{
+  "message": "Service added to specialist's offer successfully"
+}
+```
+**Możliwe odpowiedzi błędów:**
+- 400: Service already exists in specialist's offer lub brak wymaganych parametrów
+- 404: Specialist not found, User not registered as owner, This specialist doesn't belong to your salon
+
+---
+
+### 🔹 GET `/offer/service-types`
+<a id="get-offer-service-types"></a>
+**Opis:** Zwraca listę wszystkich typów usług.
+
+**Przykład:**  
+`GET http://localhost:8000/offer/service-types`
+
+**Przykładowa odpowiedź (200):**
+```json
+[
+  "fryzjer",
+  "kosmetyka",
+  "masaż"
+]
+```
+
+---
+
+### 🔹 POST `/offer/create-service`
+<a id="post-offer-create-service"></a>
+**Opis:** Tworzy nową usługę w salonie (tylko właściciel salonu).
+
+**Wymagane nagłówki:**
+- `Content-Type: application/json`
+- `Cookie` (dla sesji)
+
+#### 🧾 Body (JSON)
+```json
+{
+  "name": "Strzyżenie męskie",
+  "description": "Strzyżenie włosów męskich",
+  "cost": 80,
+  "time": "30m",
+  "service_type": "fryzjer",
+  "salon_id": 1
+}
+```
+
+**Przykładowa odpowiedź (201):**
+```json
+{
+  "message": "Service created successfully"
+}
+```
+**Możliwe odpowiedzi błędów:**
+- 400: All fields are required
+- 404: Service type not found, Salon not found, User not registered as owner
+- 403: This salon doesn't belong to you

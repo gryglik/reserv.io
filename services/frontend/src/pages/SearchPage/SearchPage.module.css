@@ -1,16 +1,19 @@
 .mainPanel {
-    text-align: right;
     width: 100%;
 }
 
-.mainPanel * {
-    text-align: left;
-    flex-grow: 1;
+.searchBar {
+    max-width: 700px;
+    margin: var(--margin);
+    margin: 40px auto;
+    justify-content: center;
+    align-items: center;
+    width: 70%;
 }
 
 .searchResults {
     display: flex;
-    gap: 20px;
+    gap: var(--xl-gap);
     flex-direction: column;
     align-items: center;
 }

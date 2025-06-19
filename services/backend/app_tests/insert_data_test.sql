@@ -33,7 +33,8 @@ INSERT INTO salon(name, type, description, phone, owner_id, address_id, images_i
   ('test_salonname', 'test_salontype', 'test_salondescription', 'test_phone', 1, 1, 1);
 
 INSERT INTO "service" (name, description, cost, "time", service_type_id, salon_id) VALUES
-  ('test_name', 'test_description', 100, 'test_time', 1, 1);
+  ('test_name', 'test_description', 100, 'test_time', 1, 1),
+  ('test_name', 'test_description', 200, 'test_time', 1, 1); -- For adding offer to specialist
 
 INSERT INTO "specialist" (user_id, salon_id, images_id) VALUES (2, 1, 1);
 

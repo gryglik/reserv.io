@@ -1,44 +1,15 @@
-import pytest   # noqa: F401
-from .app_test import app  # noqa: F401
-from backend.app.models.service import Service
-from backend.app.models.specialist import Specialist
-from backend.app.models.offer import Offer
-from backend.app.models.user import User
-from backend.app.models.owner import Owner
-from backend.app.models.salon import Salon
-from backend.app.models.address import Address
-from backend.app.models.image import Image
-from backend.app.models.images import Images
-
+import pytest  # noqa: F401
+from .app_test import app, client  # noqa: F401
+from backend.app.models import ServiceType, Service, Specialist, Offer, User, Owner, Salon, Address, Image, Images
 from backend.app.db import db
 
 
 def test_owner_insert(app):  # noqa: F811
-    u_owner = User(
-        id=None,
-        name="John",
-        surname="Doe",
-        phone="1234567890",
-        email="",
-        permissions_id=1
-    )
+    u_owner = User(id=None, name="John", surname="Doe", phone="1234567890", email="", permissions_id=1)
 
-    u_specialist = User(
-        id=None,
-        name="Maria",
-        surname="Smert",
-        phone="1234567891",
-        email="maria@wp.pl",
-        permissions_id=1
-    )
+    u_specialist = User(id=None, name="Maria", surname="Smert", phone="1234567891", email="maria@wp.pl", permissions_id=1)
 
-    address = Address(
-        street_name="Kwiatowa",
-        street_number="12A",
-        postcode="00-001",
-        city="Warszawa",
-        country="Polska"
-    )
+    address = Address(street_name="Kwiatowa", street_number="12A", postcode="00-001", city="Warszawa", country="Polska")
 
     owner = Owner(user=u_owner)
 
@@ -56,7 +27,7 @@ def test_owner_insert(app):  # noqa: F811
         description="Specjalizuję się w strzyżeniu oraz dbaniu o włosy kręcone",
         phone="+48 123 456 789",
         owner=owner,
-        address=address
+        address=address,
     )
     service1 = Service(
         id=None,
@@ -65,7 +36,7 @@ def test_owner_insert(app):  # noqa: F811
         cost=190,
         time="1g",
         service_type_id=1,
-        salon=salon
+        salon=salon,
     )
 
     service2 = Service(
@@ -75,7 +46,7 @@ def test_owner_insert(app):  # noqa: F811
         cost=150,
         time="1g",
         service_type_id=1,
-        salon=salon
+        salon=salon,
     )
 
     specialist = Specialist(user=u_specialist, salon=salon, images=folder)
@@ -102,3 +73,114 @@ def test_owner_insert(app):  # noqa: F811
         assert offer.service.cost == 190
         assert offer.service == service1
         assert offer.service != service2
+
+
+class TestGetSpecialistOffer:
+    @staticmethod
+    def test_get_specialist_offer(app, client):  # noqa: F811
+        with app.app_context():
+            offers = db.session.query(Offer).filter(Offer.specialist_id == 1).all()
+
+            response = client.get("/offer/for-specialist?specialist_id=1")
+            assert response.status_code == 200
+            assert response.json == [offer.json() for offer in offers]
+
+    @staticmethod
+    def test_get_specialist_offer_no_specialist_id(app, client):  # noqa:
+        response = client.get("/offer/for-specialist")
+        assert response.status_code == 400
+        assert response.json == {"error": "Specialist ID is required"}
+
+
+class TestGetSalonOffer:
+    @staticmethod
+    def test_get_salon_offer(app, client):  # noqa: F811
+        with app.app_context():
+            offers = db.session.query(Offer).join(Specialist).filter(Specialist.salon_id == 1).all()
+
+            response = client.get("/offer/for-salon?salon_id=1")
+            assert response.status_code == 200
+            assert response.json == [offer.json() for offer in offers]
+
+    @staticmethod
+    def test_get_salon_offer_no_salon_id(app, client):  # noqa: F811
+        response = client.get("/offer/for-salon")
+        assert response.status_code == 400
+        assert response.json == {"error": "Salon ID is required"}
+
+
+class TestAddToSpecialistOffer:
+    @staticmethod
+    def test_correct(app, client):  # noqa: F811
+        with client.session_transaction() as session:
+            session["user_id"] = 1
+
+        response = client.post("/offer/add-to-specialist-offer?service_id=2&specialist_id=1")
+        assert response.status_code == 201
+        assert response.json == {"message": "Service added to specialist's offer successfully"}
+
+    @staticmethod
+    def test_no_service_id(app, client):  # noqa: F811
+        response = client.post("/offer/add-to-specialist-offer?specialist_id=1")
+        assert response.status_code == 400
+        assert response.json == {"error": "Service ID and Specialist ID are required"}
+
+    @staticmethod
+    def test_no_specialist_id(app, client):  # noqa: F811
+        response = client.post("/offer/add-to-specialist-offer?service_id=1")
+        assert response.status_code == 400
+        assert response.json == {"error": "Service ID and Specialist ID are required"}
+
+    @staticmethod
+    def test_as_not_owner(app, client):  # noqa: F811
+        with client.session_transaction() as session:
+            session["user_id"] = 2
+
+        response = client.post("/offer/add-to-specialist-offer?service_id=2&specialist_id=1")
+        assert response.status_code == 404
+        assert response.json == {"error": "User not registered as owner"}
+
+    @staticmethod
+    def test_service_already_in_offer(app, client):  # noqa: F811
+        with client.session_transaction() as session:
+            session["user_id"] = 1
+
+        response = client.post("/offer/add-to-specialist-offer?service_id=1&specialist_id=1")
+        assert response.status_code == 400
+        assert response.json == {"error": "Service already exists in specialist's offer"}
+
+
+class TestGetServiceTypes:
+    @staticmethod
+    def test_get_service_types(app, client):  # noqa: F811
+        with app.app_context():
+            services = db.session.query(ServiceType).all()
+
+            response = client.get("/offer/service-types")
+            assert response.status_code == 200
+            assert response.json == [service.name for service in services]
+
+
+class TestCreateService:
+    @staticmethod
+    def test_create_service(app, client):  # noqa: F811
+        with client.session_transaction() as session:
+            session["user_id"] = 1
+
+        with app.app_context():
+            response = client.post(
+                "/offer/create-service",
+                json={
+                    "name": "Nowa usługa",
+                    "description": "Opis nowej usługi",
+                    "cost": 100.0,
+                    "time": "2h",
+                    "service_type": "test_name",
+                    "salon_id": 1,
+                },
+            )
+
+            assert response.status_code == 201
+            assert response.json == {"message": "Service created successfully"}
+            service = db.session.query(Service).filter(Service.name == "Nowa usługa").one_or_none()
+            assert service is not None

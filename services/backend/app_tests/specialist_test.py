@@ -136,7 +136,7 @@ class TestAddSpecialist:
 
         with app.app_context():
             s_count = len(db.session.query(Specialist).all())
-            response = client.post("/specialist/add?user_id=4&salon_id=1&images_id=1")
+            response = client.post("/specialist/add?email=test_email4&salon_id=1&images_id=1")
             assert response.status_code == 200
             assert response.json["message"] == "Specialist added successfully"
 
@@ -163,6 +163,6 @@ class TestAddSpecialist:
             db.session.add(mock_salon)
             db.session.commit()
 
-            response = client.post("/specialist/add?user_id=4&salon_id=2&images_id=1")
+            response = client.post("/specialist/add?email=test_email4&salon_id=2&images_id=1")
             assert response.status_code == 404
             assert response.json == {"error": "This salon doesn't belong to you"}

@@ -15,9 +15,14 @@
 
 .searchBar{
     position: absolute;
-    max-width: 850px;
     top: 90%;
     left: 50%;
     transform: translate(-50%, -50%);
-    box-shadow: var(--hover-shadow);
+    max-width: 600px;
+}
+
+@media (max-width: 600px) {
+    .searchBar {
+        top: 50%;
+    }
 }

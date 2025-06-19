@@ -32,20 +32,19 @@ export default function Dashboard({ className }) {
 
     return (
         <TabViewBase
-            tabsHeaderContent={tabsHeaderContent}
-            tabsClassName={classes.tabs}
             tabViewClassName={`${classes.tabView} ${className}`}
-            buttonClass={classes.tabButton}
-            buttonActiveClass={classes.tabButtonActive}
-            tabsAndContents={tabsAndContents}
             tabsWithHeaderClassName={classes.tabsWithHeader}
+            tabsClassName={classes.tabs}
+            tabsContentClassName={classes.tabsContent}
+            tabsHeaderContent={tabsHeaderContent}
+            tabsAndContents={tabsAndContents}
         />
 
     );
 }
 
 function UserProfile() {
-    return <div className={`${classes.tab} ${classes.userProfile}`}>User Profile</div>
+    return <div className={`${classes.userProfile}`}>User Profile</div>
 }
 
 const MOCK_RESERVATIONS = [{
@@ -65,12 +64,7 @@ const MOCK_RESERVATIONS = [{
     location: 'Warszawa, ul. Plac Politechniki 1',
 }];
 
-
-
 function ReservationsTab({ upcomingReservations, pastReservations }) {
-
-
-
 
     return <div className={`${classes.tab} ${classes.reservationsTab}`}>
         <h1>Upcomming Reservations</h1>
@@ -86,11 +80,10 @@ function Reservations({ reservations }) {
     async function handleReservationCancel(id) {
         await sendCancelReservationRequest(id);
         window.location.reload();
-
     }
 
     return (
-        <div className={classes.reservationsList}>
+        <div className={classes.list}>
             {reservations.map((reservation, index) => (
                 <Reservation
                     reservationDetails={reservation}
@@ -124,14 +117,14 @@ const MOCK_REVIEWS = [
 function ReviewsTab() {
     return <div className={`${classes.tab} ${classes.reviewsTab}`}>
         <h1>Appointments To Review</h1>
-        <div>
+        <div className={classes.list}>
             {MOCK_RESERVATIONS.map(reservation => (
                 <Reservation reservationDetails={reservation} key={reservation.reservationId} />
             ))}
         </div>
 
         <h1>My Reviews</h1>
-        <div className={classes.reviewsList}>
+        <div className={classes.list}>
             {MOCK_REVIEWS.map(review => (
                 <Review review={review} key={review.id} />
             ))}
