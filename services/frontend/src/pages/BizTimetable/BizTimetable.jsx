@@ -17,6 +17,20 @@ function formatDate(date) {
   return date.toLocaleDateString("pl-PL", { day: "2-digit", month: "2-digit", year: "numeric" });
 }
 
+function parseBackendAppointments(data) {
+  return data.map(appt => {
+    const start_time = `${appt.date}T${appt.start_hour}`;
+    const end_time = `${appt.date}T${appt.end_hour}`;
+    return {
+      id: appt.id,
+      client_name: appt.client,
+      specialist: appt.specialist,
+      start_time,
+      end_time,
+    };
+  });
+}
+
 export default function BizTimetable() {
   const [selectedSalonId, setSelectedSalonId] = useState("");
   const [selectedEmployee, setSelectedEmployee] = useState("");
@@ -42,7 +56,8 @@ export default function BizTimetable() {
       if (!selectedSalonId || !selectedEmployee) return;
       try {
         const data = await fetchAppointmentsForSalon(selectedSalonId);
-        const filtered = data.filter(a => a.specialist === selectedEmployee);
+        const parsed = parseBackendAppointments(data);
+        const filtered = parsed.filter(a => a.specialist === selectedEmployee);
         setAppointments(filtered);
       } catch (err) {
         console.error("Błąd pobierania wizyt:", err);
