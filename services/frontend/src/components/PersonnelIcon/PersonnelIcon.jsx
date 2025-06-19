@@ -13,9 +13,9 @@ export default function PersonnelIcon({ person, url, className }) {
     );
 }
 
-function ImageWithName({ image, name, surname }) {
+function ImageWithName({ image, name, surname, className }) {
     return (
-        <figure className={classes.imageWithName}>
+        <figure className={`${classes.imageWithName} ${className}`}>
             <div className={classes.personnelImageFrame}>
                 <img src={image} alt={name} />
             </div>
