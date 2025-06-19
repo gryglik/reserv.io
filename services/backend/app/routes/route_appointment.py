@@ -39,21 +39,21 @@ def get_appointments_for_user():
     """
     Get all appointments for the logged-in user.
     """
-    # user_id = session.get("user_id")
-    # if not user_id:
-    #     return "User not logged in", 401
+    user_id = session.get("user_id")
+    if not user_id:
+        return "User not logged in", 401
 
-    # client_id = db.session.query(Client.id).filter(Client.user_id == user_id).first()[0]
-    # if not client_id:
-    #     return "Client not registered as user", 403
-    client_id = 1
+    client_id = db.session.query(Client.id).filter(Client.user_id == user_id).first()[0]
+    if not client_id:
+        return "Client not registered as user", 403
+
     appointments = db.session.query(Appointment).filter(Appointment.client_id == client_id, Appointment.status != "cancelled").all()
     return [format_appointment(a) for a in appointments], 200
 
 
 # URL
-# /past/appointment/for-logged-in-user
-@bp.route("/past/for-logged-in-user/past", methods=["GET"])
+# appointment/past/for-logged-in-user
+@bp.route("/past/for-logged-in-user", methods=["GET"])
 def get_past_appointments_for_user():
     """
     Get all appointments for the logged-in user.
