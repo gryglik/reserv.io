@@ -159,13 +159,13 @@ def upload_photo_for_salon():
 # URL
 # /salon/last-week-incomes?salon_id=<salon_id>
 @bp.route("/last-week-incomes", methods=["GET"])
-def last_week_income():
+def get_last_week_income():
     salon_id = request.args.get("salon_id", type=int)
     if salon_id is None:
         return {"error": "Salon ID is required"}, 400
 
-    start_date = datetime.date.today()
-    end_date = start_date - timedelta(days=6)
+    end_date = datetime.now().date()
+    start_date = end_date - timedelta(days=6)
 
     appointments = (
         db.session.query(Appointment)
@@ -179,7 +179,7 @@ def last_week_income():
         .all()
     )
 
-    dates = [start_date + timedelta(days=i) for i in range(8)]
+    dates = [(start_date + timedelta(days=i)).isoformat() for i in range(7)]
     incomes = {date: 0 for date in dates}
     for appointment in appointments:
         appointment_date = appointment.date

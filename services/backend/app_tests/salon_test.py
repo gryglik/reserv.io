@@ -1,4 +1,4 @@
-import pytest   # noqa: F401
+import pytest  # noqa: F401
 from .app_test import app  # noqa: F401
 from backend.app.models.user import User
 from backend.app.models.owner import Owner
@@ -10,22 +10,9 @@ from backend.app.db import db
 
 
 def test_salon_owner_insert(app):  # noqa: F811
-    user = User(
-        id=None,
-        name="John",
-        surname="Doe",
-        phone="1234567890",
-        email="",
-        permissions_id=1
-    )
+    user = User(id=None, name="John", surname="Doe", phone="1234567890", email="", permissions_id=1)
 
-    address = Address(
-        street_name="Kwiatowa",
-        street_number="12A",
-        postcode="00-001",
-        city="Warszawa",
-        country="Polska"
-    )
+    address = Address(street_name="Kwiatowa", street_number="12A", postcode="00-001", city="Warszawa", country="Polska")
 
     owner = Owner(user=user)
 
@@ -43,7 +30,7 @@ def test_salon_owner_insert(app):  # noqa: F811
         description="Specjalizuję się w strzyżeniu oraz dbaniu o włosy kręcone",
         phone="+48 123 456 789",
         owner=owner,
-        address=address
+        address=address,
     )
 
     with app.app_context():
@@ -62,3 +49,11 @@ def test_salon_owner_insert(app):  # noqa: F811
         assert salon.address.street_name == "Kwiatowa"
         assert salon.images.images[0].path == "fryzjer.jpg"
         assert salon.images.images[1].path == "barber.jpg"
+
+
+class TestGetLastWeekIncome:
+    @staticmethod
+    def test_get_last_week_incomes(app):  # noqa: F811
+        response = app.test_client().get("/salon/last-week-incomes?salon_id=1")
+        assert len(response.json) == 7
+        assert response.status_code == 200
