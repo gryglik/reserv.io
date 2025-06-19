@@ -1,13 +1,14 @@
+from ..db import db
 from flask import Blueprint, Response, request, session, jsonify
-from ..models.salon import Salon
-from ..serializers.salon_seralizer import SalonSerializer
+from ..storage import storage, upload_object, allowed_file, clean_filename
+from minio.error import S3Error
+
+from datetime import datetime, timedelta
 import json
-from ..models import Address, Owner, User, Images, Image
 import os
 
-from minio.error import S3Error
-from ..storage import storage, upload_object, allowed_file, clean_filename
-from ..db import db
+from ..models import Salon, Address, Owner, User, Images, Image, Appointment, Specialist
+from ..serializers.salon_seralizer import SalonSerializer
 
 bp = Blueprint("salon", __name__, url_prefix="/salon")
 
@@ -24,9 +25,7 @@ def get_salon_info():
 
     data = SalonSerializer.serialize(salon)
 
-    return Response(
-        json.dumps(data, ensure_ascii=False, indent=2), mimetype="application/json"
-    )
+    return Response(json.dumps(data, ensure_ascii=False, indent=2), mimetype="application/json")
 
 
 # URL
@@ -52,9 +51,7 @@ def get_salons_by_owner():
         data = SalonSerializer.serialize(salon)
         result.append(data)
 
-    return Response(
-        json.dumps(result, ensure_ascii=False, indent=2), mimetype="application/json"
-    )
+    return Response(json.dumps(result, ensure_ascii=False, indent=2), mimetype="application/json")
 
 
 @bp.route("/create", methods=["POST"])
@@ -84,40 +81,28 @@ def create_salon():
     if owner is None:
         return "Only owners can create salons", 403
 
-    address = db.session.query(Address).filter(
-        (Address.street_name == street_name) &
-        (Address.street_number == street_number) &
-        (Address.postcode == postcode) &
-        (Address.city == city) &
-        (Address.country == country)
-    ).one_or_none()
+    address = (
+        db.session.query(Address)
+        .filter(
+            (Address.street_name == street_name)
+            & (Address.street_number == street_number)
+            & (Address.postcode == postcode)
+            & (Address.city == city)
+            & (Address.country == country)
+        )
+        .one_or_none()
+    )
 
     if address is None:
-        address = Address(
-            street_name=street_name,
-            street_number=street_number,
-            postcode=postcode,
-            city=city,
-            country=country
-        )
+        address = Address(street_name=street_name, street_number=street_number, postcode=postcode, city=city, country=country)
         db.session.add(address)
 
-    if (
-        db.session.query(Salon).filter(Salon.address == address).one_or_none()
-        is not None
-    ):
+    if db.session.query(Salon).filter(Salon.address == address).one_or_none() is not None:
         return "Salon already exists at this address", 409
 
     folder = Images()
     salon = Salon(
-        id=None,
-        name=name,
-        images=folder,
-        type=stype,
-        description=description,
-        phone="+48 123 456 789",
-        owner=owner,
-        address=address
+        id=None, name=name, images=folder, type=stype, description=description, phone="+48 123 456 789", owner=owner, address=address
     )
 
     db.session.add(salon)
@@ -167,3 +152,37 @@ def upload_photo_for_salon():
         return jsonify({"message": "File uploaded successfully", "filename": filename}), 200
 
     return jsonify({"error": "Invalid file type"}), 400
+
+
+# URL
+# /salon/last-week-incomes?salon_id=<salon_id>
+@bp.route("/last-week-incomes", methods=["GET"])
+def last_week_income():
+    salon_id = request.args.get("salon_id", type=int)
+    if salon_id is None:
+        return {"error": "Salon ID is required"}, 400
+
+    start_date = datetime.date.today()
+    end_date = start_date - timedelta(days=6)
+
+    appointments = (
+        db.session.query(Appointment)
+        .join(Specialist, Appointment.specialist_id == Specialist.id)
+        .filter(
+            Specialist.salon_id == salon_id,
+            Appointment.date >= start_date,
+            Appointment.date <= end_date,
+            Appointment.status != "cancelled",
+        )
+        .all()
+    )
+
+    dates = [start_date + timedelta(days=i) for i in range(8)]
+    incomes = {date: 0 for date in dates}
+    for appointment in appointments:
+        appointment_date = appointment.date
+
+        if appointment_date in incomes:
+            incomes[appointment_date] += appointment.cost
+
+    return incomes, 200
