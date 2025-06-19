@@ -116,7 +116,7 @@ function Contact({ businessData }) {
     return (
         <div>
             <h1>Contact</h1>
-            <p>Phone: {businessData.phoneNumber}</p>
+            <p>Phone: {businessData.phone}</p>
         </div>
     );
 }
