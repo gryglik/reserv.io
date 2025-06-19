@@ -36,7 +36,7 @@ export function prepareRouter() {
                 {
                     path: "business/:businessId",
                     id: "business",
-                    // loader: businessDataLoader,
+                    loader: businessDataLoader,
                     children: [
                         { index: true, element: <BusinessPage /> },
                         {
