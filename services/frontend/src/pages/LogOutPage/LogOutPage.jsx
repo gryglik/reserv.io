@@ -1,7 +1,10 @@
+import classes from './LogOutPage.module.css';
+
 import { useNavigate, useSearchParams } from "react-router-dom";
 import { logout } from "../../util/auth.js";
 import { useEffect, useState, useContext } from "react";
 import { LoginContext } from "../../../store/LoginContextProvider";
+import ResultScreen from "../../components/ResultScreen/ResultScreen.jsx";
 
 export default function LogOutPage() {
     const navigate = useNavigate();
@@ -30,7 +33,7 @@ export default function LogOutPage() {
 
 
     return (
-        <div>
+        <div className={classes.logOutPage}>
             {!didLogoutFinish && <LogOutProgress />}
             {didLogoutFinish && <LogOutFinished />}
         </div>
@@ -43,5 +46,8 @@ function LogOutProgress() {
 }
 
 function LogOutFinished() {
-    return <h1>You have been logged out successfully.</h1>
+    return <ResultScreen
+        message="You have been logged out successfully."
+        isSuccessful={true}
+    />;
 }

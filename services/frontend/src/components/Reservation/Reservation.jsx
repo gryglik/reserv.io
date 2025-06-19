@@ -1,17 +1,34 @@
 import classes from './Reservation.module.css';
 import { useTranslation } from "react-i18next";
+import CompactTile from '../CompactTile/CompactTile';
+import { useState } from 'react';
 
-export default function Reservation({ reservationDetails }) {
+
+export default function Reservation({ reservationDetails, onReservationCancel }) {
+    const [isCanceling, setIsCanceling] = useState(false);
+
+    const isContentLoading = !reservationDetails || isCanceling;
+    if (isContentLoading) {
+        return <CompactTile isLoading={isContentLoading} className={classes.reservation} />;
+    }
+
+    async function handleCancelButtonClick() {
+        setIsCanceling(true);
+        await onReservationCancel();
+        setIsCanceling(false);
+    }
+
     return (
-        <div className={classes.reservation}>
-            <DateDisplay date={reservationDetails.startDateTime} />
+        <CompactTile isLoading={isContentLoading} className={classes.reservation}>
+            <DateDisplay reservationDetails={reservationDetails} />
             <InformationPanel reservationDetails={reservationDetails} />
-            <ButtonPanel reservationDetails={reservationDetails} />
-        </div>
+            <ButtonPanel reservationDetails={reservationDetails} onReservationCancel={handleCancelButtonClick} />
+        </CompactTile>
     );
 }
 
-function DateDisplay({ date }) {
+function DateDisplay({ reservationDetails }) {
+    const date = reservationDetails.date;
     const { t } = useTranslation("common");
 
     const dateObject = new Date(date);
@@ -26,20 +43,24 @@ function DateDisplay({ date }) {
 }
 
 function InformationPanel({ reservationDetails }) {
-    const startTime = (new Date(reservationDetails.startDateTime)).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
-    const endTime = (new Date(reservationDetails.endDateTime)).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
     return (
         <div className={classes.informationPanel}>
-            <h1>{reservationDetails.serviceName}</h1>
-            <h2>{reservationDetails.businessName}</h2>
-            <p>{startTime}-{endTime}</p>
-            <p>{reservationDetails.location}</p>
+            <h1>{reservationDetails.service}</h1>
+            <h2>{reservationDetails.specialist}</h2>
+            <p>{reservationDetails.start_hour}-{reservationDetails.end_hour}</p>
+            <p>{reservationDetails.status}</p>
         </div>);
 }
 
-function ButtonPanel({ reservationDetails }) {
+
+function ButtonPanel({ reservationDetails, onReservationCancel }) {
     return <div className={classes.buttonPanel}>
-        <button>Cancel</button>
+        <button onClick={() => {
+            const userConfirmed = window.confirm("Are you sure you want to cancel?");
+            if (userConfirmed) {
+                onReservationCancel(reservationDetails.id);
+            }
+        }}>Cancel</button>
         <button>Reschedule</button>
         <button>Contact</button>
     </div>;

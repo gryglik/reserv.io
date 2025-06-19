@@ -2,14 +2,23 @@ import classes from "./Dashboard.module.css"
 import TabViewBase from "../TabViewBase/TabViewBase";
 import Reservation from "../Reservation/Reservation";
 import Review from "../Rewiev/Review";
+import { fetchUpcomingReservations, sendCancelReservationRequest, fetchPastReservations } from "../../util/ApiCalls";
+import { useFetch } from "../../hooks/useFetch";
+import { Link } from "react-router-dom";
 
 export default function Dashboard({ className }) {
     const tabsHeaderContent = <UserProfile />;
+    const [isFetchingUpcommingReservations, errorUpcommingReservations, upcomingReservations] = useFetch(
+        fetchUpcomingReservations, [undefined, undefined, undefined]);
+    const [isFetchingPastReservations, errorPastReservations, pastReservations] = useFetch(
+        fetchPastReservations, [undefined, undefined, undefined]);
+
+
 
     const tabsAndContents = [
         {
             tab: "My Reservations",
-            content: <ReservationsTab />
+            content: <ReservationsTab upcomingReservations={upcomingReservations} pastReservations={pastReservations} />
         },
         {
             tab: "My Reviews",
@@ -56,22 +65,41 @@ const MOCK_RESERVATIONS = [{
     location: 'Warszawa, ul. Plac Politechniki 1',
 }];
 
-function ReservationsTab() {
+
+
+function ReservationsTab({ upcomingReservations, pastReservations }) {
+
+
+
+
     return <div className={`${classes.tab} ${classes.reservationsTab}`}>
         <h1>Upcomming Reservations</h1>
-        <div className={classes.reservationsList}>
-            {MOCK_RESERVATIONS.map(reservation => (
-                <Reservation reservationDetails={reservation} key={reservation.reservationId} />
-            ))}
-        </div>
+        <Reservations reservations={upcomingReservations} />
+
         <h1>Past Reservations</h1>
+        <Reservations reservations={pastReservations} />
+
+    </div>
+}
+
+function Reservations({ reservations }) {
+    async function handleReservationCancel(id) {
+        await sendCancelReservationRequest(id);
+        window.location.reload();
+
+    }
+
+    return (
         <div className={classes.reservationsList}>
-            {MOCK_RESERVATIONS.map(reservation => (
-                <Reservation reservationDetails={reservation} key={reservation.reservationId} />
+            {reservations.map((reservation, index) => (
+                <Reservation
+                    reservationDetails={reservation}
+                    key={reservation?.id || index}
+                    onReservationCancel={() => handleReservationCancel(reservation.id)}
+                />
             ))}
         </div>
-        <button>See more</button>
-    </div>
+    );
 }
 
 
@@ -113,5 +141,9 @@ function ReviewsTab() {
 }
 
 function ProfileTab() {
-    return <div className={`${classes.tab} ${classes.profileTab}`}>Profile Tab</div>
+    return (
+        <div className={`${classes.tab} ${classes.profileTab}`}>
+            <Link to={"/auth/logout"}>Logout</Link>
+        </div>
+    )
 }
