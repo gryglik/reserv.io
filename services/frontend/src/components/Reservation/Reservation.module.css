@@ -8,6 +8,8 @@
     box-shadow: var(--default-shadow);
     padding: var(--padding);
     margin: var(--margin);
+
+    background-color: var(--first-layer-color);
 }
 
 .dateDisplay {

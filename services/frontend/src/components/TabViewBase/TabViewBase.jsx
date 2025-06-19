@@ -1,6 +1,6 @@
 import { useState } from "react";
 
-export default function TabView({ tabsClassName, tabViewClassName, tabsContentClassName, tabsHeaderContent, tabsAndContents }) {
+export default function TabView({ tabViewClassName, tabsWithHeaderClassName, tabsClassName, tabsContentClassName, tabsHeaderContent, tabsAndContents }) {
     const tabs = tabsAndContents.map(item => item.tab);
     const contents = tabsAndContents.map(item => item.content);
 
@@ -8,7 +8,7 @@ export default function TabView({ tabsClassName, tabViewClassName, tabsContentCl
 
     return (
         <div className={tabViewClassName}>
-            <div>
+            <div className={tabsWithHeaderClassName}>
                 {tabsHeaderContent}
                 <Tabs
                     tabs={tabs}
