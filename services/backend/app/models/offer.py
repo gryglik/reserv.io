@@ -18,3 +18,12 @@ class Offer(db.Model):
 
     service_id: Mapped[int] = mapped_column(ForeignKey("service.id"), nullable=False)
     service: Mapped["Service"] = relationship("Service")
+
+
+    def json(self):
+        return {
+            "id": self.id,
+            "specialist_id": self.specialist_id,
+            "service_id": self.service_id,
+            "service": self.service.json() if self.service else None,
+        }
