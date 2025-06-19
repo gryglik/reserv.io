@@ -2,8 +2,6 @@ from ..db import db
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 from sqlalchemy import ForeignKey, Text, Integer
 
-from .service_type import ServiceType
-
 
 class Service(db.Model):
     __tablename__ = "service"
@@ -31,14 +29,4 @@ class Service(db.Model):
             "time": self.time,
             "service_type_id": self.service_type_id,
             "salon_id": self.salon_id,
-        }
-
-    def serialize(self):
-        return {
-            "service_id": self.id,
-            "name": self.name,
-            "description": self.description,
-            "cost": self.cost,
-            "time": self.time,
-            "service_type": self.service_type.name
         }
