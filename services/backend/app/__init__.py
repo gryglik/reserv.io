@@ -47,8 +47,8 @@ def create_app(test_config=None, instance_path=None):
     # initialise database
     db.init_app(app)
 
-    if mode == "production":
-        storage.init_storage()
+    # if mode == "production":
+    #     storage.init_storage()
 
     # register blueprints
     from .routes.auth import bp as auth_bp
