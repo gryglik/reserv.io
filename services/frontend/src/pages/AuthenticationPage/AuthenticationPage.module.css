@@ -1,6 +1,7 @@
 .authPage {
     width: 100vw;
-    height: 100vh;
+    min-height: 100vh;
+    padding-top: var(--xs-padding);
     display: flex;
     justify-content: center;
     align-items: center;
