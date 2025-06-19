@@ -17,8 +17,8 @@ services:
   storage:
     container_name: salonique-storage
     image: quay.io/minio/minio:RELEASE.2023-02-22T18-23-45Z
-    volumes:
-      - ./services/storage:/data
+    # volumes:
+    #   - ./services/storage:/data
     command: server --console-address ":9001" /data
     environment:
       MINIO_ROOT_USER: minioadmin

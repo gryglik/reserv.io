@@ -42,11 +42,24 @@ def clean_filename(file):
 
 
 def init_storage():
-    buckets = ["salon", "review", "specialist", "images"]
-    folder_path = './storage/'
-    # for bucket in buckets:
-    #     for filename in os.listdir(folder_path+bucket):
-    #         filepath = os.path.join(folder_path, filename)
-    #         size = os.fstat(file.fileno()).st_size
-    #         if os.path.isfile(filepath):
-    #             upload_object(storage, bucket, filename, data, length)
+    buckets = ["salon", "review", "specialist", "servicetype"]
+    for bucket in buckets:
+        if not storage.bucket_exists(bucket):
+            storage.make_bucket(bucket)
+
+    images_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'images')
+    for bucket in buckets:
+        objects = storage.list_objects("my-bucket")
+        print(objects)
+
+        bucket_path = os.path.join(images_path, bucket)
+        if not os.path.isdir(bucket_path):
+            print(f"Path doesnt exist: {bucket_path}")
+            continue
+
+        for filename in os.listdir(bucket_path):
+            filepath = os.path.join(bucket_path, filename)
+
+            with open(filepath, 'rb') as file:
+                size = os.fstat(file.fileno()).st_size
+                upload_object(storage, bucket, filename, file, size)
