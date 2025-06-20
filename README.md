@@ -1,58 +1,53 @@
-## Terminarz:
-1. etap 1 - 14.04.2025
-    - Zdefiniowanie modelu pojęciowego (ER)
-    - Wstepny projekt aplikacji
-2. etap 2 - 28.04.2025
-    - Zdefiniowanie (relacyjnego) modelu danych
-    - projekt aplikacji
-3. etap 3 - 19.05.2025
-    - prototyp aplikacji
-4. etap 4 - 9.06.2025
-    - Stworzenie modelu fizycznego
-    - Implementacja BD
-    - Implementacja aplikacji
-    - Zapewnienie danych testowych
-    - Opracowanie dokumentacji analityczno-projektowej
-    - Opracowanie dokumentacji aplikacji użytkowej
+# Reserv.io -  Projekt \[BD2\]
 
-## Funkcjonalności:
-- Skalowanie UI na telefon
-- Ocena salonów
+## Opis
+***Reserv.io*** to system do umawiania wizyt u fryzjera, kosmetyczki i innych usług z branży ***beauty & personal care***. Serwis dostępny jest dla z trzech różnych poziomów: klienta, pracownika lub właściciela salonu. Każdy oferuje inne funkcjonalności dostosowane w zależności od potrzeb użytkowników: 
+- Klientom pozwala na rezerwację wizyt online z wyborem specjalisty, usługi i dogodnego terminu. Po odbytych wizytach mają również możliwośc wystawiania opini odwiedzanym salonom. 
+- Pracownikom umożliwia dostęp do indywidualnego grafiku pracy, podgląd nadchodzących wizyt oraz zarządzanie ich statusem (np. potwierdzenie, odwołanie, oznaczenie jako zrealizowana).
+- Właścicielom oferuje kontrolę nad salonami w jego posiadaniu w jednym miejscu, a w tym: zarządzanie personelem salonów, harmonogramem pracowników i ich usługami. Udostępnia również wgląd w statyski związane z przychodem placówek. 
+
+## Technologie
+- Baza - danych Postgres
+    - [DOKUMENTACJA](services/backend/README.md)  
+- Backend - Flask &  SQLAlchemy
+    - [DOKUMENTACJA](services/database/README.md)
+- Frontend - React.js
+
+## Zrealizowane funkcjonalności
+- ✅ Rezerwacje
+    - Umawianie się 
+    - Terminarz 
+    - Zarządznie rezerwacją z poziomu pracownika
+        - Akceptacja
+        - Odrzucenie
+    - Zarządzanie rezerwacją z poziomu klienta
+        - Odwołanie
+        - Przełożenie
+- ✅ Wyszukiwarka
+    - Po imieniu 
+    - Po salonie
+    - W okolicy
+- ✅ Profile
+    - Fryzjera
+    - Salonu 
+        - opisy salonu
+        - opisy usług
+- ✅ Zakład może tworzyć swoją ofertę
+    - dodawać usługi
+    - zmieniać ceny
+    - ustalać terminarz
+    - godziny otwarcia 
+- ✅ Analityka
+    - Zarobki salonu
+    - Wyniki pracowników
+- ❌ Ocena salonów
     - Możliwość dodawania zdjęć
     - Gwiazdki
     - Opinie pisane przez użytkowników
-    - Oceny konkretnie wykonanej usługi
-- Rezerwacje
-    - Umawianie się
-        - Stylista musi zaakceptować
-    - Terminarz
-    - Zarządzanie rezerwacją (odwołanie, przełożenie)
-- Wyszukiwarka
-    - Po imieniu
-    - Po salonie
-    - W okolicy
+- ❌ Wysyłanie maili
 
-- Profile
-    - Salonu
-    - Fryzjera
-- Opisy usług
-- Promocje, karty lojalnościowe
-- Zakład może tworzyć swoją ofertę (dodawać usługi, zmieniać ceny, ustalać terminarz, godziny otwarcia)
-- Jakiś AI
-     - Wyszukiwanie
-     - Zgadywanie preferencji użytkownika
 
-- Wysyłanie maili
-- Analityka
-    - Zarobki salonu
-    - Wyniki pracowników
-
-## Technologie
-- Postgres
-- React
-- Spring Boot (backend) / NodeJS /
-
-## Docker compose
+## Instalacja
 ### Utworzenie i uruchomienie kontenera
 ```
 docker compose up -d [--build]
@@ -72,6 +67,7 @@ docker compose down [-v]
 ```
 * opcja `-v` usuwa wszystkie nośniki powiązane z kontenerem (potrzebne podczas przeładowywania plików inicjalizacyjnych[`*.sql`](services/database/create-schema.sql))
 
+## Testowanie
 ### Baza danych Postgres
 ```
 server: localhost:5432
@@ -91,3 +87,14 @@ Przetestuj: [`http://localhost:8000/members`](http://localhost:8000/hello)
 server: localhost:8001
 ```
 Przetestuj: [`http://localhost:8001`](http://localhost:8001)
+
+
+## Dokumentacja
+
+
+## Autorzy
+- Marcin Polewski
+- Zuzanna Waszczuk
+- Mateusz Woźniak
+- Michał Gryglicki
+- Kamil Szczawiński
