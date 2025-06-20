@@ -44,7 +44,22 @@ export default function Dashboard({ className }) {
 }
 
 function UserProfile() {
-    return <div className={`${classes.userProfile}`}>User Profile</div>
+    const [isFetchingUserDetails, errorUserDetail, userDetails] = useFetch(fetchUserDetails, undefined);
+    if (isFetchingUserDetails) {
+        return <div className={classes.userProfile}></div>
+    }
+    else if (userDetails) {
+        return <div className={classes.userProfile}>
+            <h1>{userDetails.name} {userDetails.surname}</h1>
+            <h2>{userDetails.email}</h2>
+        </div>
+    }
+    else {
+        return <h1>error has occured</h1>
+    }
+
+
+
 }
 
 const MOCK_RESERVATIONS = [{
