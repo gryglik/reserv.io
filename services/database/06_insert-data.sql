@@ -581,5 +581,16 @@ INSERT INTO "appointment" (status, deposit_status, date, client_id, specialist_i
     ('pending', 'not_paid', '2025-01-01', 2, 5, 4, 1), -- Strzyżenie brody
     ('cancelled', 'not_paid', '2025-01-01', 2, 6, 5, 2); -- Strzyżenie wąsów
 
+-- Reviews
+INSERT INTO "review" (stars, comment, appointment_id, images_id) VALUES
+    -- Client 1 reviews
+    (5, 'Świetna obsługa i profesjonalne podejście do klienta. Polecam!', 1, 1), -- Damskie włosy długie: strzyżenie
+    (4, 'Bardzo dobre strzyżenie, ale trochę za drogo.', 2, 2), -- Damskie włosy długie: strzyżenie i stylizacja
+    (3, 'Nie jestem zadowolona z efektu końcowego.', 3, 3), -- Damskie włosy długie: strzyżenie
+    -- Client 2 reviews
+    (1, 'Nie polecam. Gość ogolił mnie na łyso.', 4, 4), -- Strzyżenie włosów
+    (4, 'Dobra jakość usług, ale czas oczekiwania był długi.', 5, 5), -- Strzyżenie brody
+    (2, 'Fajny salon.', 6, 6); -- Strzyżenie wąsów
+
 
 COMMIT;
