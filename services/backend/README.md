@@ -1,6 +1,8 @@
-### Uruchomienia
+# [Powrót do głównego README](../../README.md)
 
-#### Uruchomnienie w trybie `development`
+### Uruchomienie
+
+#### Tryb pracy `development`
 Taki tryb pozwala uruchomić api flask'a bez konieczności uruchamiania docker-a. Tworzona jest lekka baza danych w pamięci `sqlite3`
 
 Proste uruchomienie
@@ -17,7 +19,7 @@ flask --app app run --debug --cert=adhoc
 ```
 * najlepiej uruchamiać przez firefox
 
-#### Uruchomienie w trybie production
+#### Tryb pracy 'production'
 Taki tryb pozwala uruchomić aplikację w środowisku pseudoprodukcyjnym
 [Należy uruchomić kontener zgodnie z instrukcją](../../README.md)
 
@@ -64,7 +66,8 @@ Domyślnie: `False`
    - [GET /appointment/for-logged-in-specialist](#get-appointment-specialist)
    - [GET /appointment/for-salon?salon_id=<id>](#get-appointment-salon)
    - [POST /appointment/make](#post-appointment-make)
-   - [POST /appointment/cancel](#post-appointment-cancel)
+   - [POST /appointment/cancel-as-user](#post-appointment-cancel-as-user)
+   - [POST /appointment/cancel-as-specialist](#post-appointment-cancel-as-specialist)
    - [POST /appointment/confirm](#post-appointment-confirm)
 
  - [Timeslot](#timeslot)
@@ -581,12 +584,26 @@ Appointment created successfully
 
 ---
 
-### 🔹 POST `/appointment/cancel?appointment_id=1`
-<a id="post-appointment-cancel"></a>
+### 🔹 POST `/appointment/cancel-as-user?appointment_id=1`
+<a id="post-appointment-cancel-as-user"></a>
 **Opis:** Anuluje wizytę jako użytkownik.
 
 **Przykład:**  
-`POST http://localhost:8000/appointment/cancel?appointment_id=1`
+`POST http://localhost:8000/appointment/cancel-as-user?appointment_id=1`
+
+**Przykładowa odpowiedź (200):**
+```
+Appointment cancelled successfully
+```
+
+---
+
+### 🔹 POST `/appointment/cancel-as-specialist?appointment_id=1`
+<a id="post-appointment-cancel-as-user"></a>
+**Opis:** Anuluje wizytę jako użytkownik.
+
+**Przykład:**  
+`POST http://localhost:8000/appointment/cancel-as-specialist?appointment_id=1`
 
 **Przykładowa odpowiedź (200):**
 ```
