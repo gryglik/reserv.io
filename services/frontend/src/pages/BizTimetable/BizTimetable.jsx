@@ -27,6 +27,9 @@ function parseBackendAppointments(data) {
       specialist: appt.specialist,
       start_time,
       end_time,
+      deposit_status: appt.deposit_status,
+      status: appt.status,
+      service: appt.service
     };
   });
 }
