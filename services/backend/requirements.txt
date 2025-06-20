@@ -6,3 +6,4 @@ flask-talisman
 pytest
 minio
 flask-cors
+geopy

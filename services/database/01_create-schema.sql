@@ -196,6 +196,8 @@ CREATE TABLE IF NOT EXISTS public.address
     postcode        text NOT NULL,
     city            text NOT NULL,
     country         text NOT NULL,
+    latitude        NUMERIC(9,6),
+    longitude       NUMERIC(9,6),
 
     PRIMARY KEY (id)
 );
