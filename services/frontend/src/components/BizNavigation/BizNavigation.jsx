@@ -29,14 +29,15 @@ export default function BizNavigation() {
             <Logo />
             <div className={classes.divOfLinks}>
                 <LanguageSwitcher />
-                <NavigationLink path="/biz" end>
-                    {t("navigation.home")}
-                </NavigationLink>
+
                 <NavigationLink path="/biz/mybusinesses">
                     {t("navigation.mybusinesses")}
                 </NavigationLink>
                 <NavigationLink path="/biz/timetable">
                     {t("navigation.timetable")}
+                </NavigationLink>
+                <NavigationLink path="/biz" end>
+                    {t("navigation.statistics")}
                 </NavigationLink>
                 <LogoutButton>{t("navigation.logOut")}</LogoutButton>
             </div>

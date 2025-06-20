@@ -7,7 +7,7 @@ import SearchPage from "./pages/SearchPage/SearchPage"
 import AuthenticationPage from "./pages/AuthenticationPage/AuthenticationPage"
 import BusinessPage from "./pages/BusinessPage/BusinessPage"
 import BusinessBookPage from "./pages/BusinessBookPage/BusinessBookPage"
-import BizHomePage from "./pages/BizHomePage/BizHomePage"
+import BizStatistics from "./pages/BizStatistics/BizStatistics"
 import BizMyBusinesses from "./pages/BizMyBusinesses/BizMyBusinesses"
 import BizTimetable from "./pages/BizTimetable/BizTimetable"
 import BizAddNewBusiness from "./pages/BizAddNewBusiness/BizAddNewBusiness"
@@ -63,10 +63,10 @@ export function prepareRouter() {
             element: <BizLayout />,
             loader: bizProtectedLoader,  // Protect all business routes
             children: [
-                { index: true, element: <BizHomePage /> },
+                { index: true, element: <BizStatistics /> },
                 { path: "mybusinesses", element: <BizMyBusinesses /> },
                 { path: "timetable", element: <BizTimetable /> },
-                { path: "mybusiness/:businessId", element: <BizBusiness />}
+                { path: "mybusiness/:businessId", element: <BizBusiness />},
             ]
         },
         {
