@@ -157,8 +157,8 @@ def make_appointment_for_user():
 
 
 # URL
-# /appointment/cancel?appointment_id=1
-@bp.route("/cancel", methods=["POST"])
+# /appointment/cancel-as-user?appointment_id=1
+@bp.route("/cancel-as-user", methods=["POST"])
 def cancel_appointment_for_user():
     """
     Cancel an appointment as user.
@@ -177,6 +177,33 @@ def cancel_appointment_for_user():
 
     elif appointment.status == "cancelled":
         return "Appointment already cancelled", 409
+
+    else:
+        appointment.status = "cancelled"
+        db.session.commit()
+        return "Appointment cancelled successfully", 200
+
+
+# /appointment/cancel-as-specialist?appointment_id=1
+@bp.route("/cancel-as-specialist", methods=["POST"])
+def cancel_appointment_for_specialist():
+    """
+    Cancel an appointment as specialist.
+    """
+    appointment_id = request.args.get("appointment_id", type=int)
+
+    user_id = session.get("user_id")
+    specialist_id = db.session.query(Specialist.id).filter(Specialist.user_id == user_id).first()[0]
+    appointment = db.session.query(Appointment).get(appointment_id)
+
+    if not appointment:
+        return "Appointment not found", 404
+
+    elif appointment.specialist_id != specialist_id:
+        return "Appointment isn't yours", 403
+
+    elif appointment.status == "confirmed":
+        return "Appointment already confirmed", 409
 
     else:
         appointment.status = "cancelled"

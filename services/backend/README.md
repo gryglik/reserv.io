@@ -66,7 +66,8 @@ Domyślnie: `False`
    - [GET /appointment/for-logged-in-specialist](#get-appointment-specialist)
    - [GET /appointment/for-salon?salon_id=<id>](#get-appointment-salon)
    - [POST /appointment/make](#post-appointment-make)
-   - [POST /appointment/cancel](#post-appointment-cancel)
+   - [POST /appointment/cancel-as-user](#post-appointment-cancel-as-user)
+   - [POST /appointment/cancel-as-specialist](#post-appointment-cancel-as-specialist)
    - [POST /appointment/confirm](#post-appointment-confirm)
 
  - [Timeslot](#timeslot)
@@ -583,12 +584,26 @@ Appointment created successfully
 
 ---
 
-### 🔹 POST `/appointment/cancel?appointment_id=1`
-<a id="post-appointment-cancel"></a>
+### 🔹 POST `/appointment/cancel-as-user?appointment_id=1`
+<a id="post-appointment-cancel-as-user"></a>
 **Opis:** Anuluje wizytę jako użytkownik.
 
 **Przykład:**  
-`POST http://localhost:8000/appointment/cancel?appointment_id=1`
+`POST http://localhost:8000/appointment/cancel-as-user?appointment_id=1`
+
+**Przykładowa odpowiedź (200):**
+```
+Appointment cancelled successfully
+```
+
+---
+
+### 🔹 POST `/appointment/cancel-as-specialist?appointment_id=1`
+<a id="post-appointment-cancel-as-user"></a>
+**Opis:** Anuluje wizytę jako użytkownik.
+
+**Przykład:**  
+`POST http://localhost:8000/appointment/cancel-as-specialist?appointment_id=1`
 
 **Przykładowa odpowiedź (200):**
 ```
