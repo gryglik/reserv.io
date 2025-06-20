@@ -9,7 +9,7 @@ from datetime import datetime, timedelta
 import json
 import os
 
-from ..models import Salon, Address, Owner, User, Images, Image, Appointment, Specialist, ServiceType,  Offer
+from ..models import Salon, Address, Owner, User, Images, Image, Appointment, Specialist, ServiceType, Offer, Availability, Timeslot
 from ..serializers.salon_seralizer import SalonSerializer
 
 
@@ -112,6 +112,8 @@ def get_salons_browser():
         salons = get_salon_by_distance(salons, where)
 
     if date is not None:
+        if datetime.now().date() > datetime.strptime(date, "%Y-%m-%d").date():
+            return jsonify({"error": "Date cannot be in the past"}), 400
         salons = get_salon_by_date(salons, date)
 
     # if what is not None:
@@ -273,25 +275,32 @@ def get_salon_by_date(salons, date):
 
     filtered_salons = []
     for salon in salons:
-        staff_ids = [
-            staff[0]
-            for staff in (
-                db.session.query(Specialist.id)
-                .join(Offer, Specialist.id == Offer.specialist_id)
-                .filter(Specialist.salon_id == salon.id)
+        everyone_occupied = True
+
+        staff_ids = [staff[0] for staff in (db.session.query(Specialist.id).filter(Specialist.salon_id == salon.id).all())]
+        for staff_id in staff_ids:
+            booked_timeslot_ids = [
+                row[0]
+                for row in (
+                    db.session.query(Appointment.timeslot_id)
+                    .filter(Appointment.specialist_id == staff_id, Appointment.status != "cancelled", Appointment.date == date)
+                    .all()
+                )
+            ]
+            open_timeslots = (
+                db.session.query(Timeslot)
+                .join(Availability, Timeslot.id == Availability.timeslot_id)
+                .filter(
+                    Availability.specialist_id == staff_id,
+                    Timeslot.id.notin_(booked_timeslot_ids),
+                )
                 .all()
             )
-        ]
-        booked_appointments = (
-            db.session.query(Appointment)
-            .filter(
-                Appointment.specialist_id.in_(staff_ids),
-                Appointment.date == date,
-                Appointment.status != "cancelled",
-            )
-            .all()
-        )
-        if not booked_appointments:
+            if open_timeslots is not None and len(open_timeslots) > 0:
+                everyone_occupied = False
+                break
+
+        if not everyone_occupied:
             filtered_salons.append(salon)
 
     return filtered_salons
