@@ -47,11 +47,11 @@ export default function BusinessTile({ businessData }) {
 }
 
 
-function InformationTab({ businessData }) {
+function InformationTab({ businessData}) {
     const { t } = useTranslation("components");
 
     return (
-        <div class>
+        <div className={classes.informationTab}>
             <h2>{businessData.category}</h2>
             <h5>{businessData.address}</h5>
             {/* <ServicesTags tags={businessData.services} /> */}

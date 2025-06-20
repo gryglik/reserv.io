@@ -60,3 +60,7 @@
     overflow-y: auto;
     padding: var(--padding);
 }
+
+.informationTab {
+    max-width: 200px;
+}
