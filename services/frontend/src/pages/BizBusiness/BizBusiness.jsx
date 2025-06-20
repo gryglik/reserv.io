@@ -178,6 +178,7 @@ export default function BizBusiness() {
         {isImgLoading && <p>Ładowanie zdjęcia...</p>}
         {imgError && <p>Błąd ładowania zdjęcia</p>}
 
+
         {!isImgLoading && !imgError && salon.image_paths && salon.image_paths.length > 0 ? (
             <ImageSlider images={salon.image_paths} className={classes.imageSlider} />
         ) : (
