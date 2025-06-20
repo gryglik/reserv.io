@@ -9,10 +9,9 @@ from datetime import datetime, timedelta
 import json
 import os
 
-from ..models import Salon, Address, Owner, User, Images, Image, Appointment, Specialist, ServiceType, Service
+from ..models import Salon, Address, Owner, User, Images, Image, Appointment, Specialist, ServiceType,  Offer
 from ..serializers.salon_seralizer import SalonSerializer
 
-from datetime import datetime, timedelta
 
 bp = Blueprint("salon", __name__, url_prefix="/salon")
 geo = Nominatim(user_agent="tutorial")
@@ -66,7 +65,7 @@ def get_top_salons(count):
     if count > 5:
         return jsonify({"error": "Count must be lower than 5"}), 400
 
-    salons = (db.session.query(Salon).limit(count).all())
+    salons = db.session.query(Salon).limit(count).all()
 
     if not salons or len(salons) < count:
         return jsonify({"error": "Not enough salons available"}), 404
@@ -78,7 +77,7 @@ def get_top_salons(count):
 
 @bp.route("/type/", methods=["GET"])
 def get_salons_by_type():
-    type_name = request.args.get('type_name')
+    type_name = request.args.get("type_name")
 
     types = db.session.query(ServiceType.name).all()
     type_names = [t.name for t in types]
@@ -103,9 +102,9 @@ def get_salons_by_type():
 
 @bp.route("/browser/", methods=["GET"])
 def get_salons_browser():
-    where = request.args.get('where')
-    what = request.args.get('where')
-    date = request.args.get('date')
+    where = request.args.get("where")
+    what = request.args.get("where")
+    date = request.args.get("date")
 
     salons = db.session.query(Salon).all()
 
@@ -255,15 +254,41 @@ def get_last_week_income():
 
 def get_salon_by_distance(salons, where):
     location = geo.geocode(where).raw
-    lat = location['lat']
-    lon = location['lon']
+    lat = location["lat"]
+    lon = location["lon"]
 
     for salon in salons:
-        salon.distance_km = distance.distance(
-            (lat, lon),
-            (salon.address.latitude, salon.address.longitude)
-        ).km
+        salon.distance_km = distance.distance((lat, lon), (salon.address.latitude, salon.address.longitude)).km
 
     salon_sorted = sorted(salons, key=lambda x: x.distance_km)
 
     return salon_sorted
+
+
+def get_salon_by_date(salons, date):
+    date = datetime.strptime(date, "%Y-%m-%d")
+
+    filtered_salons = []
+    for salon in salons:
+        staff_ids = [
+            staff[0]
+            for staff in (
+                db.session.query(Specialist.id)
+                .join(Offer, Specialist.id == Offer.specialist_id)
+                .filter(Specialist.salon_id == salon.id)
+                .all()
+            )
+        ]
+        booked_appointments = (
+            db.session.query(Appointment)
+            .filter(
+                Appointment.specialist_id.in_(staff_ids),
+                Appointment.date == date,
+                Appointment.status != "cancelled",
+            )
+            .all()
+        )
+        if not booked_appointments:
+            filtered_salons.append(salon)
+
+    return filtered_salons
