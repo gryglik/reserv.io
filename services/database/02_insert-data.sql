@@ -57,9 +57,40 @@ INSERT INTO image (path, images_id) VALUES
     ('salon12.jpeg', 19),
     ('salon12v2.jpeg', 19),
     ('salon12v3.jpeg', 19),
-    ('salon13.jpg', 20),
-    ('salon14.jpg', 21),
-    ('salon15.jpg', 22);
+    ('salon13.jpeg', 20),
+    ('salon14.jpeg', 21),
+    ('salon15.jpeg', 22),
+-- Specialist images
+    ('specialist1.jpg', 23),
+    ('specialist2.jpg', 24),
+    ('specialist3.jpeg', 25),
+    ('specialist4.jpeg', 26),
+    ('specialist5.jpeg', 27),
+    ('specialist6.jpeg', 28),
+    ('specialist7.jpeg', 29),
+    ('specialist8.jpeg', 30),
+    ('specialist9.jpeg', 31),
+    ('specialist10.jpeg', 32),
+    ('specialist11.jpeg', 33),
+    ('specialist12.jpeg', 34),
+    ('specialist13.jpeg', 35),
+    ('specialist14.jpeg', 36),
+    ('specialist15.jpeg', 37),
+    ('specialist16.jpeg', 38),
+    ('specialist17.jpeg', 39),
+    ('specialist18.jpeg', 40),
+    ('specialist19.jpeg', 41),
+    ('specialist20.jpeg', 42),
+    ('specialist21.jpeg', 43),
+    ('specialist22.jpeg', 44),
+    ('specialist23.jpeg', 45),
+    ('specialist24.jpeg', 46),
+    ('specialist25.jpeg', 47),
+    ('specialist26.jpeg', 48),
+    ('specialist27.jpeg', 49),
+    ('specialist28.jpeg', 50),
+    ('specialist29.jpeg', 51),
+    ('specialist30.jpeg', 52);
 
 
 -- Service types
@@ -102,11 +133,11 @@ INSERT INTO "user" (name, surname, phone, email, permissions_id) VALUES
     ('Marcin', 'Krawczyk', '+48 456 789 012', 'marcin@email.com', 2),           -- Owner 3's salon specialist
     ('Anna', 'Zielińska', '+48 567 890 234', 'anna_zielinska@email.com', 2),    -- Owner 3's salon specialist
     ('Patryk', 'Szymański', '+48 678 901 345', 'patryk@email.com', 2),          -- Owner 3's salon specialist
-    ('Joanna', 'Dąbrowska', '+48 789 012 456', 'joanna_dabrowska@email.com', 2),-- Owner 3's salon specialist
+    ('Joanna', 'Dąbrowska', '+48 789 012 456', 'joanna_dabrowska@email.com', 2),-- Owner 3's salon specialist   21
     ('Marlena', 'Waszczuk', '+48 456 789 012', 'mar_waszczuk@email.com', 1),    -- Owner 4 Fryzjer
     ('Milena', 'Sobczyk', '+48 231 890 123', 'milenas@email.com', 2),           -- Owner 4's salon specialist 
     ('Agnieszka', 'Bąk', '+48 678 901 234', 'agnieszkabak@email.com', 2),       -- Owner 4's salon specialist
-    ('Tamara', 'Zodeń', '+48 456 789 012', 'tamarapraca@email.com', 1),         -- Owner 5 Fryzjer
+    ('Tamara', 'Zodeń', '+48 456 789 012', 'tamarapraca@email.com', 1),         -- Owner 5 Fryzjer              
     ('Tamara', 'Zodeń', '+48 456 789 012', 'tamarafryzjer@email.com', 2),       -- Owner 5's salon specialist
     ('Lena', 'Sęk', '+48 111 789 012', 'lena_sek@email.com', 1),                -- Owner 6 Yoga
     ('Gurobi', 'Yen', '+48 231 891 123', 'gurobi_yen@email.com', 2),            -- Owner 6's salon specialist 
@@ -244,13 +275,51 @@ INSERT INTO "service" (name, description, cost, "time", service_type_id, salon_i
 -- Specialists
 INSERT INTO "specialist" (user_id, salon_id, images_id) VALUES
     -- Salon 1 specialists
-    (2, 1, 1), 
-    (3, 1, 1),
-    (4, 1, 1),
+    (4, 1, 23), 
+    (5, 1, 24),
+    (6, 1, 25),
     -- Salon 2 specialists
-    (6, 2, 2),
-    (7, 2, 2),
-    (8, 2, 2);
+    (8, 2, 26),
+    (9, 2, 27),
+    (10, 2, 28)
+    -- Salon 3 specialists
+    (12, 3, 29),
+    (13, 3, 30),
+     -- Salon 4 specialists
+    (14, 4, 31),
+    (15, 4, 32),
+     -- Salon 5 specialists
+    (16, 5, 33),
+    (17, 5, 34),
+     -- Salon 6 specialists
+    (18, 6, 35),
+    (19, 6, 36),
+     -- Salon 7 specialists
+    (20, 7, 37),
+    (21, 7, 38),
+    -- Salon 8 specialists
+    (23, 8, 39),
+    (24, 8, 40),
+    -- Salon 9 specialists
+    (26, 9, 41),
+    -- Salon 10 specialists yoga
+    (28, 10, 42),
+    (29, 10, 43),
+     -- Salon 11 specialists massage
+    (31, 11, 44),
+    (32, 11, 45),
+    -- Salon 12 specialists dr irena
+    (34, 12, 46),
+    (35, 12, 47),
+     -- Salon 13 specialists
+    (36, 13, 48),
+    (37, 13, 49),
+    -- Salon 14 specialists cometic
+    (39, 14, 50),
+    (40, 14, 51),
+    -- Salon 15 specialists 
+    (41, 15, 51),
+    (42, 15 52);
 
 
 -- Offered services
