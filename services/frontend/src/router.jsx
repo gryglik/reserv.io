@@ -12,8 +12,9 @@ import BizMyBusinesses from "./pages/BizMyBusinesses/BizMyBusinesses"
 import BizTimetable from "./pages/BizTimetable/BizTimetable"
 import BizAddNewBusiness from "./pages/BizAddNewBusiness/BizAddNewBusiness"
 import BizBusiness from "./pages/BizBusiness/BizBusiness"
+import SpecialistAppointments from "./pages/SpecialistAppointments/SpecialistAppointments"
 import { createBrowserRouter, redirect } from "react-router-dom"
-import { customerAction as authenticationCustomerAction, businessAction as authenticationBusinessAction } from "./pages/AuthenticationPage/AuthenticationPage"
+import { customerAction as authenticationCustomerAction, businessAction as authenticationBusinessAction, specialistAction as authenticationSpecialistAction } from "./pages/AuthenticationPage/AuthenticationPage"
 import { loader as businessDataLoader } from "./pages/BusinessPage/BusinessPage"
 
 import { sendGetUserTypeRequest } from "./util/ApiCalls"
@@ -55,6 +56,7 @@ export function prepareRouter() {
             children: [
                 { index: true, element: <AuthenticationPage />, action: authenticationCustomerAction },
                 { path: "business", element: <AuthenticationPage />, action: authenticationBusinessAction },
+                { path: "specialist", element: <AuthenticationPage />, action: authenticationSpecialistAction },
                 { path: "logout", element: <LogOutPage /> },
             ]
         },
@@ -76,6 +78,16 @@ export function prepareRouter() {
             element: <BizAddNewBusiness />,
             loader: bizProtectedLoader,
         },
+        {
+            path: '/specialist',
+            errorElement: <ErrorPage />,
+            element: <RootLayout />,
+            loader: specialistProtectedLoader,
+            children: [
+                { index: true, loader: () => redirect('/specialist/appointments')},
+                { path: "appointments", element: <SpecialistAppointments /> },
+            ]
+        }
     ])
 }
 
@@ -89,6 +101,9 @@ function handleRedirectToAuthPage(userClass, request) {
     }
     else if (userClass === "owner") {
         return redirect(`/auth/business?returnTo=${encodedReturnTo}`);
+    }
+    else if (userClass == "specialist") {
+        return redirect(`/auth/specialist?returnTo=${encodedReturnTo}`);
     }
 }
 
@@ -120,4 +135,9 @@ async function clientProtectedLoader({ request }) {
 // Loader function for business protected routes
 async function bizProtectedLoader({ request }) {
     return isUserLoggedIn("owner", request);
+}
+
+
+async function specialistProtectedLoader({ request }) {
+    return isUserLoggedIn("specialist", request);
 }

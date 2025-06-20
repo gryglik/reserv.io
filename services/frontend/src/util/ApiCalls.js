@@ -94,6 +94,10 @@ export async function sendLogInBusinessRequest(logInData) {
     return sendLogInRequest(logInData, "owner");
 }
 
+export async function sendLogInSpecialistRequest(logInData) {
+    return sendLogInRequest(logInData, "specialist");
+}
+
 export async function sendLoginStatusRequest() {
     const link = API_BASE_URL + "/user/type";
 
@@ -114,7 +118,9 @@ export async function sendSignUpCustomerRequest(signUpData) {
 export async function sendSignUpBusinessRequest(signUpData) {
     return sendSignUpRequest(signUpData, "owner");
 }
-
+export async function sendSignUpSpecialistRequest(signUpData) {
+    return sendSignUpRequest(signUpData, "specialist");
+}
 export async function sendGetUserTypeRequest() {
     const link = API_BASE_URL + "/user/type";
 
