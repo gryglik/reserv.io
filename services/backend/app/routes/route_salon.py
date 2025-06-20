@@ -2,7 +2,8 @@ from ..db import db
 from flask import Blueprint, Response, request, session, jsonify
 from ..storage import storage, upload_object, allowed_file, clean_filename
 from minio.error import S3Error
-from sqlalchemy import func, case
+from geopy.geocoders import Nominatim
+from geopy import distance
 
 from datetime import datetime, timedelta
 import json
@@ -14,6 +15,7 @@ from ..serializers.salon_seralizer import SalonSerializer
 from datetime import datetime, timedelta
 
 bp = Blueprint("salon", __name__, url_prefix="/salon")
+geo = Nominatim(user_agent="tutorial")
 
 
 # URL
@@ -95,6 +97,24 @@ def get_salons_by_type():
     salons_with_counts.sort(key=lambda x: x[1], reverse=True)
 
     result = [SalonSerializer.serialize(salon) for salon, count in salons_with_counts]
+
+    return jsonify(result)
+
+
+@bp.route("/browser/", methods=["GET"])
+def get_salons_browser():
+    where = request.args.get('where')
+    what = request.args.get('where')
+    date = request.args.get('date')
+
+    salons = db.session.query(Salon).all()
+
+    if where is not None:
+        salons_by_dist = get_salon_by_distance(salons, where)
+
+    # if what is not None:
+    #     salons_by_dist = get_salon_by_content(salons, what)
+    result = [SalonSerializer.serialize(salon) for salon in salons_by_dist]
 
     return jsonify(result)
 
@@ -231,3 +251,19 @@ def get_last_week_income():
             incomes[appointment_date] += appointment.cost
 
     return incomes, 200
+
+
+def get_salon_by_distance(salons, where):
+    location = geo.geocode(where).raw
+    lat = location['lat']
+    lon = location['lon']
+
+    for salon in salons:
+        salon.distance_km = distance.distance(
+            (lat, lon),
+            (salon.address.latitude, salon.address.longitude)
+        ).km
+
+    salon_sorted = sorted(salons, key=lambda x: x.distance_km)
+
+    return salon_sorted
