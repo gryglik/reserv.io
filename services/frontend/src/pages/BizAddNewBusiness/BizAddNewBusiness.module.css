@@ -60,7 +60,7 @@
 }
 
 .submitBtn {
-  background-color: #222;
+  background-color: var(--first-color);
   color: white;
   padding: 0.8rem 1.2rem;
   border: none;
@@ -73,5 +73,5 @@
 }
 
 .submitBtn:hover {
-  background-color: #444;
+  background-color: var(--first-color-hover);
 }

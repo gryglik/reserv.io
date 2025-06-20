@@ -36,7 +36,7 @@ export default function BizNavigation() {
                 <NavigationLink path="/biz/timetable">
                     {t("navigation.timetable")}
                 </NavigationLink>
-                <NavigationLink path="/biz" end>
+                <NavigationLink path="/biz/statistics" end>
                     {t("navigation.statistics")}
                 </NavigationLink>
                 <LogoutButton>{t("navigation.logOut")}</LogoutButton>

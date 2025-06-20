@@ -63,7 +63,8 @@ export function prepareRouter() {
             element: <BizLayout />,
             loader: bizProtectedLoader,  // Protect all business routes
             children: [
-                { index: true, element: <BizStatistics /> },
+                { index: true, loader: () => redirect('/biz/mybusinesses')},
+                { path: "statistics", element: <BizStatistics /> },
                 { path: "mybusinesses", element: <BizMyBusinesses /> },
                 { path: "timetable", element: <BizTimetable /> },
                 { path: "mybusiness/:businessId", element: <BizBusiness />},
