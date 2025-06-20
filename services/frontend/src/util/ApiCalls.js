@@ -1,4 +1,5 @@
 import { StatusCodes } from "http-status-codes";
+import { dateToString } from "./dateOperations";
 
 const API_BASE_URL = "http://localhost:8000"
 
@@ -153,93 +154,32 @@ export async function sendLogoutRequest() {
 }
 
 export async function fetchAvailabilityForWeek(businessId, personnelId, weekStartDate) {
-    console.log("fetchAvailabilityForWeek", businessId, personnelId, weekStartDate);
-    return new Promise((resolve) => {
-        setTimeout(() => {
-            resolve({
-                businessId,
-                personnelId,
-                weekStartDate,
-                availability: [
-                    {
-                        date: new Date(weekStartDate),
-                        slots: [
-                            { start: "09:00", end: "10:00" },
-                            { start: "10:00", end: "11:00" },
-                            { start: "11:00", end: "12:00" },
-                        ],
-                        percentageBooked: 0.2
-                    },
-                    {
-                        date: new Date(weekStartDate + 24 * 60 * 60 * 1000),
-                        slots: [
-                            { start: "19:00", end: "20:00" },
-                            { start: "20:00", end: "21:00" },
-                            { start: "21:00", end: "22:00" },
-                        ],
-                        percentageBooked: 0.5
-                    },
-                    {
-                        date: new Date(weekStartDate + 2 * 24 * 60 * 60 * 1000),
-                        slots: [
-                            { start: "09:00", end: "10:00" },
-                            { start: "10:00", end: "11:00" },
-                            { start: "11:00", end: "12:00" },
-                        ],
-                        percentageBooked: 0.8
-                    },
-                    {
-                        date: new Date(weekStartDate + 3 * 24 * 60 * 60 * 1000),
-                        slots: [
-                            { start: "09:00", end: "10:00" },
-                            { start: "10:00", end: "11:00" },
-                            { start: "11:00", end: "12:00" },
-                        ],
-                        percentageBooked: 0.9
-                    },
-                    {
-                        date: new Date(weekStartDate + 4 * 24 * 60 * 60 * 1000),
-                        slots: [
-                            { start: "09:00", end: "10:00" },
-                            { start: "10:00", end: "11:00" },
-                            { start: "11:00", end: "12:00" },
-                        ],
-                        percentageBooked: 1
-                    },
-                    {
-                        date: new Date(weekStartDate + 5 * 24 * 60 * 60 * 1000),
-                        slots: [
-                            { start: "09:00", end: "10:00" },
-                            { start: "10:00", end: "11:00" },
-                            { start: "11:00", end: "12:00" },
-                        ],
-                        percentageBooked: 0.3
-                    },
-                    {
-                        date: new Date(weekStartDate + 6 * 24 * 60 * 60 * 1000),
-                        slots: [
-                            { start: "09:00", end: "10:00" },
-                            { start: "10:00", end: "11:00" },
-                            { start: "11:00", end: "12:00" },
-                        ],
-                        percentageBooked: 0.4
-                    }
-                ]
-            });
-        }, 1000);
+    const endDate = new Date(weekStartDate);
+    endDate.setDate(endDate.getDate() + 6);
+    const link = API_BASE_URL + `/timeslot/free/for-specialist?specialist_id=${personnelId}&start_date=${dateToString(weekStartDate)}&end_date=${dateToString(endDate)}`;
+
+    const response = await fetch(link, {
+        method: "GET",
+        headers: {
+            "Content-Type": "application/json",
+        },
+        credentials: 'include', // Add this to send and receive cookies
     });
+
+    return response;
 }
 
-export async function sendBookingRequest(personnelId, businessId, serviceId, date, time) {
-    console.log("sendBookingRequest", personnelId, businessId, serviceId, date, time);
-    return new Promise((resolve) => {
-        setTimeout(() => {
-            resolve(new Response(JSON.stringify({ success: true }), {
-                status: StatusCodes.OK,
-                headers: { "Content-Type": "application/json" }
-            }));
-        }, 2000);
-    });
+export async function sendBookingRequest(personelId, businessId, serviceId, date, time) {
+    const link = API_BASE_URL + `/appointment/make?specialist_id=${personelId}&service_id=${serviceId}&date=${dateToString(date)}&start_time=${time.start}&end_time=${time.end}`;
+    // console.log("sendBookingRequest", personnelId, businessId, serviceId, date, time);
+    // return new Promise((resolve) => {
+    //     setTimeout(() => {
+    //         resolve(new Response(JSON.stringify({ success: true }), {
+    //             status: StatusCodes.OK,
+    //             headers: { "Content-Type": "application/json" }
+    //         }));
+    //     }, 2000);
+    // });
 
 }
 

@@ -5,7 +5,7 @@ import { StatusCodes } from "http-status-codes";
 
 import classes from "./BookingForm.module.css"
 
-export default function BookingForm({ businessId, serviceId, personnelId }) {
+export default function BookingForm({ businessId, serviceId, personelId }) {
     const [isBookingBeingSent, setIsBookingBeingSent] = useState(false);
     const [isBookingFinishedSuccessfully, setIsBookingFinishedSuccessfully] = useState(false);
     const [errorMessage, setErrorMessage] = useState(null);
@@ -28,7 +28,7 @@ export default function BookingForm({ businessId, serviceId, personnelId }) {
 
     async function handleConfirm() {
         setIsBookingBeingSent(true);
-        const response = await sendBookingRequest(personnelId, businessId, serviceId, selectedDate, selectedTime);
+        const response = await sendBookingRequest(personelId, businessId, serviceId, selectedDate, selectedTime);
         if (response.status !== StatusCodes.OK) {
             console.error("Booking failed:", response);
             setIsBookingBeingSent(false);
@@ -52,9 +52,10 @@ export default function BookingForm({ businessId, serviceId, personnelId }) {
     async function handleFetchingAvailability() {
 
         try {
-            const startDate = todaysDate.getTime() + fetchedWeeksAvailabitlity.current.length * 7 * 24 * 60 * 60 * 1000;
-            const response = await fetchAvailabilityForWeek(businessId, personnelId, startDate);
-            fetchedWeeksAvailabitlity.current.push(response.availability);
+            const startDate = new Date(todaysDate.getTime() + fetchedWeeksAvailabitlity.current.length * 7 * 24 * 60 * 60 * 1000);
+            const response = await fetchAvailabilityForWeek(businessId, personelId, startDate);
+            const responseJson = await response.json();
+            fetchedWeeksAvailabitlity.current.push(responseJson.availability);
             wasFirstWeekFetched.current = true;
 
             return convertAvailabilityToDateButtons(response.availability);
@@ -66,10 +67,10 @@ export default function BookingForm({ businessId, serviceId, personnelId }) {
     function convertAvailabilityToDateButtons(availability) {
         return availability.map((daysAvailability) =>
             <DayButton
-            date={daysAvailability.date}
-            onClick={() => handleDateSelected(daysAvailability.date)}
-            percentageBooked={daysAvailability.percentageBooked}
-            isActive={ daysAvailability.date.toDateString() === selectedDate.toDateString() }
+                date={daysAvailability.date}
+                onClick={() => handleDateSelected(daysAvailability.date)}
+                percentageBooked={daysAvailability.percentageBooked}
+                isActive={daysAvailability.date.toDateString() === selectedDate.toDateString()}
             />)
     }
 
@@ -157,7 +158,7 @@ function ConfirmationSection({ onConfirm }) {
 
 }
 
-function DayButton({ date, onClick, percentageBooked, isActive}) {
+function DayButton({ date, onClick, percentageBooked, isActive }) {
     return (
         <button
             className={`${classes.dayButton} ${isActive ? 'active' : ""}`}
