@@ -27,7 +27,7 @@ export default function Navigation() {
     return (<div className={classes.navigation}>
         <Logo />
         <div className={classes.divOfLinks}>
-            <LanguageSwitcher />
+            {/* <LanguageSwitcher /> */}
             <NavigationLink path="/" end>{t("navigation.home")}</NavigationLink>
             <NavigationLink path="/search">{t("navigation.search")}</NavigationLink>
             {isLoggedIn && <NavigationLink path="/dashboard">{t("navigation.dashboard")}</NavigationLink>}

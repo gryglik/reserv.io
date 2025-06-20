@@ -114,11 +114,11 @@ def test_make_appointment_for_user(app, client):  # noqa: F811
 
         appointments = db.session.query(Appointment).filter(Appointment.client_id == client_id).all()
         assert len(appointments) == starting_count + 1
-        assert appointments[2].specialist_id == 1
-        assert appointments[2].service_id == 1
-        assert appointments[2].date == "2025-01-02"
-        assert appointments[2].timeslot.start_hourtime == "8:00"
-        assert appointments[2].timeslot.end_hourtime == "9:00"
+        assert appointments[3].specialist_id == 1
+        assert appointments[3].service_id == 1
+        assert appointments[3].date == "2025-01-02"
+        assert appointments[3].timeslot.start_hourtime == "8:00"
+        assert appointments[3].timeslot.end_hourtime == "9:00"
 
 
 def test_cancel_appointment_for_user(app, client):  # noqa: F811
@@ -129,7 +129,7 @@ def test_cancel_appointment_for_user(app, client):  # noqa: F811
         a = db.session.query(Appointment).filter(Appointment.id == 1).one_or_none()
         assert a.status == "confirmed"
 
-        response = client.post("/appointment/cancel?appointment_id=1")
+        response = client.post("/appointment/cancel-as-user?appointment_id=1")
         assert response.status_code == 200
         assert response.data.decode() == "Appointment cancelled successfully"
 

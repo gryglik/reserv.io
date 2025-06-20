@@ -7,8 +7,8 @@
 - Właścicielom oferuje kontrolę nad salonami w jego posiadaniu w jednym miejscu, a w tym: zarządzanie personelem salonów, harmonogramem pracowników i ich usługami. Udostępnia również wgląd w statyski związane z przychodem placówek. 
 
 ## Technologie
-- Baza danych - Postgres & Minio ([DOKUMENTACJA](services/backend/README.md))
-- Backend - Flask &  SQLAlchemy ([DOKUMENTACJA](services/database/README.md))
+- Baza danych - Postgres & Minio ([DOKUMENTACJA](services/database/README.md))
+- Backend - Flask &  SQLAlchemy ([DOKUMENTACJA](services/backend/README.md))
 - Frontend - React.js
 
 ## Zrealizowane funkcjonalności

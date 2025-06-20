@@ -4,7 +4,7 @@ import AuthenticationForm from "../../components/AuthenticationForm/Authenticati
 
 import { redirect } from "react-router-dom";
 import { StatusCodes } from "http-status-codes"
-import { sendLogInCustomerRequest, sendLogInBusinessRequest, sendSignUpCustomerRequest, sendSignUpBusinessRequest } from "../../util/ApiCalls"
+import { sendLogInCustomerRequest, sendLogInBusinessRequest, sendSignUpCustomerRequest, sendSignUpBusinessRequest, sendLogInSpecialistRequest, sendSignUpSpecialistRequest } from "../../util/ApiCalls"
 
 export default function AuthenticationPage() {
     return (
@@ -20,6 +20,10 @@ export async function customerAction({ request }) {
 
 export async function businessAction({ request }) {
     return action(request, processSendingBusinessLogInRequest, processSendingBusinessSignUpRequest);
+}
+
+export async function specialistAction({request}) {
+    return action(request, processSendingSpecialistLogInRequest, processSendingSpecialistSignUpRequest);
 }
 
 export async function action(request, processSendingLogIn, processSendingSignUp) {
@@ -148,4 +152,27 @@ async function processSendingBusinessSignUpRequest(authData) {
     }
 
     return sendSignUpBusinessRequest(signUpData);
+}
+
+async function processSendingSpecialistLogInRequest(authData) {
+
+    const logInData = {
+        email: authData.get('email'),
+        password: authData.get('password')
+    }
+
+    return sendLogInSpecialistRequest(logInData);
+}
+
+async function processSendingSpecialistSignUpRequest(authData) {
+    isSignUpDataValid(authData)
+    const signUpData = {
+        name: authData.get('firstName'),
+        surname: authData.get('lastName'),
+        phone: authData.get('phoneNumber'),
+        email: authData.get('email'),
+        password: authData.get('password')
+    }
+
+    return sendSignUpSpecialistRequest(signUpData);
 }

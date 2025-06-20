@@ -9,10 +9,9 @@ from datetime import datetime, timedelta
 import json
 import os
 
-from ..models import Salon, Address, Owner, User, Images, Image, Appointment, Specialist, ServiceType, Service
+from ..models import Salon, Address, Owner, User, Images, Image, Appointment, Specialist, ServiceType, Offer, Availability, Timeslot
 from ..serializers.salon_seralizer import SalonSerializer
 
-from datetime import datetime, timedelta
 
 bp = Blueprint("salon", __name__, url_prefix="/salon")
 geo = Nominatim(user_agent="tutorial")
@@ -66,7 +65,7 @@ def get_top_salons(count):
     if count > 5:
         return jsonify({"error": "Count must be lower than 5"}), 400
 
-    salons = (db.session.query(Salon).limit(count).all())
+    salons = db.session.query(Salon).limit(count).all()
 
     if not salons or len(salons) < count:
         return jsonify({"error": "Not enough salons available"}), 404
@@ -78,7 +77,7 @@ def get_top_salons(count):
 
 @bp.route("/type/", methods=["GET"])
 def get_salons_by_type():
-    type_name = request.args.get('type_name')
+    type_name = request.args.get("type_name")
 
     types = db.session.query(ServiceType.name).all()
     type_names = [t.name for t in types]
@@ -103,18 +102,23 @@ def get_salons_by_type():
 
 @bp.route("/browser/", methods=["GET"])
 def get_salons_browser():
-    where = request.args.get('where')
-    what = request.args.get('where')
-    date = request.args.get('date')
+    where = request.args.get("where")
+    what = request.args.get("where")
+    date = request.args.get("date")
 
     salons = db.session.query(Salon).all()
 
     if where is not None:
-        salons_by_dist = get_salon_by_distance(salons, where)
+        salons = get_salon_by_distance(salons, where)
+
+    if date is not None:
+        if datetime.now().date() > datetime.strptime(date, "%Y-%m-%d").date():
+            return jsonify({"error": "Date cannot be in the past"}), 400
+        salons = get_salon_by_date(salons, date)
 
     # if what is not None:
-    #     salons_by_dist = get_salon_by_content(salons, what)
-    result = [SalonSerializer.serialize(salon) for salon in salons_by_dist]
+    #     salons = get_salon_by_content(salons, what)
+    result = [SalonSerializer.serialize(salon) for salon in salons]
 
     return jsonify(result)
 
@@ -248,22 +252,55 @@ def get_last_week_income():
         appointment_date = appointment.date
 
         if appointment_date in incomes:
-            incomes[appointment_date] += appointment.cost
+            incomes[appointment_date] += appointment.service.cost
 
     return incomes, 200
 
 
 def get_salon_by_distance(salons, where):
     location = geo.geocode(where).raw
-    lat = location['lat']
-    lon = location['lon']
+    lat = location["lat"]
+    lon = location["lon"]
 
     for salon in salons:
-        salon.distance_km = distance.distance(
-            (lat, lon),
-            (salon.address.latitude, salon.address.longitude)
-        ).km
+        salon.distance_km = distance.distance((lat, lon), (salon.address.latitude, salon.address.longitude)).km
 
     salon_sorted = sorted(salons, key=lambda x: x.distance_km)
 
     return salon_sorted
+
+
+def get_salon_by_date(salons, date):
+    date = datetime.strptime(date, "%Y-%m-%d")
+
+    filtered_salons = []
+    for salon in salons:
+        everyone_occupied = True
+
+        staff_ids = [staff[0] for staff in (db.session.query(Specialist.id).filter(Specialist.salon_id == salon.id).all())]
+        for staff_id in staff_ids:
+            booked_timeslot_ids = [
+                row[0]
+                for row in (
+                    db.session.query(Appointment.timeslot_id)
+                    .filter(Appointment.specialist_id == staff_id, Appointment.status != "cancelled", Appointment.date == date)
+                    .all()
+                )
+            ]
+            open_timeslots = (
+                db.session.query(Timeslot)
+                .join(Availability, Timeslot.id == Availability.timeslot_id)
+                .filter(
+                    Availability.specialist_id == staff_id,
+                    Timeslot.id.notin_(booked_timeslot_ids),
+                )
+                .all()
+            )
+            if open_timeslots is not None and len(open_timeslots) > 0:
+                everyone_occupied = False
+                break
+
+        if not everyone_occupied:
+            filtered_salons.append(salon)
+
+    return filtered_salons
