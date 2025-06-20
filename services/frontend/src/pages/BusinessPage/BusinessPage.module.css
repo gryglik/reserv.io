@@ -1,15 +1,14 @@
 .businessPageNarrow,
 .businessPageNormal {
-    min-height: 100vh;
-    width: 100vw;
+    margin: var(--margin);
+    padding: var(--padding);
     display: flex;
-    gap: 10px;
+    gap: var(--gap);
 }
 
 .businessPageNormal {
     flex-direction: row;
     justify-content: center;
-
 }
 
 .businessPageNarrow {
@@ -20,6 +19,9 @@
 .mainPanel {
     width: 70%;
     max-width: 800px;
+    display: flex;
+    flex-direction: column;
+    gap: var(--gap);
 }
 
 .imageSlider {
@@ -27,10 +29,53 @@
     aspect-ratio: 16/9;
 }
 
+.servicesPanel {
+    display: flex;
+    flex-direction: column;
+    background-color: var(--second-layer-color);
+    border-radius: var(--border-radius);
+    padding: var(--xl-padding);
+    gap: var(--xl-gap);
+    box-shadow: var(--default-shadow);
+}
+
+.personnelIcon {
+    box-shadow: var(--hover-shadow) !important;
+    border-radius: var(--border-radius);
+}
+
+.servicesTile {
+    background-color: var(--first-layer-color);
+    padding: var(--padding);
+    border-radius: var(--border-radius);
+    box-shadow: var(--default-shadow);
+}
+
+.reviewsPanel {
+    display: flex;
+    flex-direction: column;
+    background-color: var(--second-layer-color);
+    border-radius: var(--border-radius);
+    padding: var(--xl-padding);
+    box-shadow: var(--default-shadow);
+}
+
+.review {
+    background-color: var(--first-layer-color);
+    padding: var(--padding);
+    border-radius: var(--border-radius);
+    box-shadow: var(--default-shadow);
+}
+
 .informationPanel {
-    width: 200px;
+    background-color: var(--second-layer-color);
+    padding: var(--xl-padding);
+    gap: var(--s-gap);
+    border-radius: var(--border-radius);
+    box-shadow: var(--default-shadow);
 }
 
 .map {
     width: 100%;
+    border-radius: var(--border-radius);
 }

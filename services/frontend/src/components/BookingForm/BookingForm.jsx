@@ -3,6 +3,8 @@ import { useState, useRef } from "react";
 import { fetchAvailabilityForWeek, sendBookingRequest } from "../../util/ApiCalls";
 import { StatusCodes } from "http-status-codes";
 
+import classes from "./BookingForm.module.css"
+
 export default function BookingForm({ businessId, serviceId, personnelId }) {
     const [isBookingBeingSent, setIsBookingBeingSent] = useState(false);
     const [isBookingFinishedSuccessfully, setIsBookingFinishedSuccessfully] = useState(false);
@@ -62,8 +64,15 @@ export default function BookingForm({ businessId, serviceId, personnelId }) {
     }
 
     function convertAvailabilityToDateButtons(availability) {
-        return availability.map((daysAvailability) => <DayButton date={daysAvailability.date} onClick={() => handleDateSelected(daysAvailability.date)} percentageBooked={daysAvailability.percentageBooked} />)
+        return availability.map((daysAvailability) =>
+            <DayButton
+            date={daysAvailability.date}
+            onClick={() => handleDateSelected(daysAvailability.date)}
+            percentageBooked={daysAvailability.percentageBooked}
+            isActive={ daysAvailability.date.toDateString() === selectedDate.toDateString() }
+            />)
     }
+
     function daysBetween(date1, date2) {
         const msPerDay = 1000 * 60 * 60 * 24;
         const timeDiff = Math.abs(date2 - date1);
@@ -97,10 +106,16 @@ export default function BookingForm({ businessId, serviceId, personnelId }) {
     }
     else {
         conditionalContent.push(
+            <h2 key="selectDate">Select a date:</h2>
+        );
+
+        conditionalContent.push(
             <HorizontalScroll
                 children={[]}
                 getMorePages={handleLoadMoreWeeks}
                 totalPages={100}
+                controlButtonClassName={classes.controlButton}
+                horizonalScrollContainerClassName={classes.horizontalScrollContainer}
             />
         )
 
@@ -111,6 +126,8 @@ export default function BookingForm({ businessId, serviceId, personnelId }) {
                 const timeSlotReactComponents = timeSlotsPerSelectedDate.map((timeSlot) =>
                     <TimeSlotButton key={timeSlot.id} timeSlot={timeSlot} onClick={() => handleTimeSelected(timeSlot)} />)
                 const timeSlotsComponentsInSubArrays = convertArrayToArrayOfSubArrays(timeSlotReactComponents, 7);
+
+                conditionalContent.push(<h2 key="selectTime">Select a time:</h2>);
 
                 conditionalContent.push(<HorizontalScroll
                     children={timeSlotsComponentsInSubArrays}
@@ -125,21 +142,30 @@ export default function BookingForm({ businessId, serviceId, personnelId }) {
     }
 
     return (
-        <div>
+        <div className={classes.bookingForm}>
+            <h1>Book an appointment</h1>
             {conditionalContent}
         </div>
     );
 }
 
 function ConfirmationSection({ onConfirm }) {
-    return <div>
-        <h1>confir everything here</h1>
-        <button onClick={onConfirm}>Confirm</button>
-    </div>
+    return <div className={classes.confirmationSection}>
+        <h1>Confirm everything here</h1>
+        <button className={'primary'} onClick={onConfirm}>Confirm</button>
+    </div>;
+
 }
 
-function DayButton({ date, onClick, percentageBooked }) {
-    return <button onClick={onClick}>{date.toDateString()} - {percentageBooked * 100}% booked</button>
+function DayButton({ date, onClick, percentageBooked, isActive}) {
+    return (
+        <button
+            className={`${classes.dayButton} ${isActive ? 'active' : ""}`}
+            onClick={onClick}
+        >
+            {date.toDateString()} - {percentageBooked * 100}% booked
+        </button>
+    );
 }
 
 function TimeSlotButton({ timeSlot, onClick }) {

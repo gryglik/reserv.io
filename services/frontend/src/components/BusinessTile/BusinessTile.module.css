@@ -1,8 +1,7 @@
 .businessTile {
     height: 300px;
-    width: 70%;
-    max-width: 700px;
-
+    width: 80%;
+    max-width: 1000px;
     display: flex;
 
     border: var(--border);
@@ -31,7 +30,7 @@
 }
 
 .contentFrame {
-    flex-grow: 1;
+    flex-grow: 2;
     flex-shrink: 0;
     height: 100%;
     display: flex;

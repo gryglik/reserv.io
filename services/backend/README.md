@@ -46,6 +46,8 @@ Domyślnie: `False`
 - [Endpoints](#endpoints)
   - [GET /info/types](#get-types)
   - [GET /salon?salon_id=<id>](#get-salon)
+  - [GET /salon/type/?type_name=<stpr>](#get-salon-type)
+  - [GET /salon/top/<count>](#get-salon-top)
   - [GET /salon/owner](#get-owner-salons)
   - [POST /salon/create](#post-create-salon)
   - [GET /salon/last-week-incomes](#get-salon-incomes)
@@ -234,6 +236,110 @@ http://localhost:8000/salon/owner
     }
 ]
 ```
+
+### 🔹 GET `/salon/type/?type_name=<type>`
+<a id="get-salon-type"></a>
+http://localhost:8000/salon/type/?type_name=Fryzjer
+
+**Opis:** Zwraca listę salonów, które mają chociaż jedną usługę z tej kategorii, jeśli jest ich więcej to zwraca od tych, które mają ich najwięcej.
+
+**Przykładowa odpowiedź (200):**
+```json
+[
+    {
+        "id": 1,
+        "image_paths": [
+            "http://127.0.0.1:5000/info/images/fryzjer.jpg"
+        ],
+        "name": "Wolę kręcone",
+        "phone": "+48 223 456 789",
+        "type": "fryzjer",
+        "address": "Leśna 56B 00-003 Warszawa",
+        "services": [
+            {
+                "id": 1,
+                "name": "Damskie włosy długie: strzyżenie",
+                "description": "Mycie włosów i strzyżenie",
+                "cost": 150,
+                "time": "1h"
+            },
+        ...
+        ],
+        "personel": [
+            {
+                "id": 1,
+                "name": "Anna",
+                "surname": "Nowak",
+                "offers": [
+                    {
+                        "service_id": 1
+                    }
+                ]
+            },
+           ...
+        ]
+    }
+]
+```
+
+
+
+
+### 🔹 GET `/salon/top/<count>`
+<a id="get-salon-top"></a>
+http://localhost:8000/salon/top/<count>
+
+**Opis:** Zwraca listę najlepszych salonów. Minimalnie 1 maksymalnie 5. Zwraca błąd *404* jeśli nie ma wystarczającej liczby najlepszych salonów.
+
+**Przykładowa odpowiedź (200):**
+```json
+[
+    {
+        "id": 1,
+        "image_paths": [
+            "http://127.0.0.1:5000/info/images/fryzjer.jpg"
+        ],
+        "name": "Wolę kręcone",
+        "phone": "+48 223 456 789",
+        "type": "fryzjer",
+        "address": "Leśna 56B 00-003 Warszawa",
+        "services": [
+            {
+                "id": 1,
+                "name": "Damskie włosy długie: strzyżenie",
+                "description": "Mycie włosów i strzyżenie",
+                "cost": 150,
+                "time": "1h"
+            },
+        ...
+        ],
+        "personel": [
+            {
+                "id": 1,
+                "name": "Anna",
+                "surname": "Nowak",
+                "offers": [
+                    {
+                        "service_id": 1
+                    }
+                ]
+            },
+           ...
+        ]
+    }
+]
+```
+
+### 400 Wrong count
+
+Jeśli mniej niż 1 salon lub więcej niż 5.
+
+
+### 404 Not Found
+
+Jeśli nie znaleziono salonów.
+
+
 
 ### 🏗 POST `/salon/create`
 <a id="post-create-salon"></a>

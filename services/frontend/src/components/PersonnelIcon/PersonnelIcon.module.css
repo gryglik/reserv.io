@@ -20,4 +20,7 @@
     margin: 0;
     margin-bottom: 10px;
     gap: 1rem;
+    border-radius: var(--border-radius);
+    padding: var(--xs-padding);
+    box-shadow: var(--default-shadow);
 }

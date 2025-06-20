@@ -41,7 +41,7 @@ function InformationTab({ businessData }) {
     const { t } = useTranslation("components");
 
     return (
-        <div>
+        <div class>
             <h2>{businessData.category}</h2>
             <h5>{businessData.address}</h5>
             {/* <ServicesTags tags={businessData.services} /> */}
