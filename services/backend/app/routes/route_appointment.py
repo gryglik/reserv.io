@@ -202,8 +202,8 @@ def cancel_appointment_for_specialist():
     elif appointment.specialist_id != specialist_id:
         return "Appointment isn't yours", 403
 
-    elif appointment.status == "confirmed":
-        return "Appointment already confirmed", 409
+    elif appointment.status == "cancelled":
+        return "Appointment already cancelled", 409
 
     else:
         appointment.status = "cancelled"

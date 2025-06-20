@@ -544,7 +544,12 @@ INSERT INTO "timeslot" (start_hourtime, end_hourtime) VALUES
     ('8:00', '10:00'), --41
     ('10:00', '12:00'), --42
     ('12:00', '14:00'), --43
-    ('14:00', '16:00'); --44
+    ('14:00', '16:00'), --44
+    -- 2.5 hour timeslots
+    ('8:00', '10:30'), --45
+    ('10:30', '13:00'), --46
+    ('13:00', '15:30'), --47
+    ('15:30', '18:00'); --48
 
 
 -- Availability
@@ -563,14 +568,34 @@ INSERT INTO "availability" (specialist_id, timeslot_id) VALUES
     (5, 9), (5, 10), (5, 11), (5, 12), (5, 13), (5, 14), (5, 15), (5, 16),
     -- Specialist 6 30 minute slots from 8:00 to 16:00 (mustache or hair with machine)
     (6, 1), (6, 2), (6, 3), (6, 4), (6, 5), (6, 6), (6, 7), (6, 8),
-    (6, 9), (6, 10), (6, 11), (6, 12), (6, 13), (6, 14), (6, 15), (6, 16);
-
--- Reviews
--- TODO: Add reviews
+    (6, 9), (6, 10), (6, 11), (6, 12), (6, 13), (6, 14), (6, 15), (6, 16),
+    (7, 45), (7, 45), (7, 47), (7, 48),
+    (8, 45), (8, 45), (8, 47), (8, 48),
+    (9, 45), (9, 45), (9, 47), (9, 48),
+    (10, 45), (10, 45), (10, 47), (10, 48),
+    (11, 45), (11, 45), (11, 47), (11, 48),
+    (12, 45), (12, 45), (12, 47), (12, 48),
+    (13, 45), (13, 45), (13, 47), (13, 48),
+    (14, 45), (14, 45), (14, 47), (14, 48),
+    (15, 45), (15, 45), (15, 47), (15, 48),
+    (16, 45), (16, 45), (16, 47), (16, 48),
+    (17, 45), (17, 45), (17, 47), (17, 48),
+    (18, 45), (18, 45), (18, 47), (18, 48),
+    (19, 45), (19, 45), (19, 47), (19, 48),
+    (20, 45), (20, 45), (20, 47), (20, 48),
+    (21, 45), (21, 45), (21, 47), (21, 48),
+    (22, 45), (22, 45), (22, 47), (22, 48),
+    (23, 45), (23, 45), (23, 47), (23, 48),
+    (24, 45), (24, 45), (24, 47), (24, 48),
+    (25, 45), (25, 45), (25, 47), (25, 48),
+    (26, 45), (26, 45), (26, 47), (26, 48),
+    (27, 45), (27, 45), (27, 47), (27, 48),
+    (28, 45), (28, 45), (28, 47), (28, 48),
+    (29, 45), (29, 45), (29, 47), (29, 48),
+    (30, 45), (30, 45), (30, 47), (30, 48);
 
 
 -- -- Appointments
--- -- TODO: Add review id
 INSERT INTO "appointment" (status, deposit_status, date, client_id, specialist_id, service_id, timeslot_id) VALUES
     -- Client 1 appointments
     ('confirmed', 'paid', '2025-01-01', 1, 1, 1, 17), -- Damskie włosy długie: strzyżenie
@@ -579,7 +604,27 @@ INSERT INTO "appointment" (status, deposit_status, date, client_id, specialist_i
     -- Client 2 appointments
     ('confirmed', 'paid', '2025-01-01', 2, 4, 4, 26), -- Strzyżenie włosów
     ('pending', 'not_paid', '2025-01-01', 2, 5, 4, 1), -- Strzyżenie brody
-    ('cancelled', 'not_paid', '2025-01-01', 2, 6, 5, 2); -- Strzyżenie wąsów
+    ('cancelled', 'not_paid', '2025-01-01', 2, 6, 5, 2), -- Strzyżenie wąsów
+    
+    -- Last week appointments for salon 1 and client 2 and one type of appointment
+    ('confirmed', 'paid', '2025-06-14', 2, 1, 1, 17), -- Damskie włosy długie: strzyżenie
+    ('confirmed', 'paid', '2025-06-15', 2, 1, 1, 17), -- Damskie włosy długie: strzyżenie
+    ('confirmed', 'paid', '2025-06-15', 2, 1, 1, 18), -- Damskie włosy długie: strzyżenie
+    ('confirmed', 'paid', '2025-06-16', 2, 1, 1, 17), -- Damskie włosy długie: strzyżenie
+    ('confirmed', 'paid', '2025-06-16', 2, 1, 1, 18), -- Damskie włosy długie: strzyżenie
+    ('confirmed', 'paid', '2025-06-16', 2, 1, 1, 19), -- Damskie włosy długie: strzyżenie
+    ('confirmed', 'paid', '2025-06-17', 2, 1, 1, 17), -- Damskie włosy długie: strzyżenie
+    ('confirmed', 'paid', '2025-06-17', 2, 1, 1, 18), -- Damskie włosy długie: strzyżenie
+    ('confirmed', 'paid', '2025-06-18', 2, 1, 1, 17), -- Damskie włosy długie: strzyżenie
+    ('confirmed', 'paid', '2025-06-18', 2, 1, 1, 18), -- Damskie włosy długie: strzyżenie
+    ('confirmed', 'paid', '2025-06-19', 2, 1, 1, 17), -- Damskie włosy długie: strzyżenie
+    ('confirmed', 'paid', '2025-06-19', 2, 1, 1, 18), -- Damskie włosy długie: strzyżenie
+    ('confirmed', 'paid', '2025-06-19', 2, 1, 1, 19), -- Damskie włosy długie: strzyżenie
+    ('confirmed', 'paid', '2025-06-20', 2, 1, 1, 17), -- Damskie włosy długie: strzyżenie
+    ('confirmed', 'paid', '2025-06-20', 2, 1, 1, 18), -- Damskie włosy długie: strzyżenie
+    ('confirmed', 'paid', '2025-06-20', 2, 1, 1, 19), -- Damskie włosy długie: strzyżenie
+    ('confirmed', 'paid', '2025-06-20', 2, 1, 1, 20), -- Damskie włosy długie: strzyżenie
+    ('confirmed', 'paid', '2025-06-20', 1, 1, 1, 1); -- Damskie włosy długie: strzyżenie
 
 -- Reviews
 INSERT INTO "review" (stars, comment, appointment_id, images_id) VALUES
@@ -591,6 +636,5 @@ INSERT INTO "review" (stars, comment, appointment_id, images_id) VALUES
     (1, 'Nie polecam. Gość ogolił mnie na łyso.', 4, 4), -- Strzyżenie włosów
     (4, 'Dobra jakość usług, ale czas oczekiwania był długi.', 5, 5), -- Strzyżenie brody
     (2, 'Fajny salon.', 6, 6); -- Strzyżenie wąsów
-
 
 COMMIT;

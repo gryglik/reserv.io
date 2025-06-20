@@ -49,8 +49,7 @@ CREATE TABLE IF NOT EXISTS public.appointment
     service_id      bigint NOT NULL,
 
     PRIMARY KEY (id),
-    UNIQUE (review_id),
-    UNIQUE (timeslot_id)
+    UNIQUE (review_id)
 );
 
 CREATE TABLE IF NOT EXISTS public.timeslot

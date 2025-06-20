@@ -252,7 +252,7 @@ def get_last_week_income():
         appointment_date = appointment.date
 
         if appointment_date in incomes:
-            incomes[appointment_date] += appointment.cost
+            incomes[appointment_date] += appointment.service.cost
 
     return incomes, 200
 
