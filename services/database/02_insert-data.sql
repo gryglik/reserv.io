@@ -26,6 +26,37 @@ INSERT INTO images DEFAULT VALUES RETURNING id;
 INSERT INTO images DEFAULT VALUES RETURNING id; 
 INSERT INTO images DEFAULT VALUES RETURNING id; 
 INSERT INTO images DEFAULT VALUES RETURNING id; 
+-- Image group for specialists
+INSERT INTO images DEFAULT VALUES RETURNING id; 
+INSERT INTO images DEFAULT VALUES RETURNING id; 
+INSERT INTO images DEFAULT VALUES RETURNING id; 
+INSERT INTO images DEFAULT VALUES RETURNING id; 
+INSERT INTO images DEFAULT VALUES RETURNING id; 
+INSERT INTO images DEFAULT VALUES RETURNING id; 
+INSERT INTO images DEFAULT VALUES RETURNING id; 
+INSERT INTO images DEFAULT VALUES RETURNING id; 
+INSERT INTO images DEFAULT VALUES RETURNING id; 
+INSERT INTO images DEFAULT VALUES RETURNING id; 
+INSERT INTO images DEFAULT VALUES RETURNING id; 
+INSERT INTO images DEFAULT VALUES RETURNING id; 
+INSERT INTO images DEFAULT VALUES RETURNING id; 
+INSERT INTO images DEFAULT VALUES RETURNING id; 
+INSERT INTO images DEFAULT VALUES RETURNING id;
+INSERT INTO images DEFAULT VALUES RETURNING id; 
+INSERT INTO images DEFAULT VALUES RETURNING id; 
+INSERT INTO images DEFAULT VALUES RETURNING id; 
+INSERT INTO images DEFAULT VALUES RETURNING id; 
+INSERT INTO images DEFAULT VALUES RETURNING id; 
+INSERT INTO images DEFAULT VALUES RETURNING id; 
+INSERT INTO images DEFAULT VALUES RETURNING id; 
+INSERT INTO images DEFAULT VALUES RETURNING id; 
+INSERT INTO images DEFAULT VALUES RETURNING id; 
+INSERT INTO images DEFAULT VALUES RETURNING id; 
+INSERT INTO images DEFAULT VALUES RETURNING id; 
+INSERT INTO images DEFAULT VALUES RETURNING id; 
+INSERT INTO images DEFAULT VALUES RETURNING id; 
+INSERT INTO images DEFAULT VALUES RETURNING id; 
+INSERT INTO images DEFAULT VALUES RETURNING id;
 
 
 -- Actual images
@@ -269,7 +300,101 @@ INSERT INTO "service" (name, description, cost, "time", service_type_id, salon_i
     ('Strzyżenie wąsów', 'Brak opisu', 50, '30m', 2, 2),
     ('Strzyżenie pakiet: włosy + broda + wąs', 'Brak opisu', 100, '1.5h', 2, 2),
     ('Stylizacja', 'Brak opisu', 50, '30m', 2, 2),
-    ('Golenie maszynką', 'Brak opisu', 30, '30m', 2, 2);
+    ('Golenie maszynką', 'Brak opisu', 30, '30m', 2, 2),
+     -- Services for salon 3 Mickey Nails           9
+    ('Uzupełnienie', 'żelem/akrylem + hybryda', 90, '1h', 3, 3),
+    ('Uzupełnienie', 'paznokci na tipsach + hybryda', 100, '1.5h', 3, 3),
+    ('Manicure hybrydowy', 'wzorki + pielęgnacja', 80, '1h', 3, 3),
+    ('Przedłużanie paznokci', 'na tipsach z hybrydą', 100, '1.5h', 3, 3),
+    ('Przedłużanie paznokci', 'na szablonie', 120, '1.5h', 3, 3),
+     -- Services for salon 4 Mickey Nails
+    ('Uzupełnienie', 'żelem/akrylem + hybryda', 90, '1h', 3, 4),
+    ('Uzupełnienie', 'paznokci na tipsach + hybryda', 100, '1.5h', 3, 4),
+    ('Manicure hybrydowy', 'wzorki + pielęgnacja', 80, '1h', 3, 4),
+    ('Przedłużanie paznokci', 'na tipsach z hybrydą', 100, '1.5h', 3, 4),
+    ('Przedłużanie paznokci', 'na szablonie', 120, '1.5h', 3, 4),
+    -- Services for salon 5 Mickey Nails
+    ('Uzupełnienie', 'żelem/akrylem + hybryda', 90, '1h', 3, 5),
+    ('Uzupełnienie', 'paznokci na tipsach + hybryda', 100, '1.5h', 3, 5),
+    ('Manicure hybrydowy', 'wzorki + pielęgnacja', 80, '1h', 3, 5),
+    ('Przedłużanie paznokci', 'na tipsach z hybrydą', 100, '1.5h', 3, 5),
+    ('Przedłużanie paznokci', 'na szablonie', 120, '1.5h', 3, 5),
+        -- Services for salon 6 Mickey Nails
+    ('Uzupełnienie', 'żelem/akrylem + hybryda', 90, '1h', 3, 6),
+    ('Uzupełnienie', 'paznokci na tipsach + hybryda', 100, '1.5h', 3, 6),
+    ('Manicure hybrydowy', 'wzorki + pielęgnacja', 80, '1h', 3, 6),
+    ('Przedłużanie paznokci', 'na tipsach z hybrydą', 100, '1.5h', 3, 6),
+    ('Przedłużanie paznokci', 'na szablonie', 120, '1.5h', 3, 6),
+        -- Services for salon 7 Mickey Nails
+    ('Uzupełnienie', 'żelem/akrylem + hybryda', 90, '1h', 3, 7),
+    ('Uzupełnienie', 'paznokci na tipsach + hybryda', 100, '1.5h', 3, 7),
+    ('Manicure hybrydowy', 'wzorki + pielęgnacja', 80, '1h', 3, 7),
+    ('Przedłużanie paznokci', 'na tipsach z hybrydą', 100, '1.5h', 3, 7),
+    ('Przedłużanie paznokci', 'na szablonie', 120, '1.5h', 3, 7),
+        -- Services for salon 8 Healthy hair
+    ('Strzyżenie damskie - włosy długie', 'Usługa obejmuje konsultację, kąpiel włosów wraz z pielęgnacją dobraną na miarę potrzeb Twoich włosów. Następnie zajmiemy się strzyżeniem, modelowaniem,
+     personalizowaniem strzyżenia, a skończymy na odpowiedniej stylizacji. Włosy długie przekraczają linię ramion.', 127.5, '1h', 2, 8),
+    ('Strzyżenie damskie - włosy średnie', 'Usługa obejmuje konsultację, kąpiel włosów wraz z pielęgnacją dobraną na miarę potrzeb Twoich włosów. Następnie zajmiemy się strzyżeniem, modelowaniem,
+     personalizowaniem strzyżenia, a skończymy na odpowiedniej stylizacji. Włosy długie przekraczają linię ramion.', 114.5, '1h', 2, 8),
+    ('Strzyżenie grzywki', '', 34, '15m', 2, 8),
+    ('Konsultacja', 'Pamiętaj, aby przed pierwszą wizytą umówić się na konsultację. Możesz skorzystać z niej bezpłatnie, umawiając się telefonicznie.
+    W trakcie osobistej konsultacji doradzimy w doborze strzyżenia lub koloryzacji, a także sprawdzimy, czy Twoje włosy wymagają zabiegów regeneracyjnych', 12.75, '15min', 2, 8),
+    ('Strzyżenie męskie', 'Usługa obejmuje konsultację, kąpiel włosów wraz z pielęgnacją dobraną na miarę potrzeb Twoich włosów. Następnie zajmiemy się strzyżeniem, modelowaniem,
+     personalizowaniem strzyżenia, a skończymy na odpowiedniej stylizacji. Włosy długie przekraczają linię ramion.', 97, '55m', 2, 8),
+        -- Services for salon 9 Taisiia
+    ('Strzyżenie', 'dziecka do 6 lat', 60, '30m', 2, 9),
+    ('Strzyżenie męskie', 'z maszynką i nożyczkami', 70, '30m', 2, 9),
+    ('Strzyżenie damskie', 'Średna długość z myciem włosów', 90, '50m', 2, 9),
+        -- Services for salon 10 Yoga
+    ('Pojedyńcze zajęcia', 'Zapraszamy na stacjonarne zajęcia jogi, idealne zarówno dla początkujących, jak i zaawansowanych praktyków. Nasze zajęcia opierają się na tradycji Ashtanga Yoga, 
+    z dostosowaniem poziomu trudności do indywidualnych potrzeb uczestników.', 95, '1h', 7, 10),
+    ('Karnet miesięczny', 'Karnet miesięczny uprawnia do udziału we wszystkich sesjach jogi przez 30 dni od daty zakupu. Zapraszamy na stacjonarne zajęcia, które są idealne zarówno dla początkujących, 
+    jak i zaawansowanych praktyków.', 650, '1h', 7, 10),
+    ('Zajęcia online', 'Zajęcia jogi online prowadzone przez Agi Jensen – doświadczoną nauczycielkę z 20-letnią praktyką, certyfikowaną w Ashtanga Yoga Vinyasa RYT 500 (kurs u Basi Lipskiej).
+    Praktyka opiera się na synchronizacji oddechu ujjayi z ruchem, co pogłębia koncentrację i płynność wykonywanych sekwencji.', 100, '1h', 7, 10),
+
+    -- Services for salon 11 Massage
+    ('Masaż klasyczny', 'Masaż klasyczny - to połączenie relaksu i terapii dla Twojego ciała. Pomaga rozluźnić napięte mięśnie, poprawia krążenie i redukuje ból. To idealny wybór zarówno dla osób aktywnych, 
+    jak i tych, które potrzebują odprężenia po ciężkim dniu', 171, '1h', 6, 11),
+    ('Masaż relaksacyjny', 'Masaż relaksacyjny - to idealny sposób na odprężenie i redukcję stresu. Delikatne ruchy rozluźniają napięte mięśnie, poprawiają krążenie i pomagają odzyskać wewnętrzną harmonię. 
+    Ciepłe olejki i spokojna atmosfera sprawią, że poczujesz pełne odprężenie. ', 171, '1h', 6, 11),
+    ('Masaż antycellulitowy', 'Masaż antycellulitowy - to intensywna terapia poprawiająca krążenie, redukująca cellulit i ujędrniająca skórę. Pomaga w rozbijaniu nagromadzonej tkanki tłuszczowej, wygładza ciało i modeluje sylwetkę. 
+    Idealny dla osób, które chcą poprawić wygląd skóry i zwiększyć jej elastyczność.', 270, '1.5h', 6, 11),
+
+    -- Services for salon 12 Dr Irena Eris
+    ('Zabieg Oczyszczający Podstawowy', 'Oczyszczanie manualne twarzy', 270, '1.5h', 5, 12),
+    ('Wodorowe Oczyszczanie', 'Doskonale usuwa zanieczyszczenia z porów, zaskórniki i przebarwienia. Dotlenia skórę, zapewnia efekt liftingu i głębokiego odżywienia dzięki wtłoczeniu aktywnych składników w głąb skóry.', 450, '1.5h', 5, 12),
+    ('ESTHETIC of BEAUTY', 'Przełomowy zabieg liftingująco-biostymulujący na twarz, szyję i dekolt. Inspirowany osiągnięciami medycyny estetycznej z zakresu liftingu i stymulacji skóry. Innowacyjna formuła zawiera naturalne biostymulatory anty-aging 
+    w kompleksach SpilanRetic-1 oraz SpilanRetic-2, które napinają i rewitalizują skórę już po jednej sesji.', 600, '2h', 5, 12),
+
+    -- Services for salon 13 Dr Irena Eris
+    ('Zabieg Oczyszczający Podstawowy', 'Oczyszczanie manualne twarzy', 270, '1.5h', 5, 13),
+    ('Wodorowe Oczyszczanie', 'Doskonale usuwa zanieczyszczenia z porów, zaskórniki i przebarwienia. Dotlenia skórę, zapewnia efekt liftingu i głębokiego odżywienia dzięki wtłoczeniu aktywnych składników w głąb skóry.', 450, '1.5h', 5, 13),
+    ('ESTHETIC of BEAUTY', 'Przełomowy zabieg liftingująco-biostymulujący na twarz, szyję i dekolt. Inspirowany osiągnięciami medycyny estetycznej z zakresu liftingu i stymulacji skóry. Innowacyjna formuła zawiera naturalne biostymulatory anty-aging 
+    w kompleksach SpilanRetic-1 oraz SpilanRetic-2, które napinają i rewitalizują skórę już po jednej sesji.', 600, '2h', 5, 13),
+    
+    -- Services for salon 14 Brwi i Rzęsy
+    ('Henna brwi', '', 50, '30m', 4, 14),
+    ('Regulacja brwi', '', 45, '20m', 4, 14),
+    ('Przedłużanie rzęs 1:1', 'uzupełnienie 130 do 2,5 tygodni', 150, '1.5h', 4, 14),
+    ('Przedłużanie rzęs 2:1', 'uzupełnienie 140 do 2,5 tygodni', 160, '2h', 4, 14),
+    ('Przedłużanie rzęs 3:1', 'uzupełnienie 150 do 2,5 tygodni', 170, '2.5h', 4, 14),
+    ('Laminowanie rzęs', 'henna (farbka) + botox', 126, '1.5h', 4, 14),
+    ('Laminowanie brwi', '', 90, '30m', 4, 14),
+    ('Zdejmowanie rzęs', '', 40, '30m', 4, 14),
+    ('Efekt Kim', '', 20, '5m', 4, 14),
+    ('Mokry efekt', '', 10, '5m', 4, 14),
+    ('Henna rzęs', '', 40, '40m', 4, 14),
+    ('Henna brwi + regulacja', '', 80, '50m', 4, 14),
+
+     -- Services for salon 15 Rzęsy Bar
+    ('Przedłużanie rzęs 1:1', 'Klasyczne przedłużanie rzęs to proces zwiększania długości i grubości rzęs naturalnych za pomocą rzęs sztucznych. Zabieg polega na doklejeniu jednej rzęsy sztucznej do jednej rzęsy naturalnej, 
+    co wizualnie zwiększa ich objętość.', 180, '2h', 4, 15),
+    ('Przedłużanie rzęs 2:1', '2:1 (2D) czyli podwójna objętość - dwie sztuczne rzęsy na jedną naturalną', 190, '2h', 4, 15),
+    ('Przedłużanie rzęs 3:1', '3:1 (3D) czyli podwójna objętość - trzy sztuczne rzęsy na jedną naturalną', 200, '2.5h', 4, 15),
+    ('Laminowanie brwi', 'Laminowanie brwi to metoda pielęgnacji, która zapewnia gładkość, objętość i połysk. Za pomocą składników odżywczych włosy są nasycone przydatnymi substancjami, 
+    poprawia się ich kondycja i wygląd.', 60, '30m', 4, 15),
+    ('Regulacja brwi', 'pęseta + wosk', 50, '15m', 4, 15);
 
 
 -- Specialists
@@ -281,7 +406,7 @@ INSERT INTO "specialist" (user_id, salon_id, images_id) VALUES
     -- Salon 2 specialists
     (8, 2, 26),
     (9, 2, 27),
-    (10, 2, 28)
+    (10, 2, 28),
     -- Salon 3 specialists
     (12, 3, 29),
     (13, 3, 30),
@@ -310,16 +435,15 @@ INSERT INTO "specialist" (user_id, salon_id, images_id) VALUES
     (32, 11, 45),
     -- Salon 12 specialists dr irena
     (34, 12, 46),
-    (35, 12, 47),
+    (35, 12, 48),
      -- Salon 13 specialists
-    (36, 13, 48),
-    (37, 13, 49),
+    (36, 13, 49),
+    (37, 13, 50),
     -- Salon 14 specialists cometic
-    (39, 14, 50),
-    (40, 14, 51),
+    (38, 14, 51),
     -- Salon 15 specialists 
-    (41, 15, 51),
-    (42, 15 52);
+    (39, 15, 51),
+    (40, 15, 52);
 
 
 -- Offered services
@@ -331,7 +455,44 @@ INSERT INTO "offer" (specialist_id, service_id) VALUES
     -- Salon 2
     (4, 3), (4, 4), (4, 5), (4, 6),
     (5, 7),
-    (6, 5), (6, 8);
+    (6, 5), (6, 8),
+     -- Salon 3
+    (7, 9), (7, 10), (7, 11), (7, 12),
+    (8, 12), (8, 13),
+     -- Salon 4
+    (9, 14), (9, 15), (9, 16),
+    (10, 16), (10, 17), (10, 18),
+     -- Salon 5
+    (11, 19), (11, 20), (11, 22), (11, 23),
+    (12, 21), (12, 23),
+     -- Salon 6
+    (13, 25), (13, 27),
+    (14, 26), (14, 27), (14, 28), (14, 24),
+    -- Salon 7
+    (15, 30), (15, 31), (15, 32), (15, 33),
+    (16, 30), (16, 32),  (16, 33), (16, 29),
+    -- Salon 8
+    (17, 35), (17, 36), (17, 37),
+    (18, 37), (18, 38),  (18, 34),
+     -- Salon 9
+    (19, 40), (19, 41), (17, 39),
+    -- Salon 10
+    (20, 43), (20, 44),
+    (21, 42),
+    -- Salon 11
+    (22, 46), (22, 47), (22, 45),
+    (23, 47),
+    -- Salon 12
+    (24, 49), (24, 50), 
+    (25, 50), (25, 48),    
+    -- Salon 13
+    (26, 52), (26, 53), 
+    (27, 52), (27, 51),
+    -- Salon 14
+    (28, 55), (28, 56), (28, 57), (28, 58), (28, 59), (28, 60), (28, 61), (28, 62), (28, 63), (28, 64), (28, 65), (28, 54),
+    -- Salon 15
+    (29, 67), (29, 68), (29, 66),
+    (30, 70), (30, 69);
 
 
 -- Timeslots

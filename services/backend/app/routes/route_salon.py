@@ -7,7 +7,7 @@ from datetime import datetime, timedelta
 import json
 import os
 
-from ..models import Salon, Address, Owner, User, Images, Image, Appointment, Specialist
+from ..models import Salon, Address, Owner, User, Images, Image, Appointment, Specialist, ServiceType
 from ..serializers.salon_seralizer import SalonSerializer
 
 from datetime import datetime, timedelta
