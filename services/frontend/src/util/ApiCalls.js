@@ -370,6 +370,20 @@ export async function fetchServiceTypes() {
     return response.json();
 }
 
+export async function fetchUserDetails() {
+    const link = API_BASE_URL + "/user/details";
+
+    const response = await fetch(link, {
+        method: "GET",
+        headers: {
+        "Content-Type": "application/json",
+        },
+        credentials: "include",
+    });
+
+    return response;
+}
+
 export async function sendAddServiceRequest(serviceData) {
     const link = API_BASE_URL + "/offer/create-service";
 

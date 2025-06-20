@@ -2,7 +2,7 @@ import classes from "./Dashboard.module.css"
 import TabViewBase from "../TabViewBase/TabViewBase";
 import Reservation from "../Reservation/Reservation";
 import Review from "../Rewiev/Review";
-import { fetchUpcomingReservations, sendCancelReservationRequest, fetchPastReservations } from "../../util/ApiCalls";
+import { fetchUpcomingReservations, sendCancelReservationRequest, fetchPastReservations, fetchUserDetails } from "../../util/ApiCalls";
 import { useFetch } from "../../hooks/useFetch";
 import { Link } from "react-router-dom";
 
@@ -12,7 +12,7 @@ export default function Dashboard({ className }) {
         fetchUpcomingReservations, [undefined, undefined, undefined]);
     const [isFetchingPastReservations, errorPastReservations, pastReservations] = useFetch(
         fetchPastReservations, [undefined, undefined, undefined]);
-
+    const userDetails = useFetch(fetchUserDetails, [undefined, undefined, undefined])[2];
 
 
     const tabsAndContents = [
@@ -26,7 +26,7 @@ export default function Dashboard({ className }) {
         },
         {
             tab: "My Profile",
-            content: <ProfileTab />
+            content: <ProfileTab userDetails={userDetails} />
         }
     ];
 
@@ -133,9 +133,11 @@ function ReviewsTab() {
     </div>
 }
 
-function ProfileTab() {
+function ProfileTab(userDetails) {
     return (
         <div className={`${classes.tab} ${classes.profileTab}`}>
+            <h1>My Profile</h1>
+            <p>{userDetails.name}</p>
             <Link to={"/auth/logout"}>Logout</Link>
         </div>
     )
