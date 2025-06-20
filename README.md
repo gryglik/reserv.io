@@ -1,16 +1,14 @@
 # Reserv.io -  Projekt \[BD2\]
 
 ## Opis
-***Reserv.io*** to system do umawiania wizyt u fryzjera, kosmetyczki i innych usług z branży ***beauty & personal care***. Serwis dostępny jest dla z trzech różnych poziomów: klienta, pracownika lub właściciela salonu. Każdy oferuje inne funkcjonalności dostosowane w zależności od potrzeb użytkowników: 
+***Reserv.io*** to system do umawiania wizyt u fryzjera, kosmetyczki i innych usług z branży ***beauty & personal care***. Serwis dostępny jest z trzech różnych poziomów: klienta, pracownika lub właściciela salonu. Każdy oferuje inne funkcjonalności dostosowane w zależności od potrzeb użytkowników: 
 - Klientom pozwala na rezerwację wizyt online z wyborem specjalisty, usługi i dogodnego terminu. Po odbytych wizytach mają również możliwośc wystawiania opini odwiedzanym salonom. 
 - Pracownikom umożliwia dostęp do indywidualnego grafiku pracy, podgląd nadchodzących wizyt oraz zarządzanie ich statusem (np. potwierdzenie, odwołanie, oznaczenie jako zrealizowana).
 - Właścicielom oferuje kontrolę nad salonami w jego posiadaniu w jednym miejscu, a w tym: zarządzanie personelem salonów, harmonogramem pracowników i ich usługami. Udostępnia również wgląd w statyski związane z przychodem placówek. 
 
 ## Technologie
-- Baza - danych Postgres
-    - [DOKUMENTACJA](services/backend/README.md)  
-- Backend - Flask &  SQLAlchemy
-    - [DOKUMENTACJA](services/database/README.md)
+- Baza danych - Postgres & Minio ([DOKUMENTACJA](services/backend/README.md))
+- Backend - Flask &  SQLAlchemy ([DOKUMENTACJA](services/database/README.md))
 - Frontend - React.js
 
 ## Zrealizowane funkcjonalności
