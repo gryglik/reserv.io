@@ -3,6 +3,7 @@
     width: 80%;
     max-width: 1000px;
     display: flex;
+    flex-direction: row;
 
     border: var(--border);
     border-radius: var(--border-radius);
@@ -58,4 +59,8 @@
     height: 100%;
     overflow-y: auto;
     padding: var(--padding);
+}
+
+.informationTab {
+    max-width: 200px;
 }

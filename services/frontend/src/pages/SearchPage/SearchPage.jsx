@@ -3,135 +3,39 @@ import classes from "./SearchPage.module.css"
 import SearchBar from "../../components/SearchBar/SearchBar"
 import BusinessTile from "../../components/BusinessTile/BusinessTile";
 import { useIsScreenNarrow } from "../../hooks/useIsScreenNarrow"
+import { sendSearchRequest } from "../../util/ApiCalls";
+import { useFetch } from "../../hooks/useFetch";
+import { useCallback } from "react";
 
 export default function SearchPage() {
     const isNarrow = useIsScreenNarrow(1000);
+    const what = undefined;
+    const where = "Warsaw";
+    const when = undefined;
+
+
+    const fetchFunction = useCallback(() => sendSearchRequest(what, where, when), [what, where, when]);
+    const [isFetching, error, searchResults] = useFetch(
+        fetchFunction
+        , [undefined, undefined, undefined])
 
     return (
         <div className={classes.searchPage}>
-            <SearchBar className={classes.searchBar} />
+            {!isFetching && <SearchBar className={classes.searchBar} />}
             <div className={classes.mainPanel}>
-                {/* <Sort /> */}
-                <SearchResults />
+                <SearchResults searchResults={searchResults} />
             </div>
         </div>);
 }
-// Left for future development
-// function Filters({ className }) {
-//     return <div className={className}><h1>Filters</h1></div>;
-// }
 
-function Sort() {
-    return <select />;
-}
 
-function SearchResults() {
-    const data = {
-        id: 1,
-        imageSrc: "https://cdn.pixabay.com/photo/2018/04/05/02/52/room-3291779_1280.jpg",
-        title: "Barber Bartek",
-        category: "Barber",
-        address: "warszawa",
-        description: "gole gole gole",
-        services: [
-            {
-                id: 3,
-                title: "Golenie",
-                duration: "1.5h",
-                price: 100,
-                currency: "zl"
-            },
-            {
-                id: 2,
-                title: "Masowanie",
-                duration: "1.5h",
-                price: 100,
-                currency: "zl"
-            },
-            {
-                id: 3,
-                title: "Golenie",
-                duration: "1.5h",
-                price: 100,
-                currency: "zl"
-            },
-            {
-                id: 3,
-                title: "Golenie",
-                duration: "1.5h",
-                price: 100,
-                currency: "zl"
-            },
-            {
-                id: 3,
-                title: "Golenie",
-                duration: "1.5h",
-                price: 100,
-                currency: "zl"
-            },
-            {
-                id: 3,
-                title: "Golenie",
-                duration: "1.5h",
-                price: 100,
-                currency: "zl"
-            },
-            {
-                id: 3,
-                title: "Golenie",
-                duration: "1.5h",
-                price: 100,
-                currency: "zl"
-            },
-            {
-                id: 3,
-                title: "Golenie",
-                duration: "1.5h",
-                price: 100,
-                currency: "zl"
-            },
-            {
-                id: 3,
-                title: "Golenie",
-                duration: "1.5h",
-                price: 100,
-                currency: "zl"
-            },
-            {
-                id: 3,
-                title: "Golenie",
-                duration: "1.5h",
-                price: 100,
-                currency: "zl"
-            },
-            {
-                id: 3,
-                title: "Golenie",
-                duration: "1.5h",
-                price: 100,
-                currency: "zl"
-            },
-            {
-                id: 3,
-                title: "Golenie",
-                duration: "1.5h",
-                price: 100,
-                currency: "zl"
-            },
-            {
-                id: 3,
-                title: "Golenie",
-                duration: "1.5h",
-                price: 100,
-                currency: "zl"
-            },
-        ]
-    }
+function SearchResults({ searchResults }) {
 
     return <div className={classes.searchResults}>
-        <BusinessTile businessData={data} />
-        <BusinessTile businessData={data} />
-        <BusinessTile businessData={data} />
-        <BusinessTile businessData={data} />
+        {searchResults.map((business, index) => (
+            <BusinessTile businessData={business} key={business ? business.id : index} />
+        ))}
     </div>;
 }
+
+// 

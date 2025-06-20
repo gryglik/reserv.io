@@ -1,4 +1,5 @@
 import { StatusCodes } from "http-status-codes";
+import { dateToString } from "./dateOperations";
 
 const API_BASE_URL = "http://localhost:8000"
 
@@ -20,38 +21,17 @@ export async function fetchPopularCategories() {
 }
 
 export async function fetchTopBusinesses() {
-    const mockData = [
-        {
-            id: 1,
-            name: "U Roberta",
-            address: "ul. nie istnieje, 00-000 Warszawa",
-            rating: {
-                value: 4.5,
-                numberOfRatings: 100
-            },
-            mainImageURL: "https://cdn.pixabay.com/photo/2017/05/26/10/25/barber-2345701_1280.jpg"
+    const link = API_BASE_URL + "/salon/top/5";
+
+    const response = await fetch(link, {
+        method: "GET",
+        headers: {
+            "Content-Type": "application/json",
         },
-        {
-            id: 2,
-            name: "U Roberta",
-            address: "ul. nie istnieje, 00-000 Warszawa",
-            rating: {
-                value: 4.5,
-                numberOfRatings: 100
-            },
-            mainImageURL: "https://cdn.pixabay.com/photo/2017/05/26/10/25/barber-2345701_1280.jpg"
-        },
-
-
-    ];
-
-    return new Promise((resolve, reject) => {
-        // return data after 2s
-        const timerId = setTimeout(() => {
-            resolve(mockData);
-        }, 2000);
+        credentials: 'include',
     });
 
+    return response;
 }
 
 export async function sendLogInRequest(logInData, userType) {
@@ -62,7 +42,7 @@ export async function sendLogInRequest(logInData, userType) {
         headers: {
             "Content-Type": "application/json"
         },
-        credentials: 'include', // Add this to send and receive cookies
+        credentials: 'include',
         body: JSON.stringify(logInData)
     });
 
@@ -159,94 +139,33 @@ export async function sendLogoutRequest() {
 }
 
 export async function fetchAvailabilityForWeek(businessId, personnelId, weekStartDate) {
-    console.log("fetchAvailabilityForWeek", businessId, personnelId, weekStartDate);
-    return new Promise((resolve) => {
-        setTimeout(() => {
-            resolve({
-                businessId,
-                personnelId,
-                weekStartDate,
-                availability: [
-                    {
-                        date: new Date(weekStartDate),
-                        slots: [
-                            { start: "09:00", end: "10:00" },
-                            { start: "10:00", end: "11:00" },
-                            { start: "11:00", end: "12:00" },
-                        ],
-                        percentageBooked: 0.2
-                    },
-                    {
-                        date: new Date(weekStartDate + 24 * 60 * 60 * 1000),
-                        slots: [
-                            { start: "19:00", end: "20:00" },
-                            { start: "20:00", end: "21:00" },
-                            { start: "21:00", end: "22:00" },
-                        ],
-                        percentageBooked: 0.5
-                    },
-                    {
-                        date: new Date(weekStartDate + 2 * 24 * 60 * 60 * 1000),
-                        slots: [
-                            { start: "09:00", end: "10:00" },
-                            { start: "10:00", end: "11:00" },
-                            { start: "11:00", end: "12:00" },
-                        ],
-                        percentageBooked: 0.8
-                    },
-                    {
-                        date: new Date(weekStartDate + 3 * 24 * 60 * 60 * 1000),
-                        slots: [
-                            { start: "09:00", end: "10:00" },
-                            { start: "10:00", end: "11:00" },
-                            { start: "11:00", end: "12:00" },
-                        ],
-                        percentageBooked: 0.9
-                    },
-                    {
-                        date: new Date(weekStartDate + 4 * 24 * 60 * 60 * 1000),
-                        slots: [
-                            { start: "09:00", end: "10:00" },
-                            { start: "10:00", end: "11:00" },
-                            { start: "11:00", end: "12:00" },
-                        ],
-                        percentageBooked: 1
-                    },
-                    {
-                        date: new Date(weekStartDate + 5 * 24 * 60 * 60 * 1000),
-                        slots: [
-                            { start: "09:00", end: "10:00" },
-                            { start: "10:00", end: "11:00" },
-                            { start: "11:00", end: "12:00" },
-                        ],
-                        percentageBooked: 0.3
-                    },
-                    {
-                        date: new Date(weekStartDate + 6 * 24 * 60 * 60 * 1000),
-                        slots: [
-                            { start: "09:00", end: "10:00" },
-                            { start: "10:00", end: "11:00" },
-                            { start: "11:00", end: "12:00" },
-                        ],
-                        percentageBooked: 0.4
-                    }
-                ]
-            });
-        }, 1000);
+    const endDate = new Date(weekStartDate);
+    endDate.setDate(endDate.getDate() + 6);
+    const link = API_BASE_URL + `/timeslot/free/for-specialist?specialist_id=${personnelId}&start_date=${dateToString(weekStartDate)}&end_date=${dateToString(endDate)}`;
+
+    const response = await fetch(link, {
+        method: "GET",
+        headers: {
+            "Content-Type": "application/json",
+        },
+        credentials: 'include',
     });
+
+    return response;
 }
 
-export async function sendBookingRequest(personnelId, businessId, serviceId, date, time) {
-    console.log("sendBookingRequest", personnelId, businessId, serviceId, date, time);
-    return new Promise((resolve) => {
-        setTimeout(() => {
-            resolve(new Response(JSON.stringify({ success: true }), {
-                status: StatusCodes.OK,
-                headers: { "Content-Type": "application/json" }
-            }));
-        }, 2000);
-    });
+export async function sendBookingRequest(personelId, businessId, serviceId, date, time) {
+    const link = API_BASE_URL + `/appointment/make?specialist_id=${personelId}&service_id=${serviceId}&date=${dateToString(date)}&start_time=${time.start_hour}&end_time=${time.end_hour}`;
 
+    const response = await fetch(link, {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json",
+        },
+        credentials: 'include',
+    })
+
+    return response;
 }
 
 
@@ -258,7 +177,7 @@ export async function fetchUpcomingReservations() {
         headers: {
             "Content-Type": "application/json",
         },
-        credentials: 'include', // Add this to send and receive cookies
+        credentials: 'include',
     });
 
     return response;
@@ -272,22 +191,21 @@ export async function sendCancelReservationRequest(reservationId) {
         headers: {
             "Content-Type": "application/json",
         },
-        credentials: 'include', // Add this to send and receive cookies
+        credentials: 'include',
     });
 
     return response;
 }
 
 export async function fetchPastReservations() {
-    const link = API_BASE_URL + "/appointment/for-logged-in-user";
-    // const link = API_BASE_URL + "/appointment/past/for-logged-in-user"; <- @TODO: switch to this when backend starts working properly
+    const link = API_BASE_URL + "/appointment/past/for-logged-in-user";
 
     const response = await fetch(link, {
         method: "GET",
         headers: {
             "Content-Type": "application/json",
         },
-        credentials: 'include', // Add this to send and receive cookies
+        credentials: 'include',
     });
 
     return response;
@@ -387,121 +305,143 @@ export async function uploadSalonImage(salonId, file) {
 }
 
 export async function fetchAppointmentsForSalon(salonId) {
-  const res = await fetch(`${API_BASE_URL}/appointment/for-salon?salon_id=${salonId}`, {
-    method: "GET",
-    headers: {
+    const res = await fetch(`${API_BASE_URL}/appointment/for-salon?salon_id=${salonId}`, {
+        method: "GET",
+        headers: {
             "Content-Type": "application/json",
-    },
-    credentials: "include",
-  });
-  if (!res.ok) throw new Error("Błąd pobierania wizyt");
-  return await res.json();
+        },
+        credentials: "include",
+    });
+    if (!res.ok) throw new Error("Błąd pobierania wizyt");
+    return await res.json();
 }
 
 export async function sendAddSpecialistRequest(email, salonId, imagesId) {
-  const link = `${API_BASE_URL}/specialist/add?email=${encodeURIComponent(email)}&salon_id=${salonId}&images_id=${imagesId}`;
+    const link = `${API_BASE_URL}/specialist/add?email=${encodeURIComponent(email)}&salon_id=${salonId}&images_id=${imagesId}`;
 
-  const response = await fetch(link, {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-    },
-    credentials: "include",
-  });
+    const response = await fetch(link, {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json",
+        },
+        credentials: "include",
+    });
 
-  if (!response.ok) {
-    throw new Error(`Błąd dodawania specjalisty: ${response.statusText}`);
-  }
+    if (!response.ok) {
+        throw new Error(`Błąd dodawania specjalisty: ${response.statusText}`);
+    }
 
-  return response.json();
+    return response.json();
 }
 
 export async function deleteSpecialistRequest(specialistId) {
-  const link = `${API_BASE_URL}/specialist/delete?specialist_id=${specialistId}`;
+    const link = `${API_BASE_URL}/specialist/delete?specialist_id=${specialistId}`;
 
-  const response = await fetch(link, {
-    method: "GET",
-    headers: {
-      "Content-Type": "application/json",
-    },
-    credentials: "include",
-  });
+    const response = await fetch(link, {
+        method: "GET",
+        headers: {
+            "Content-Type": "application/json",
+        },
+        credentials: "include",
+    });
 
-  if (!response.ok) {
-    throw new Error(`Nie udało się usunąć specjalisty: ${response.statusText}`);
-  }
+    if (!response.ok) {
+        throw new Error(`Nie udało się usunąć specjalisty: ${response.statusText}`);
+    }
 
-  return response.json();
+    return response.json();
 }
 
 export async function fetchServiceTypes() {
-  const link = API_BASE_URL + "/offer/service-types";
+    const link = API_BASE_URL + "/offer/service-types";
 
-  const response = await fetch(link, {
-    method: "GET",
-    headers: {
-      "Content-Type": "application/json",
-    },
-    credentials: "include",
-  });
+    const response = await fetch(link, {
+        method: "GET",
+        headers: {
+            "Content-Type": "application/json",
+        },
+        credentials: "include",
+    });
 
-  if (!response.ok) {
-    throw new Error("Błąd pobierania typów usług");
-  }
+    if (!response.ok) {
+        throw new Error("Błąd pobierania typów usług");
+    }
 
-  return response.json();
+    return response.json();
 }
 
 export async function sendAddServiceRequest(serviceData) {
-  const link = API_BASE_URL + "/offer/create-service";
+    const link = API_BASE_URL + "/offer/create-service";
 
-  const response = await fetch(link, {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-    },
-    credentials: "include",
-    body: JSON.stringify(serviceData),
-  });
+    const response = await fetch(link, {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json",
+        },
+        credentials: "include",
+        body: JSON.stringify(serviceData),
+    });
 
-  return response;
+    return response;
 }
 
 export async function addServiceToSpecialistOffer(serviceId, specialistId) {
-  const url = `${API_BASE_URL}/offer/add-to-specialist-offer?service_id=${serviceId}&specialist_id=${specialistId}`;
+    const url = `${API_BASE_URL}/offer/add-to-specialist-offer?service_id=${serviceId}&specialist_id=${specialistId}`;
 
-  const response = await fetch(url, {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-    },
-    credentials: "include",
-  });
+    const response = await fetch(url, {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json",
+        },
+        credentials: "include",
+    });
 
-  if (response.ok && response.status === 201) {
-    return response.json();
-  } else {
-    const errorData = await response.json();
-    throw new Error(errorData.message || "Błąd podczas dodawania usługi do specjalisty");
-  }
+    if (response.ok && response.status === 201) {
+        return response.json();
+    } else {
+        const errorData = await response.json();
+        throw new Error(errorData.message || "Błąd podczas dodawania usługi do specjalisty");
+    }
 }
 
 export async function fetchSalonLastWeekIncomes(salonId) {
-  const link = `${API_BASE_URL}/salon/last-week-incomes?salon_id=${salonId}`;
+    const link = `${API_BASE_URL}/salon/last-week-incomes?salon_id=${salonId}`;
 
-  const response = await fetch(link, {
-    method: "GET",
-    headers: {
-      "Content-Type": "application/json",
-    },
-    credentials: "include",
-  });
+    const response = await fetch(link, {
+        method: "GET",
+        headers: {
+            "Content-Type": "application/json",
+        },
+        credentials: "include",
+    });
 
-  if (!response.ok) {
-    throw new Error("Błąd pobierania zarobków salonu");
-  }
+    if (!response.ok) {
+        throw new Error("Błąd pobierania zarobków salonu");
+    }
 
-  return response.json();
+    return response.json();
+}
+
+export async function sendSearchRequest(what, where, when) {
+    // const link = `${API_BASE_URL}/search?what=${encodeURIComponent(what)}&where=${encodeURIComponent(where)}&when=${encodeURIComponent(when)}`;
+    let link = `${API_BASE_URL}/salon/browser/`;
+    const params = new URLSearchParams();
+    if (what) params.append("what", what);
+    if (where) params.append("where", where);
+    if (when) params.append("when", when);
+    if (params.toString()) {
+        link += `?${params.toString()}`;
+    }
+
+    const response = await fetch(link, {
+        method: "GET",
+        headers: {
+            "Content-Type": "application/json",
+        },
+        credentials: "include",
+    });
+
+    return response;
 }
 
 export async function fetchAppointmentsForLoggedInSpecialist() {

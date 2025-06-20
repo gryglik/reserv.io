@@ -4,11 +4,11 @@ import { Link } from "react-router-dom";
 
 export default function PersonnelIcon({ person, url, className }) {
     if (!url) {
-        return <ImageWithName className={className} image={person.image} name={person.name} surname={person.surname} />;
+        return <ImageWithName className={className} image={person.specialist_image_path} name={person.name} surname={person.surname} />;
     }
     return (
         <Link to={url} className={className}>
-            <ImageWithName image={person.image} name={person.name} surname={person.surname} />
+            <ImageWithName image={person.specialist_image_path} name={person.name} surname={person.surname} />
         </Link>
     );
 }
