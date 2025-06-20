@@ -109,11 +109,14 @@ def get_salons_browser():
     salons = db.session.query(Salon).all()
 
     if where is not None:
-        salons_by_dist = get_salon_by_distance(salons, where)
+        salons = get_salon_by_distance(salons, where)
+
+    if date is not None:
+        salons = get_salon_by_date(salons, date)
 
     # if what is not None:
-    #     salons_by_dist = get_salon_by_content(salons, what)
-    result = [SalonSerializer.serialize(salon) for salon in salons_by_dist]
+    #     salons = get_salon_by_content(salons, what)
+    result = [SalonSerializer.serialize(salon) for salon in salons]
 
     return jsonify(result)
 
