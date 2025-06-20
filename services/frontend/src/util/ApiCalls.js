@@ -163,7 +163,7 @@ export async function fetchAvailabilityForWeek(businessId, personnelId, weekStar
         headers: {
             "Content-Type": "application/json",
         },
-        credentials: 'include', // Add this to send and receive cookies
+        credentials: 'include',
     });
 
     return response;
@@ -192,7 +192,7 @@ export async function fetchUpcomingReservations() {
         headers: {
             "Content-Type": "application/json",
         },
-        credentials: 'include', // Add this to send and receive cookies
+        credentials: 'include',
     });
 
     return response;
@@ -206,15 +206,14 @@ export async function sendCancelReservationRequest(reservationId) {
         headers: {
             "Content-Type": "application/json",
         },
-        credentials: 'include', // Add this to send and receive cookies
+        credentials: 'include',
     });
 
     return response;
 }
 
 export async function fetchPastReservations() {
-    const link = API_BASE_URL + "/appointment/for-logged-in-user";
-    // const link = API_BASE_URL + "/appointment/past/for-logged-in-user"; <- @TODO: switch to this when backend starts working properly
+    const link = API_BASE_URL + "/appointment/past/for-logged-in-user";
 
     const response = await fetch(link, {
         method: "GET",
@@ -321,119 +320,119 @@ export async function uploadSalonImage(salonId, file) {
 }
 
 export async function fetchAppointmentsForSalon(salonId) {
-  const res = await fetch(`${API_BASE_URL}/appointment/for-salon?salon_id=${salonId}`, {
-    method: "GET",
-    headers: {
+    const res = await fetch(`${API_BASE_URL}/appointment/for-salon?salon_id=${salonId}`, {
+        method: "GET",
+        headers: {
             "Content-Type": "application/json",
-    },
-    credentials: "include",
-  });
-  if (!res.ok) throw new Error("Błąd pobierania wizyt");
-  return await res.json();
+        },
+        credentials: "include",
+    });
+    if (!res.ok) throw new Error("Błąd pobierania wizyt");
+    return await res.json();
 }
 
 export async function sendAddSpecialistRequest(email, salonId, imagesId) {
-  const link = `${API_BASE_URL}/specialist/add?email=${encodeURIComponent(email)}&salon_id=${salonId}&images_id=${imagesId}`;
+    const link = `${API_BASE_URL}/specialist/add?email=${encodeURIComponent(email)}&salon_id=${salonId}&images_id=${imagesId}`;
 
-  const response = await fetch(link, {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-    },
-    credentials: "include",
-  });
+    const response = await fetch(link, {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json",
+        },
+        credentials: "include",
+    });
 
-  if (!response.ok) {
-    throw new Error(`Błąd dodawania specjalisty: ${response.statusText}`);
-  }
+    if (!response.ok) {
+        throw new Error(`Błąd dodawania specjalisty: ${response.statusText}`);
+    }
 
-  return response.json();
+    return response.json();
 }
 
 export async function deleteSpecialistRequest(specialistId) {
-  const link = `${API_BASE_URL}/specialist/delete?specialist_id=${specialistId}`;
+    const link = `${API_BASE_URL}/specialist/delete?specialist_id=${specialistId}`;
 
-  const response = await fetch(link, {
-    method: "GET",
-    headers: {
-      "Content-Type": "application/json",
-    },
-    credentials: "include",
-  });
+    const response = await fetch(link, {
+        method: "GET",
+        headers: {
+            "Content-Type": "application/json",
+        },
+        credentials: "include",
+    });
 
-  if (!response.ok) {
-    throw new Error(`Nie udało się usunąć specjalisty: ${response.statusText}`);
-  }
+    if (!response.ok) {
+        throw new Error(`Nie udało się usunąć specjalisty: ${response.statusText}`);
+    }
 
-  return response.json();
+    return response.json();
 }
 
 export async function fetchServiceTypes() {
-  const link = API_BASE_URL + "/offer/service-types";
+    const link = API_BASE_URL + "/offer/service-types";
 
-  const response = await fetch(link, {
-    method: "GET",
-    headers: {
-      "Content-Type": "application/json",
-    },
-    credentials: "include",
-  });
+    const response = await fetch(link, {
+        method: "GET",
+        headers: {
+            "Content-Type": "application/json",
+        },
+        credentials: "include",
+    });
 
-  if (!response.ok) {
-    throw new Error("Błąd pobierania typów usług");
-  }
+    if (!response.ok) {
+        throw new Error("Błąd pobierania typów usług");
+    }
 
-  return response.json();
+    return response.json();
 }
 
 export async function sendAddServiceRequest(serviceData) {
-  const link = API_BASE_URL + "/offer/create-service";
+    const link = API_BASE_URL + "/offer/create-service";
 
-  const response = await fetch(link, {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-    },
-    credentials: "include",
-    body: JSON.stringify(serviceData),
-  });
+    const response = await fetch(link, {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json",
+        },
+        credentials: "include",
+        body: JSON.stringify(serviceData),
+    });
 
-  return response;
+    return response;
 }
 
 export async function addServiceToSpecialistOffer(serviceId, specialistId) {
-  const url = `${API_BASE_URL}/offer/add-to-specialist-offer?service_id=${serviceId}&specialist_id=${specialistId}`;
+    const url = `${API_BASE_URL}/offer/add-to-specialist-offer?service_id=${serviceId}&specialist_id=${specialistId}`;
 
-  const response = await fetch(url, {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-    },
-    credentials: "include",
-  });
+    const response = await fetch(url, {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json",
+        },
+        credentials: "include",
+    });
 
-  if (response.ok && response.status === 201) {
-    return response.json();
-  } else {
-    const errorData = await response.json();
-    throw new Error(errorData.message || "Błąd podczas dodawania usługi do specjalisty");
-  }
+    if (response.ok && response.status === 201) {
+        return response.json();
+    } else {
+        const errorData = await response.json();
+        throw new Error(errorData.message || "Błąd podczas dodawania usługi do specjalisty");
+    }
 }
 
 export async function fetchSalonLastWeekIncomes(salonId) {
-  const link = `${API_BASE_URL}/salon/last-week-incomes?salon_id=${salonId}`;
+    const link = `${API_BASE_URL}/salon/last-week-incomes?salon_id=${salonId}`;
 
-  const response = await fetch(link, {
-    method: "GET",
-    headers: {
-      "Content-Type": "application/json",
-    },
-    credentials: "include",
-  });
+    const response = await fetch(link, {
+        method: "GET",
+        headers: {
+            "Content-Type": "application/json",
+        },
+        credentials: "include",
+    });
 
-  if (!response.ok) {
-    throw new Error("Błąd pobierania zarobków salonu");
-  }
+    if (!response.ok) {
+        throw new Error("Błąd pobierania zarobków salonu");
+    }
 
-  return response.json();
+    return response.json();
 }
