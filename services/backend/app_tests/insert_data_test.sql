@@ -24,8 +24,11 @@ INSERT INTO user_credentials(user_id, hashed_password) VALUES
 
 INSERT INTO owner(user_id) VALUES (1);
 
-INSERT INTO address(street_name, street_number, postcode, city, country) VALUES
-  ('test_streetname', 'test_streetnumber', 'test_postcode', 'test_city', 'test_country');
+INSERT INTO address(street_name, street_number, postcode, city, country, latitude, longitude) VALUES
+  ('test_streetname', 'test_streetnumber', 'test_postcode', 'test_city', 'test_country', 50, 50),
+  ('Kwiatowa', '12A', '02-539', 'Warszawa', 'Polska', 52.204408, 21.012006),                  -- Mokotów
+  ('Słoneczna', '34', '04-419', 'Warszawa', 'Polska', 52.234665, 21.074146),                  -- Praga Południe
+  ('Jana Kasprowicza', ' 119/U7', '01-949', 'Warszawa', 'Polska', 52.289657, 20.931068);      -- Bielany Mickey Nails 1
 
 INSERT INTO client(user_id, address_id) VALUES (3, 1);
 

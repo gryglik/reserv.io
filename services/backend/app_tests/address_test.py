@@ -11,8 +11,9 @@ def test_address_insert(app):  # noqa: F811
         street_number="12A",
         postcode="00-001",
         city="Warszawa",
-        country="Polska"
-    )
+        country="Polska",
+        latitude=50,
+        longitude=50)
 
     with app.app_context():
         db.session.add(address)

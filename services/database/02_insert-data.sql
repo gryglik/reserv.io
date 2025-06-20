@@ -92,8 +92,8 @@ INSERT INTO image (path, images_id) VALUES
     ('salon14.jpeg', 21),
     ('salon15.jpeg', 22),
 -- Specialist images
-    ('specialist1.jpg', 23),
-    ('specialist2.jpg', 24),
+    ('specialist1.jpeg', 23),
+    ('specialist2.jpeg', 24),
     ('specialist3.jpeg', 25),
     ('specialist4.jpeg', 26),
     ('specialist5.jpeg', 27),
