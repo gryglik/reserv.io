@@ -26,6 +26,17 @@ def test_get_top_salon(client):  # noqa: F811
         assert "description" in salon or "address" in salon
 
 
+def test_get_salon_by_type(client):  # noqa: F811
+    response = client.get('/salon/type/?type_name=Fryzjer')
+
+    assert response.status_code == 200
+
+    data = response.get_json()
+    assert isinstance(data, list)
+    assert len(data) == 1
+    assert len(data[0]) == 9
+
+
 def test_get_top_salon_not_enough(client):  # noqa: F811
     response = client.get('/salon/top/3')
 
