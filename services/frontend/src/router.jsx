@@ -7,10 +7,11 @@ import SearchPage from "./pages/SearchPage/SearchPage"
 import AuthenticationPage from "./pages/AuthenticationPage/AuthenticationPage"
 import BusinessPage from "./pages/BusinessPage/BusinessPage"
 import BusinessBookPage from "./pages/BusinessBookPage/BusinessBookPage"
-import BizHomePage from "./pages/BizHomePage/BizHomePage"
+import BizStatistics from "./pages/BizStatistics/BizStatistics"
 import BizMyBusinesses from "./pages/BizMyBusinesses/BizMyBusinesses"
 import BizTimetable from "./pages/BizTimetable/BizTimetable"
-
+import BizAddNewBusiness from "./pages/BizAddNewBusiness/BizAddNewBusiness"
+import BizBusiness from "./pages/BizBusiness/BizBusiness"
 import { createBrowserRouter, redirect } from "react-router-dom"
 import { customerAction as authenticationCustomerAction, businessAction as authenticationBusinessAction } from "./pages/AuthenticationPage/AuthenticationPage"
 import { loader as businessDataLoader } from "./pages/BusinessPage/BusinessPage"
@@ -62,11 +63,19 @@ export function prepareRouter() {
             element: <BizLayout />,
             loader: bizProtectedLoader,  // Protect all business routes
             children: [
-                { index: true, element: <BizHomePage /> },
+                { index: true, loader: () => redirect('/biz/mybusinesses')},
+                { path: "statistics", element: <BizStatistics /> },
                 { path: "mybusinesses", element: <BizMyBusinesses /> },
-                { path: "timetable", element: <BizTimetable /> }
+                { path: "timetable", element: <BizTimetable /> },
+                { path: "mybusiness/:businessId", element: <BizBusiness />},
             ]
-        }
+        },
+        {
+            path: '/addnewbusiness',
+            errorElement: <ErrorPage />,
+            element: <BizAddNewBusiness />,
+            loader: bizProtectedLoader,
+        },
     ])
 }
 

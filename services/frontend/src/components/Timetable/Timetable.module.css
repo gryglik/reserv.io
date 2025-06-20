@@ -61,7 +61,7 @@
   left: 0;
   right: 0;
   padding: 6px 8px;
-  background-color: #5a9bf6;
+  background-color: var(--first-color);
   color: white;
   border-radius: 5px;
   box-sizing: border-box;
@@ -73,7 +73,7 @@
 }
 
 .appointment:hover {
-  background-color: #3b7ddd;
+  background-color:  var(--second-color-hover);
   box-shadow: 0 4px 8px rgba(0,0,0,0.2);
   z-index: 10;
 }
@@ -82,4 +82,49 @@
 .time {
   font-size: 0.75em;
   color: #333;
+}
+
+.modalOverlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.modal {
+  background-color: white;
+  padding: 20px 30px;
+  border-radius: 10px;
+  max-width: 400px;
+  box-shadow: 0 10px 20px rgba(0,0,0,0.25);
+  animation: fadeIn 0.3s ease;
+}
+
+.modal h3 {
+  margin-top: 0;
+}
+
+.modal button {
+  margin-top: 20px;
+  padding: 6px 12px;
+  background-color:var(--first-color);
+  color: black;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.modal button:hover {
+  background-color:  var(--second-color-hover);
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: scale(0.95); }
+  to { opacity: 1; transform: scale(1); }
 }

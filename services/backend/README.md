@@ -1,6 +1,8 @@
-### Uruchomienia
+# [Powrót do głównego README](../../README.md)
 
-#### Uruchomnienie w trybie `development`
+### Uruchomienie
+
+#### Tryb pracy `development`
 Taki tryb pozwala uruchomić api flask'a bez konieczności uruchamiania docker-a. Tworzona jest lekka baza danych w pamięci `sqlite3`
 
 Proste uruchomienie
@@ -17,7 +19,7 @@ flask --app app run --debug --cert=adhoc
 ```
 * najlepiej uruchamiać przez firefox
 
-#### Uruchomienie w trybie production
+#### Tryb pracy 'production'
 Taki tryb pozwala uruchomić aplikację w środowisku pseudoprodukcyjnym
 [Należy uruchomić kontener zgodnie z instrukcją](../../README.md)
 

@@ -6,7 +6,9 @@
         "dashboard": "dashboard",
         "signUp": "sign up",
         "mybusinesses": "my businesses",
-        "timetable": "timetable"
+        "timetable": "timetable",
+        "logOut": "log out",
+        "statistics": "statistics"
     },
     "footer": {
         "allRightsReserved": "All rights reserved",

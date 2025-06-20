@@ -1,28 +1,47 @@
 import LanguageSwitcher from "../LanguageSwitcher/LanguageSwitcher";
 import { useTranslation } from "react-i18next";
 import NavigationLink from "../NavigationLink/NavigationLink";
+import { logout } from "../../util/auth";
 
-import { LogInButton } from "../Navigation/Navigation";
-import { SignUpButton } from "../Navigation/Navigation";
 import classes from "../Navigation/Navigation.module.css";
 
 function Logo() {
-    return <h6>reserv.io-biz</h6>
+    return <h2 className={classes.logo}>reserv.io-biz</h2>;
+}
+
+export function LogoutButton({children}) {
+    return (
+        <button
+            className={classes.logoutButton}
+            onClick={async () => {
+                await logout();
+                window.location.reload();
+            }}
+        >{children}</button>
+    );
 }
 
 export default function BizNavigation() {
     const { t } = useTranslation("components");
 
-    return (<div className={classes.navigation}>
-        <Logo />
-        <div className={classes.divOfLinks}>
-            <LanguageSwitcher />
-            <NavigationLink path="/biz" end>{t("navigation.home")}</NavigationLink>
-            <NavigationLink path="/biz/mybusinesses" end>{t("navigation.mybusinesses")}</NavigationLink>
-            <NavigationLink path="/biz/timetable" end>{t("navigation.timetable")}</NavigationLink>
-            <LogInButton >{t("navigation.logIn")}</LogInButton>
-            <SignUpButton >{t("navigation.signUp")}</SignUpButton>
-        </div>
-    </div >);
+    return (
+        <div className={classes.navigation}>
+            <Logo />
+            <div className={classes.divOfLinks}>
+                <LanguageSwitcher />
 
+                <NavigationLink path="/biz/mybusinesses">
+                    {t("navigation.mybusinesses")}
+                </NavigationLink>
+                <NavigationLink path="/biz/timetable">
+                    {t("navigation.timetable")}
+                </NavigationLink>
+                <NavigationLink path="/biz/statistics" end>
+                    {t("navigation.statistics")}
+                </NavigationLink>
+                <LogoutButton>{t("navigation.logOut")}</LogoutButton>
+            </div>
+        </div>
+
+    );
 }
