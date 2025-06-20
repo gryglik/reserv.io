@@ -13,6 +13,7 @@ class SalonSerializer:
             "name": salon.name,
             "phone": salon.phone,
             "type": salon.type,
+            "description": salon.description,
             "address": f"{str(salon.address)}",
             "services": [
                 {
@@ -28,6 +29,8 @@ class SalonSerializer:
                     "id": sp.id,
                     "name": sp.user.name,
                     "surname": sp.user.surname,
+                    "specialist_image_path": url_for(
+                        "photo.get_file", bucket="specialist", filename=sp.images.images[0].path, _external=True),
                     "offers": [{"service_id": o.service_id} for o in sp.offers],
                 } for sp in salon.personel
             ]

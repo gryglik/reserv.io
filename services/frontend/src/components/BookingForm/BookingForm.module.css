@@ -1,8 +1,8 @@
 .bookingForm {
-    height: 400px;
-    width: 400px;
-
-
+    padding: var(--xl-padding);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
 }
 
 .selected {
@@ -13,7 +13,31 @@
 .dayButton {
     width: 50px;
     height: 80px;
-    border: var(--border);
     border-radius: var(--border-radius);
     margin-left: var(--margin);
+}
+
+.controlButton {
+    width: 50px;
+    height: 80px;
+    border-radius: var(--border-radius);
+    margin-left: var(--margin);
+}
+
+.active {
+    color:aquamarine;
+    background-color: black;
+}
+
+.confirmationSection {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: var(--xl-padding);
+}
+
+.horizontalScrollContainer {
+    display: flex;
+    flex-direction: row;
+    padding: var(--xl-padding);
 }

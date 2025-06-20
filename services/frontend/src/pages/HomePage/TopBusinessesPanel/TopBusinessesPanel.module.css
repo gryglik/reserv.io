@@ -3,11 +3,13 @@
     box-sizing: border-box;
     width: 100%;
     height: 100%;
+    text-align: center;
 }
 
 .businessesGrid {
     display: flex;
     flex-wrap: wrap;
+    justify-content: center;
     padding: var(--padding);
     gap: var(--gap);
     width: 100%;

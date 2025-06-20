@@ -2,12 +2,13 @@ from ..db import db
 from flask import Blueprint, Response, request, session, jsonify
 from ..storage import storage, upload_object, allowed_file, clean_filename
 from minio.error import S3Error
+from sqlalchemy import func, case
 
 from datetime import datetime, timedelta
 import json
 import os
 
-from ..models import Salon, Address, Owner, User, Images, Image, Appointment, Specialist
+from ..models import Salon, Address, Owner, User, Images, Image, Appointment, Specialist, ServiceType, Service
 from ..serializers.salon_seralizer import SalonSerializer
 
 from datetime import datetime, timedelta
@@ -54,6 +55,48 @@ def get_salons_by_owner():
         result.append(data)
 
     return Response(json.dumps(result, ensure_ascii=False, indent=2), mimetype="application/json")
+
+
+@bp.route("/top/<int:count>", methods=["GET"])
+def get_top_salons(count):
+    if count < 1:
+        return jsonify({"error": "Count must be at least 1"}), 400
+    if count > 5:
+        return jsonify({"error": "Count must be lower than 5"}), 400
+
+    salons = (db.session.query(Salon).limit(count).all())
+
+    if not salons or len(salons) < count:
+        return jsonify({"error": "Not enough salons available"}), 404
+
+    result = [SalonSerializer.serialize(s) for s in salons]
+
+    return jsonify(result)
+
+
+@bp.route("/type/", methods=["GET"])
+def get_salons_by_type():
+    type_name = request.args.get('type_name')
+
+    types = db.session.query(ServiceType.name).all()
+    type_names = [t.name for t in types]
+
+    if type_name not in type_names:
+        return b"This type does not exist", 400
+
+    salons = db.session.query(Salon).all()
+    salons_with_counts = []
+
+    for salon in salons:
+        count = sum(1 for service in salon.services if service.service_type.name == type_name)
+        if count > 0:
+            salons_with_counts.append((salon, count))
+
+    salons_with_counts.sort(key=lambda x: x[1], reverse=True)
+
+    result = [SalonSerializer.serialize(salon) for salon, count in salons_with_counts]
+
+    return jsonify(result)
 
 
 @bp.route("/create", methods=["POST"])
