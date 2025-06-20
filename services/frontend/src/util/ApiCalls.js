@@ -184,7 +184,7 @@ export async function fetchUpcomingReservations() {
 }
 
 export async function sendCancelReservationRequest(reservationId) {
-    const link = API_BASE_URL + `/appointment/cancel?appointment_id=${reservationId}`;
+    const link = API_BASE_URL + `/appointment/cancel-as-user?appointment_id=${reservationId}`;
 
     const response = await fetch(link, {
         method: "POST",
@@ -445,57 +445,57 @@ export async function sendSearchRequest(what, where, when) {
 }
 
 export async function fetchAppointmentsForLoggedInSpecialist() {
-  const link = `${API_BASE_URL}/appointment/for-logged-in-specialist`;
+    const link = `${API_BASE_URL}/appointment/for-logged-in-specialist`;
 
-  const response = await fetch(link, {
-    method: "GET",
-    headers: {
-      "Content-Type": "application/json",
-    },
-    credentials: "include",
-  });
+    const response = await fetch(link, {
+        method: "GET",
+        headers: {
+            "Content-Type": "application/json",
+        },
+        credentials: "include",
+    });
 
-  if (!response.ok) {
-    throw new Error(`Błąd pobierania wizyt: ${response.statusText}`);
-  }
+    if (!response.ok) {
+        throw new Error(`Błąd pobierania wizyt: ${response.statusText}`);
+    }
 
-  return response.json();
+    return response.json();
 }
 
 export async function confirmAppointment(appointmentId) {
-  const url = `${API_BASE_URL}/appointment/confirm?appointment_id=${appointmentId}`;
+    const url = `${API_BASE_URL}/appointment/confirm?appointment_id=${appointmentId}`;
 
-  const response = await fetch(url, {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-    },
-    credentials: "include",
-  });
+    const response = await fetch(url, {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json",
+        },
+        credentials: "include",
+    });
 
-  if (response.ok) {
-    return response.text();
-  } else {
-    const errorData = await response.json().catch(() => ({}));
-    throw new Error(errorData.message || "Błąd podczas potwierdzania wizyty");
-  }
+    if (response.ok) {
+        return response.text();
+    } else {
+        const errorData = await response.json().catch(() => ({}));
+        throw new Error(errorData.message || "Błąd podczas potwierdzania wizyty");
+    }
 }
 
 export async function cancelAppointmentAsSpecialist(appointmentId) {
-  const url = `${API_BASE_URL}/appointment/cancel-as-specialist?appointment_id=${appointmentId}`;
+    const url = `${API_BASE_URL}/appointment/cancel-as-specialist?appointment_id=${appointmentId}`;
 
-  const response = await fetch(url, {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-    },
-    credentials: "include",
-  });
+    const response = await fetch(url, {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json",
+        },
+        credentials: "include",
+    });
 
-  if (response.ok) {
-    return response.text();
-  } else {
-    const errorData = await response.json().catch(() => ({}));
-    throw new Error(errorData.message || "Błąd podczas anulowania wizyty");
-  }
+    if (response.ok) {
+        return response.text();
+    } else {
+        const errorData = await response.json().catch(() => ({}));
+        throw new Error(errorData.message || "Błąd podczas anulowania wizyty");
+    }
 }
