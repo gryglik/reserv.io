@@ -2,9 +2,9 @@ import classes from "./Review.module.css";
 
 import StarsRating from "../StarsRating/StarsRating";
 
-export default function Review({ review }) {
+export default function Review({ review, className }) {
     return (
-        <div className={classes.review}>
+        <div className={`${classes.review} ${className || ""}`}>
             <div className={classes.reviewHeader}>
                 <div>
                     <h1>{review.author}</h1>

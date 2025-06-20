@@ -101,7 +101,8 @@ CREATE TABLE IF NOT EXISTS public."user"
     email           text NOT NULL,
     permissions_id  bigint,
 
-    PRIMARY KEY (id)
+    PRIMARY KEY (id),
+    UNIQUE(email)
 );
 
 CREATE TABLE IF NOT EXISTS public.user_credentials

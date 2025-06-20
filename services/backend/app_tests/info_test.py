@@ -77,7 +77,7 @@ def test_get_salon_info(client, app):  # noqa: F811
     data = response.get_json()
 
     assert isinstance(data, dict)
-    assert len(data) == 8
+    assert len(data) == 9
 
     assert data["name"] == "Wolę kręcone"
 

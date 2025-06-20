@@ -1,27 +1,16 @@
-.mainPanel {
-    text-align: right;
-    width: 100%;
-}
-
-.mainPanel * {
-    text-align: left;
-    flex-grow: 1;
+.searchBar {
+    max-width: 700px;
+    margin: var(--margin);
+    margin: 40px auto;
+    justify-content: center;
+    align-items: center;
+    width: 70%;
 }
 
 .searchResults {
     display: flex;
-    gap: 20px;
     flex-direction: column;
+
+    gap: var(--xl-gap);
     align-items: center;
-}
-
-.filtersAndMainPanel {
-    display: flex;
-    flex-direction: row;
-}
-
-.filters {
-    flex-grow: 0;
-    border: var(--border);
-    border-radius: var(--border-radius);
 }

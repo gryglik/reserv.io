@@ -2,63 +2,20 @@ import { StatusCodes } from "http-status-codes";
 
 const API_BASE_URL = "http://localhost:8000"
 
-export async function fetchPopularCategories(signal) {
-    const mockCategories = [
-        {
-            id: 1,
-            title: "Haircuts",
-            imageURL: "https://cdn.pixabay.com/photo/2016/02/04/17/14/hairdresser-1179459_1280.jpg"
-        },
-        {
-            id: 2,
-            title: "Manicure",
-            imageURL: "https://cdn.pixabay.com/photo/2016/02/04/17/14/hairdresser-1179459_1280.jpg"
-        },
-        {
-            id: 3,
-            title: "Massage",
-            imageURL: "https://cdn.pixabay.com/photo/2016/02/04/17/14/hairdresser-1179459_1280.jpg"
-        },
-        {
-            id: 4,
-            title: "Manicure",
-            imageURL: "https://cdn.pixabay.com/photo/2016/02/04/17/14/hairdresser-1179459_1280.jpg"
-        },
-        {
-            id: 5,
-            title: "Manicure",
-            imageURL: "https://cdn.pixabay.com/photo/2016/02/04/17/14/hairdresser-1179459_1280.jpg"
-        },
-        {
-            id: 6,
-            title: "Manicure",
-            imageURL: "https://cdn.pixabay.com/photo/2016/02/04/17/14/hairdresser-1179459_1280.jpg"
-        },
-        {
-            id: 7,
-            title: "Manicure",
-            imageURL: "https://cdn.pixabay.com/photo/2016/02/04/17/14/hairdresser-1179459_1280.jpg"
-        },
-    ];
+export async function fetchPopularCategories() {
+    const link = API_BASE_URL + "/info/types";
 
-    return new Promise((resolve, reject) => {
-        if (signal?.aborted) {
-            return reject(new DOMException("Aborted", "AbortError"));
+    const response = await fetch(link,
+        {
+            method: "GET",
+            headers: {
+                "Content-Type": "application/json",
+            },
+            credentials: 'include'
         }
+    )
 
-        // return data after 2s
-        const timerId = setTimeout(() => {
-            resolve(mockCategories);
-        }, 2000);
-
-        // Set up abort handler to cancel timeout
-        if (signal) {
-            signal.addEventListener("abort", () => {
-                clearTimeout(timerId);
-                reject(new DOMException("Aborted", "AbortError"));
-            });
-        }
-    });
+    return response;
 
 }
 
@@ -286,6 +243,75 @@ export async function sendBookingRequest(personnelId, businessId, serviceId, dat
 
 }
 
+
+export async function fetchUpcomingReservations() {
+    const link = API_BASE_URL + "/appointment/for-logged-in-user";
+
+    const response = await fetch(link, {
+        method: "GET",
+        headers: {
+            "Content-Type": "application/json",
+        },
+        credentials: 'include', // Add this to send and receive cookies
+    });
+
+    return response;
+}
+
+export async function sendCancelReservationRequest(reservationId) {
+    const link = API_BASE_URL + `/appointment/cancel?appointment_id=${reservationId}`;
+
+    const response = await fetch(link, {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json",
+        },
+        credentials: 'include', // Add this to send and receive cookies
+    });
+
+    return response;
+}
+
+export async function fetchPastReservations() {
+    const link = API_BASE_URL + "/appointment/for-logged-in-user";
+    // const link = API_BASE_URL + "/appointment/past/for-logged-in-user"; <- @TODO: switch to this when backend starts working properly
+
+    const response = await fetch(link, {
+        method: "GET",
+        headers: {
+            "Content-Type": "application/json",
+        },
+        credentials: 'include', // Add this to send and receive cookies
+    });
+
+    return response;
+}
+
+export async function fetchBusinessDetails(businessId) {
+    const link = API_BASE_URL + "/salon?salon_id=" + businessId;
+    const response = await fetch(link, {
+        method: "GET",
+        headers: {
+            "Content-Type": "application/json",
+        },
+        credentials: 'include',
+    });
+
+    return response;
+}
+
+export async function fetchReviews(businessId) {
+
+    // return new Promise((resolve) => {
+    //     setTimeout(() => {
+    //         resolve(new Response(JSON.stringify({ success: true, data: MOCK_DATA_REVIEWS }), {
+    //             status: StatusCodes.OK,
+    //             headers: { "Content-Type": "application/json" }
+    //         }));
+    //     }, 2000);
+    // });
+}
+
 export async function fetchOwnerSalons() {
     const link = `${API_BASE_URL}/salon/owner`;
 
@@ -365,3 +391,4 @@ export async function fetchAppointmentsForSalon(salonId) {
   if (!res.ok) throw new Error("Błąd pobierania wizyt");
   return await res.json();
 }
+

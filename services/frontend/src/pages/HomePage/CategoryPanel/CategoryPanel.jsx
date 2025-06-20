@@ -11,9 +11,9 @@ function Category({ category }) {
             <button className={classes.category}>
                 {category && <>
                     <div className={classes.categoryImageFrame}>
-                        <img src={category.imageURL} alt={category.title} />
+                        <img src={category.image_url} alt={category.title} />
                     </div>
-                    <div className={classes.categoryTitle}>{category.title}</div>
+                    <div className={classes.categoryTitle}>{category.name}</div>
                 </>}
             </button>
         </CompactTile>
@@ -33,7 +33,7 @@ export default function CategoriesPanel() {
                 <div className={classes.categoriesGrid}>
                     {categories.map((category, index) => (
                         <Category
-                            key={category ? category.id : index}
+                            key={category ? category.name : index}
                             category={category}
                         />
                     ))}

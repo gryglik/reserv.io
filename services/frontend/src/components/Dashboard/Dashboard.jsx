@@ -2,14 +2,23 @@ import classes from "./Dashboard.module.css"
 import TabViewBase from "../TabViewBase/TabViewBase";
 import Reservation from "../Reservation/Reservation";
 import Review from "../Rewiev/Review";
+import { fetchUpcomingReservations, sendCancelReservationRequest, fetchPastReservations } from "../../util/ApiCalls";
+import { useFetch } from "../../hooks/useFetch";
+import { Link } from "react-router-dom";
 
 export default function Dashboard({ className }) {
     const tabsHeaderContent = <UserProfile />;
+    const [isFetchingUpcommingReservations, errorUpcommingReservations, upcomingReservations] = useFetch(
+        fetchUpcomingReservations, [undefined, undefined, undefined]);
+    const [isFetchingPastReservations, errorPastReservations, pastReservations] = useFetch(
+        fetchPastReservations, [undefined, undefined, undefined]);
+
+
 
     const tabsAndContents = [
         {
             tab: "My Reservations",
-            content: <ReservationsTab />
+            content: <ReservationsTab upcomingReservations={upcomingReservations} pastReservations={pastReservations} />
         },
         {
             tab: "My Reviews",
@@ -23,20 +32,19 @@ export default function Dashboard({ className }) {
 
     return (
         <TabViewBase
-            tabsHeaderContent={tabsHeaderContent}
-            tabsClassName={classes.tabs}
             tabViewClassName={`${classes.tabView} ${className}`}
-            buttonClass={classes.tabButton}
-            buttonActiveClass={classes.tabButtonActive}
-            tabsAndContents={tabsAndContents}
             tabsWithHeaderClassName={classes.tabsWithHeader}
+            tabsClassName={classes.tabs}
+            tabsContentClassName={classes.tabsContent}
+            tabsHeaderContent={tabsHeaderContent}
+            tabsAndContents={tabsAndContents}
         />
 
     );
 }
 
 function UserProfile() {
-    return <div className={`${classes.tab} ${classes.userProfile}`}>User Profile</div>
+    return <div className={`${classes.userProfile}`}>User Profile</div>
 }
 
 const MOCK_RESERVATIONS = [{
@@ -56,22 +64,35 @@ const MOCK_RESERVATIONS = [{
     location: 'Warszawa, ul. Plac Politechniki 1',
 }];
 
-function ReservationsTab() {
+function ReservationsTab({ upcomingReservations, pastReservations }) {
+
     return <div className={`${classes.tab} ${classes.reservationsTab}`}>
         <h1>Upcomming Reservations</h1>
-        <div className={classes.reservationsList}>
-            {MOCK_RESERVATIONS.map(reservation => (
-                <Reservation reservationDetails={reservation} key={reservation.reservationId} />
-            ))}
-        </div>
+        <Reservations reservations={upcomingReservations} />
+
         <h1>Past Reservations</h1>
-        <div className={classes.reservationsList}>
-            {MOCK_RESERVATIONS.map(reservation => (
-                <Reservation reservationDetails={reservation} key={reservation.reservationId} />
+        <Reservations reservations={pastReservations} />
+
+    </div>
+}
+
+function Reservations({ reservations }) {
+    async function handleReservationCancel(id) {
+        await sendCancelReservationRequest(id);
+        window.location.reload();
+    }
+
+    return (
+        <div className={classes.list}>
+            {reservations.map((reservation, index) => (
+                <Reservation
+                    reservationDetails={reservation}
+                    key={reservation?.id || index}
+                    onReservationCancel={() => handleReservationCancel(reservation.id)}
+                />
             ))}
         </div>
-        <button>See more</button>
-    </div>
+    );
 }
 
 
@@ -96,14 +117,14 @@ const MOCK_REVIEWS = [
 function ReviewsTab() {
     return <div className={`${classes.tab} ${classes.reviewsTab}`}>
         <h1>Appointments To Review</h1>
-        <div>
+        <div className={classes.list}>
             {MOCK_RESERVATIONS.map(reservation => (
                 <Reservation reservationDetails={reservation} key={reservation.reservationId} />
             ))}
         </div>
 
         <h1>My Reviews</h1>
-        <div className={classes.reviewsList}>
+        <div className={classes.list}>
             {MOCK_REVIEWS.map(review => (
                 <Review review={review} key={review.id} />
             ))}
@@ -113,5 +134,9 @@ function ReviewsTab() {
 }
 
 function ProfileTab() {
-    return <div className={`${classes.tab} ${classes.profileTab}`}>Profile Tab</div>
+    return (
+        <div className={`${classes.tab} ${classes.profileTab}`}>
+            <Link to={"/auth/logout"}>Logout</Link>
+        </div>
+    )
 }

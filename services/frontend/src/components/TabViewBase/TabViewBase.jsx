@@ -1,6 +1,6 @@
 import { useState } from "react";
 
-export default function TabView({ tabsClassName, tabViewClassName, tabsHeaderContent, tabsWithHeaderClassName, buttonClass, buttonActiveClass, tabsAndContents }) {
+export default function TabView({ tabViewClassName, tabsWithHeaderClassName, tabsClassName, tabsContentClassName, tabsHeaderContent, tabsAndContents }) {
     const tabs = tabsAndContents.map(item => item.tab);
     const contents = tabsAndContents.map(item => item.content);
 
@@ -15,27 +15,27 @@ export default function TabView({ tabsClassName, tabViewClassName, tabsHeaderCon
                     currentTabIndex={currentTabIndex}
                     setCurrentTabIndex={setCurrentTabIndex}
                     tabsClassName={tabsClassName}
-                    buttonActiveClass={buttonActiveClass}
-                    buttonClass={buttonClass}
                 />
-
             </div>
-            {contents[currentTabIndex]}
+
+            <div className={tabsContentClassName}>
+                {contents[currentTabIndex]}
+            </div>
+
         </div>
     );
 }
 
-function Tabs({ tabs, currentTabIndex, tabsClassName, buttonActiveClass, buttonClass, setCurrentTabIndex }) {
+function Tabs({ tabs, currentTabIndex, tabsClassName, setCurrentTabIndex }) {
     return (
         <div className={tabsClassName}>
             {
                 tabs.map((tabTitle, tabIdx) => {
                     const isThisTabActive = (tabIdx === currentTabIndex);
-                    const className = `${buttonClass}${isThisTabActive ? ` ${buttonActiveClass}` : ""}`;
 
                     return (
                         <button
-                            className={className}
+                            className={isThisTabActive ? `active` : ""}
                             onClick={() => setCurrentTabIndex(tabIdx)}
                         >
                             {tabTitle}
@@ -46,4 +46,3 @@ function Tabs({ tabs, currentTabIndex, tabsClassName, buttonActiveClass, buttonC
 
     );
 }
-

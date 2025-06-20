@@ -20,14 +20,19 @@ export default function BusinessTile({ businessData }) {
 
     return <div className={classes.businessTile}>
         <div className={classes.imageFrame}>
-            <Link to={`/business/${businessData.id}`}><img src={businessData.imageSrc} /></Link>
+            <Link to={`/business/${businessData.id}`}>
+                <img src={businessData.imageSrc} />
+            </Link>
         </div>
+
         <div className={classes.contentFrame}>
-            <Link to={`/business/${businessData.id}`} className={classes.businessTitle}>
+            <Link to={`/business/${businessData.id}`}>
                 <h1>{businessData.title}</h1>
             </Link>
-            <TabView tabsAndContents={tabsAndContents} className={classes.servicesTabView} />
+
+            <TabView className={classes.TabView} tabsClassName={classes.tabsClassName} tabsContentClassName={classes.tabsContent} tabsAndContents={tabsAndContents}/>
         </div>
+
     </div>
 }
 
@@ -36,9 +41,9 @@ function InformationTab({ businessData }) {
     const { t } = useTranslation("components");
 
     return (
-        <div className={classes.tab}>
-            <h1>{businessData.category}</h1>
-            <h2>{businessData.address}</h2>
+        <div class>
+            <h2>{businessData.category}</h2>
+            <h5>{businessData.address}</h5>
             {/* <ServicesTags tags={businessData.services} /> */}
             <p>{businessData.description}</p>
         </div>

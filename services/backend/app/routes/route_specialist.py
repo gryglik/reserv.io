@@ -55,15 +55,15 @@ def delete_specialist():
 
 
 # URL
-# /specialist/add?user_id=1&salon_id=1&images_id=1
+# /specialist/add?email=test_email4&salon_id=1&images_id=1
 @bp.route("/add", methods=["POST"])
 def add_specialist():
     """
     Add a new specialist to a salon.
     """
-    specialist_user_id = request.args.get("user_id", type=int)
-    if not specialist_user_id:
-        return {"error": "Specialist user ID is required"}, 400
+    specialist_email = request.args.get("email", type=str)
+    if not specialist_email:
+        return {"error": "Specialist email is required"}, 400
     salon_id = request.args.get("salon_id", type=int)
     if not salon_id:
         return {"error": "Salon ID is required"}, 400
@@ -81,9 +81,9 @@ def add_specialist():
     salon = db.session.query(Salon).filter(Salon.id == salon_id).one_or_none()
     if not salon:
         return {"error": "Salon with this ID doesn't exist"}, 404
-    specialist_user = db.session.query(User).filter(User.id == specialist_user_id).one_or_none()
+    specialist_user = db.session.query(User).filter(User.email == specialist_email).one_or_none()
     if not specialist_user:
-        return {"error": "User with this ID doesn't exist"}, 404
+        return {"error": "User with this email doesn't exist"}, 404
     images = db.session.query(Salon).filter(Salon.id == images_id).one_or_none()
     if not images:
         return {"error": "Images with this ID doesn't exist"}, 404
@@ -92,7 +92,7 @@ def add_specialist():
         return {"error": "This salon doesn't belong to you"}, 404
 
     specialist = Specialist(
-        user_id=specialist_user_id,
+        user_id=specialist_user.id,
         salon_id=salon_id,
         images_id=images_id,
     )

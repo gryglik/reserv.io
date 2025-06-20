@@ -38,7 +38,7 @@ def test_get_appointment_for_user(app, client):  # noqa: F811
 
     with app.app_context():
         client_id = db.session.query(Client.id).filter(Client.user_id == 3).first()[0]
-        appointments = db.session.query(Appointment).filter(Appointment.client_id == client_id).all()
+        appointments = db.session.query(Appointment).filter(Appointment.client_id == client_id, Appointment.status != "cancelled").all()
         assert response.status_code == 200
         assert [
             {
@@ -48,6 +48,9 @@ def test_get_appointment_for_user(app, client):  # noqa: F811
                 "deposit_status": a.deposit_status,
                 "client": a.client.user.name + " " + a.client.user.surname,
                 "specialist": a.specialist.user.name + " " + a.specialist.user.surname,
+                "specialist_id": a.specialist.id,
+                "service_id": a.service.id,
+                "salon_id": a.specialist.salon.id,
                 "service": a.service.name,
                 "start_hour": a.timeslot.start_hourtime,
                 "end_hour": a.timeslot.end_hourtime,
@@ -85,6 +88,9 @@ def test_get_appointment_for_specialist(app, client):  # noqa: F811
                 "deposit_status": a.deposit_status,
                 "client": a.client.user.name + " " + a.client.user.surname,
                 "specialist": a.specialist.user.name + " " + a.specialist.user.surname,
+                "specialist_id": a.specialist.id,
+                "service_id": a.service.id,
+                "salon_id": a.specialist.salon.id,
                 "service": a.service.name,
                 "start_hour": a.timeslot.start_hourtime,
                 "end_hour": a.timeslot.end_hourtime,

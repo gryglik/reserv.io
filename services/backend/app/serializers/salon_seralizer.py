@@ -13,6 +13,7 @@ class SalonSerializer:
             "name": salon.name,
             "phone": salon.phone,
             "type": salon.type,
+            "description": salon.description,
             "address": f"{str(salon.address)}",
             "services": [
                 {

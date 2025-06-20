@@ -9,6 +9,8 @@ import PersonnelIcon from "../../components/PersonnelIcon/PersonnelIcon";
 import { useTranslation } from "react-i18next";
 import Review from "../../components/Rewiev/Review";
 
+import { fetchBusinessDetails, fetchReviews } from "../../util/ApiCalls";
+
 export default function BusinessPage() {
     const isScreenNarrow = useIsScreenNarrow(800);
 
@@ -24,7 +26,7 @@ function BusinessPageNormal() {
     return (
         <div className={classes.businessPageNormal}>
             <div className={classes.mainPanel}>
-                <ImageSlider images={businessData.images} className={classes.imageSlider} />
+                <ImageSlider images={businessData.image_paths} className={classes.imageSlider} />
                 <ServicesPanel services={businessData.services} personel={businessData.personel} businessId={businessData.id} />
                 <ReviewsPanel reviews={reviews} />
             </div>
@@ -51,7 +53,7 @@ function ServicesPanel({ personel, services, businessId }) {
     const { t } = useTranslation("businessPage");
 
     return (
-        <div>
+        <div className={classes.servicesPanel}>
             <h1>{t("servicesPanel.services")}</h1>
             {servicesPerPerson.map(person =>
                 <ServicesPerPerson key={person.id} person={person} businessId={businessId} />
@@ -65,9 +67,9 @@ function ServicesPerPerson({ person, businessId }) {
     // tu je błąd - ServicesTile bierze coś innego
     return (
         <div>
-            <PersonnelIcon person={person} />
+            <PersonnelIcon className={classes.personnelIcon} person={person} />
             {/* <h1>{person.name} {person.surname}</h1> */}
-            <ServicesTile services={person.services} bookBaseURL={`/business/${businessId}/book/?personnel=${person.id}`} />
+            <ServicesTile className={classes.servicesTile} services={person.services} bookBaseURL={`/business/${businessId}/book/?personnel=${person.id}`} />
         </div>
     );
 }
@@ -76,9 +78,9 @@ function ReviewsPanel({ reviews }) {
     const { t } = useTranslation("businessPage");
 
     return (
-        <div>
+        <div className={classes.reviewsPanel}>
             <h1>{t("reviewsPannel.reviews")}</h1>
-            {reviews.map((review, index) => <><Review key={review.id} review={review} />{index !== reviews.length - 1 && <hr />}</>)}
+            {reviews.map((review, index) => <><Review className={classes.review} key={review.id} review={review} />{index !== reviews.length - 1 && <hr />}</>)}
         </div>
     );
 }
@@ -86,9 +88,9 @@ function ReviewsPanel({ reviews }) {
 function InformationPanel({ businessData }) {
     return (
         <div className={classes.informationPanel}>
+            <About description={businessData.description} />
             <Map address={businessData.address} />
             <OpeningHours openingHours={businessData.openingHours} />
-            <About description={businessData.description} />
             <Contact businessData={businessData} />
             <Workers workers={businessData.personel} />
         </div>
@@ -97,7 +99,8 @@ function InformationPanel({ businessData }) {
 
 function Map({ address }) {
     return (
-        <>
+        <div>
+            <h2>Map</h2>
             <iframe
                 className={classes.map}
                 src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2714.872577190619!2d21.009283576752935!3d52.2190378584682!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x471ecce91dd158b3%3A0x188bc853d7b6b561!2sWydzia%C5%82%20Elektroniki%20i%20Technik%20Informacyjnych%2C%20Politechnika%20Warszawska!5e1!3m2!1spl!2spl!4v1747580413613!5m2!1spl!2spl"
@@ -105,7 +108,7 @@ function Map({ address }) {
                 referrerpolicy="no-referrer-when-downgrade">
             </iframe>
             <p>{address}</p>
-        </>
+        </div>
     );
 
 }
@@ -113,8 +116,8 @@ function Map({ address }) {
 function Contact({ businessData }) {
     return (
         <div>
-            <h1>Contact</h1>
-            <p>Phone: {businessData.phoneNumber}</p>
+            <h2>Contact</h2>
+            <p>Phone: {businessData.phone}</p>
         </div>
     );
 }
@@ -137,7 +140,7 @@ function Workers({ workers }) {
 
     return (
         <div>
-            <h1>{t("informationPanel.personnel")}</h1>
+            <h2>{t("informationPanel.personnel")}</h2>
             {workers.map(worker => <PersonnelIcon key={worker.id} person={worker} />)}
         </div>
     );
@@ -149,7 +152,8 @@ function Workers({ workers }) {
 function mapServicesToPersonnel(services, personnel) {
     return personnel.map(person => {
         const personServices = services.filter(service =>
-            person.services.includes(service.id)
+            // Line 154 should be changed to:
+            person.offers.some(offer => offer.service_id === service.id)
         );
         return { ...person, services: personServices };
     });
@@ -159,6 +163,8 @@ const MOCK_DATA_BUSINESS_INFORMATION = {
     id: 1,
     images: [
         "https://cdn.pixabay.com/photo/2018/04/05/02/52/room-3291779_1280.jpg",
+        "https://cdn.pixabay.com/photo/2018/04/13/07/14/furniture-3315726_1280.jpg",
+        "https://cdn.pixabay.com/photo/2018/04/13/07/14/furniture-3315726_1280.jpg",
         "https://cdn.pixabay.com/photo/2018/04/13/07/14/furniture-3315726_1280.jpg",
     ],
     title: "Barber Bartek",
@@ -220,6 +226,7 @@ const MOCK_DATA_BUSINESS_INFORMATION = {
     ]
 }
 
+
 const MOCK_DATA_REVIEWS = [
     {
         id: 1,
@@ -237,10 +244,12 @@ const MOCK_DATA_REVIEWS = [
     }
 ]
 
-export function loader({ request, params }) {
-    // const response = await fetch("https://api.github.com/users");   
-    // handle fetching data etc etc
-    console.log("loader did execute");
+export async function loader({ request, params }) {
 
-    return { businessData: MOCK_DATA_BUSINESS_INFORMATION, reviews: MOCK_DATA_REVIEWS };
+    const businessDetailsresponse = await fetchBusinessDetails(params.businessId);
+    const businessData = await businessDetailsresponse.json();
+    // const reviewsResponse = await fetchReviews(params.businessId);
+    // const reviews = await reviewsResponse.json();
+
+    return { businessData, reviews: MOCK_DATA_REVIEWS };
 }

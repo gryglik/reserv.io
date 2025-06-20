@@ -1,6 +1,8 @@
 from minio import Minio
 from werkzeug.utils import secure_filename
 import uuid
+import os
+
 
 storage = Minio("storage:9000", "minioadmin", "minioadmin", secure=False)
 ALLOWED_EXTENSIONS = {"png", "jpg", "jpeg"}
@@ -41,7 +43,20 @@ def clean_filename(file):
 
 
 def init_storage():
-    buckets = ["salon", "review", "specialist"]
+    buckets = ["salon", "review", "specialist", "servicetype"]
     for bucket in buckets:
         if not storage.bucket_exists(bucket):
             storage.make_bucket(bucket)
+
+    images_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'images')
+    for bucket in buckets:
+        bucket_path = os.path.join(images_path, bucket)
+        if not os.path.isdir(bucket_path):
+            continue
+
+        for filename in os.listdir(bucket_path):
+            filepath = os.path.join(bucket_path, filename)
+
+            with open(filepath, 'rb') as file:
+                size = os.fstat(file.fileno()).st_size
+                upload_object(storage, bucket, filename, file, size)

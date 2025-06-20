@@ -9,20 +9,17 @@ export default function SearchPage() {
 
     return (
         <div className={classes.searchPage}>
-            <SearchBar />
-            <div className={classes.filtersAndMainPanel}>
-                {!isNarrow && <Filters className={classes.filters} />}
-                <div className={classes.mainPanel}>
-                    <Sort />
-                    <SearchResults />
-                </div>
+            <SearchBar className={classes.searchBar} />
+            <div className={classes.mainPanel}>
+                {/* <Sort /> */}
+                <SearchResults />
             </div>
         </div>);
 }
-
-function Filters({ className }) {
-    return <div className={className}><h1>Filters</h1></div>;
-}
+// Left for future development
+// function Filters({ className }) {
+//     return <div className={className}><h1>Filters</h1></div>;
+// }
 
 function Sort() {
     return <select />;
