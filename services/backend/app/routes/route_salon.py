@@ -253,7 +253,10 @@ def get_last_week_income():
 
     incomes = {date: 0 for date in dates}
     for appointment in appointments:
-        appointment_date = appointment.date.isoformat()
+        if type(appointment.date) is not str:
+            appointment_date = appointment.date.isoformat()
+        else:
+            appointment_date = appointment.date
 
         if appointment_date in dates:
             incomes[appointment_date] += int(appointment.service.cost)
