@@ -1,5 +1,6 @@
 .wrapper {
   display: flex;
+  min-height: 47vh;
   flex-direction: row;
   align-items: flex-start;
   justify-content: space-between;

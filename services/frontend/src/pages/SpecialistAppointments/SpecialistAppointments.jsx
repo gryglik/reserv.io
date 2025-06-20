@@ -1,8 +1,9 @@
-import React, { useCallback, useState } from "react";
+import { useCallback, useState } from "react";
 import styles from "./SpecialistAppointments.module.css";
 import {
   fetchAppointmentsForLoggedInSpecialist,
   confirmAppointment,
+  cancelAppointmentAsSpecialist,
 } from "../../util/ApiCalls";
 import { useFetch } from "../../hooks/useFetch";
 
@@ -33,7 +34,8 @@ export default function SpecialistAppointments() {
 
   const handleCancel = async (appointmentId) => {
     try {
-      alert("Anulowanie niezaimplementowane");
+      await cancelAppointmentAsSpecialist(appointmentId);
+      alert("Wizyta anulowana");
       window.location.reload();
     } catch (err) {
       alert("Błąd: " + err.message);
@@ -43,9 +45,9 @@ export default function SpecialistAppointments() {
   if (isFetching) return <p className={styles.loading}>Ładowanie wizyt...</p>;
   if (error) return <p className={styles.error}>Błąd: {error}</p>;
 
-  if (!appointments || appointments.length === 0) {
-    return <p className={styles.error}>Brak wizyt do wyświetlenia</p>;
-  }
+//   if (!appointments || appointments.length === 0) {
+//     return <p className={styles.error}>Brak wizyt do wyświetlenia</p>;
+//   }
 
   const filteredAppointments = appointments.filter((appt) => {
     const matchesClient = appt.client.toLowerCase().includes(searchQuery.toLowerCase());
@@ -93,7 +95,7 @@ export default function SpecialistAppointments() {
                   <button
                     className={`${styles.button} ${styles.cancel}`}
                     onClick={() => handleCancel(appt.id)}
-                    disabled={isActionDisabled}
+                    // disabled={isActionDisabled}
                   >
                     Anuluj
                   </button>

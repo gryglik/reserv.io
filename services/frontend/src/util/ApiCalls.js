@@ -540,3 +540,22 @@ export async function confirmAppointment(appointmentId) {
     throw new Error(errorData.message || "Błąd podczas potwierdzania wizyty");
   }
 }
+
+export async function cancelAppointmentAsSpecialist(appointmentId) {
+  const url = `${API_BASE_URL}/appointment/cancel-as-specialist?appointment_id=${appointmentId}`;
+
+  const response = await fetch(url, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+    },
+    credentials: "include",
+  });
+
+  if (response.ok) {
+    return response.text();
+  } else {
+    const errorData = await response.json().catch(() => ({}));
+    throw new Error(errorData.message || "Błąd podczas anulowania wizyty");
+  }
+}
