@@ -21,38 +21,17 @@ export async function fetchPopularCategories() {
 }
 
 export async function fetchTopBusinesses() {
-    const mockData = [
-        {
-            id: 1,
-            name: "U Roberta",
-            address: "ul. nie istnieje, 00-000 Warszawa",
-            rating: {
-                value: 4.5,
-                numberOfRatings: 100
-            },
-            mainImageURL: "https://cdn.pixabay.com/photo/2017/05/26/10/25/barber-2345701_1280.jpg"
+    const link = API_BASE_URL + "/salon/top/5";
+
+    const response = await fetch(link, {
+        method: "GET",
+        headers: {
+            "Content-Type": "application/json",
         },
-        {
-            id: 2,
-            name: "U Roberta",
-            address: "ul. nie istnieje, 00-000 Warszawa",
-            rating: {
-                value: 4.5,
-                numberOfRatings: 100
-            },
-            mainImageURL: "https://cdn.pixabay.com/photo/2017/05/26/10/25/barber-2345701_1280.jpg"
-        },
-
-
-    ];
-
-    return new Promise((resolve, reject) => {
-        // return data after 2s
-        const timerId = setTimeout(() => {
-            resolve(mockData);
-        }, 2000);
+        credentials: 'include',
     });
 
+    return response;
 }
 
 export async function sendLogInRequest(logInData, userType) {
@@ -63,7 +42,7 @@ export async function sendLogInRequest(logInData, userType) {
         headers: {
             "Content-Type": "application/json"
         },
-        credentials: 'include', // Add this to send and receive cookies
+        credentials: 'include',
         body: JSON.stringify(logInData)
     });
 
@@ -170,17 +149,17 @@ export async function fetchAvailabilityForWeek(businessId, personnelId, weekStar
 }
 
 export async function sendBookingRequest(personelId, businessId, serviceId, date, time) {
-    const link = API_BASE_URL + `/appointment/make?specialist_id=${personelId}&service_id=${serviceId}&date=${dateToString(date)}&start_time=${time.start}&end_time=${time.end}`;
-    // console.log("sendBookingRequest", personnelId, businessId, serviceId, date, time);
-    // return new Promise((resolve) => {
-    //     setTimeout(() => {
-    //         resolve(new Response(JSON.stringify({ success: true }), {
-    //             status: StatusCodes.OK,
-    //             headers: { "Content-Type": "application/json" }
-    //         }));
-    //     }, 2000);
-    // });
+    const link = API_BASE_URL + `/appointment/make?specialist_id=${personelId}&service_id=${serviceId}&date=${dateToString(date)}&start_time=${time.start_hour}&end_time=${time.end_hour}`;
 
+    const response = await fetch(link, {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json",
+        },
+        credentials: 'include',
+    })
+
+    return response;
 }
 
 
@@ -220,7 +199,7 @@ export async function fetchPastReservations() {
         headers: {
             "Content-Type": "application/json",
         },
-        credentials: 'include', // Add this to send and receive cookies
+        credentials: 'include',
     });
 
     return response;
