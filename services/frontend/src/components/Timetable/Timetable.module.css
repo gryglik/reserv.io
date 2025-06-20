@@ -61,7 +61,7 @@
   left: 0;
   right: 0;
   padding: 6px 8px;
-  background-color: #5a9bf6;
+  background-color: var(--first-color);
   color: white;
   border-radius: 5px;
   box-sizing: border-box;
@@ -73,7 +73,7 @@
 }
 
 .appointment:hover {
-  background-color: #3b7ddd;
+  background-color:  var(--second-color-hover);
   box-shadow: 0 4px 8px rgba(0,0,0,0.2);
   z-index: 10;
 }
@@ -113,15 +113,15 @@
 .modal button {
   margin-top: 20px;
   padding: 6px 12px;
-  background-color: #3b7ddd;
-  color: white;
+  background-color:var(--first-color);
+  color: black;
   border: none;
   border-radius: 6px;
   cursor: pointer;
 }
 
 .modal button:hover {
-  background-color: #2f66c4;
+  background-color:  var(--second-color-hover);
 }
 
 @keyframes fadeIn {
