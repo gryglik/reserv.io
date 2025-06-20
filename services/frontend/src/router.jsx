@@ -1,5 +1,6 @@
 import RootLayout from "./layouts/RootLayout"
 import BizLayout from "./layouts/BizLayout"
+import SpecialistLayout from "./layouts/SpecialistLayout"
 import ErrorPage from "./pages/ErrorPage"
 import HomePage from "./pages/HomePage/HomePage"
 import DashboardPage from "./pages/DashboardPage/DashboardPage"
@@ -81,7 +82,7 @@ export function prepareRouter() {
         {
             path: '/specialist',
             errorElement: <ErrorPage />,
-            element: <RootLayout />,
+            element: <SpecialistLayout />,
             loader: specialistProtectedLoader,
             children: [
                 { index: true, loader: () => redirect('/specialist/appointments')},
