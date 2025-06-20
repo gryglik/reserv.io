@@ -479,3 +479,21 @@ export async function addServiceToSpecialistOffer(serviceId, specialistId) {
     throw new Error(errorData.message || "Błąd podczas dodawania usługi do specjalisty");
   }
 }
+
+export async function fetchSalonLastWeekIncomes(salonId) {
+  const link = `${API_BASE_URL}/salon/last-week-incomes?salon_id=${salonId}`;
+
+  const response = await fetch(link, {
+    method: "GET",
+    headers: {
+      "Content-Type": "application/json",
+    },
+    credentials: "include",
+  });
+
+  if (!response.ok) {
+    throw new Error("Błąd pobierania zarobków salonu");
+  }
+
+  return response.json();
+}
