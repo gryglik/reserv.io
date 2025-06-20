@@ -415,3 +415,25 @@ export async function fetchSalonLastWeekIncomes(salonId) {
 
     return response.json();
 }
+
+export async function sendSearchRequest(what, where, when) {
+    // const link = `${API_BASE_URL}/search?what=${encodeURIComponent(what)}&where=${encodeURIComponent(where)}&when=${encodeURIComponent(when)}`;
+    let link = `${API_BASE_URL}/salon/browser/`;
+    const params = new URLSearchParams();
+    if (what) params.append("what", what);
+    if (where) params.append("where", where);
+    if (when) params.append("when", when);
+    if (params.toString()) {
+        link += `?${params.toString()}`;
+    }
+
+    const response = await fetch(link, {
+        method: "GET",
+        headers: {
+            "Content-Type": "application/json",
+        },
+        credentials: "include",
+    });
+
+    return response;
+}

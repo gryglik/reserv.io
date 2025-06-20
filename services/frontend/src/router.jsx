@@ -28,7 +28,10 @@ export function prepareRouter() {
             errorElement: <ErrorPage />,
             children: [
                 { index: true, element: <HomePage /> },
-                { path: "search", element: <SearchPage /> },
+                { 
+                    path: "search",
+                    element: <SearchPage /> 
+                },
                 {
                     path: "dashboard",
                     element: <DashboardPage />,
