@@ -50,12 +50,8 @@ def init_storage():
 
     images_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'images')
     for bucket in buckets:
-        objects = storage.list_objects("my-bucket")
-        print(objects)
-
         bucket_path = os.path.join(images_path, bucket)
         if not os.path.isdir(bucket_path):
-            print(f"Path doesnt exist: {bucket_path}")
             continue
 
         for filename in os.listdir(bucket_path):
