@@ -333,18 +333,18 @@ INSERT INTO "service" (name, description, cost, "time", service_type_id, salon_i
     ('Przedłużanie paznokci', 'na szablonie', 120, '1.5h', 3, 7),
         -- Services for salon 8 Healthy hair
     ('Strzyżenie damskie - włosy długie', 'Usługa obejmuje konsultację, kąpiel włosów wraz z pielęgnacją dobraną na miarę potrzeb Twoich włosów. Następnie zajmiemy się strzyżeniem, modelowaniem,
-     personalizowaniem strzyżenia, a skończymy na odpowiedniej stylizacji. Włosy długie przekraczają linię ramion.', 127.5, '1h', 2, 8),
+     personalizowaniem strzyżenia, a skończymy na odpowiedniej stylizacji. Włosy długie przekraczają linię ramion.', 127.5, '1h', 1, 8),
     ('Strzyżenie damskie - włosy średnie', 'Usługa obejmuje konsultację, kąpiel włosów wraz z pielęgnacją dobraną na miarę potrzeb Twoich włosów. Następnie zajmiemy się strzyżeniem, modelowaniem,
-     personalizowaniem strzyżenia, a skończymy na odpowiedniej stylizacji. Włosy długie przekraczają linię ramion.', 114.5, '1h', 2, 8),
-    ('Strzyżenie grzywki', '', 34, '15m', 2, 8),
+     personalizowaniem strzyżenia, a skończymy na odpowiedniej stylizacji. Włosy długie przekraczają linię ramion.', 114.5, '1h', 1, 8),
+    ('Strzyżenie grzywki', '', 34, '15m', 1, 8),
     ('Konsultacja', 'Pamiętaj, aby przed pierwszą wizytą umówić się na konsultację. Możesz skorzystać z niej bezpłatnie, umawiając się telefonicznie.
-    W trakcie osobistej konsultacji doradzimy w doborze strzyżenia lub koloryzacji, a także sprawdzimy, czy Twoje włosy wymagają zabiegów regeneracyjnych', 12.75, '15min', 2, 8),
+    W trakcie osobistej konsultacji doradzimy w doborze strzyżenia lub koloryzacji, a także sprawdzimy, czy Twoje włosy wymagają zabiegów regeneracyjnych', 12.75, '15min', 1, 8),
     ('Strzyżenie męskie', 'Usługa obejmuje konsultację, kąpiel włosów wraz z pielęgnacją dobraną na miarę potrzeb Twoich włosów. Następnie zajmiemy się strzyżeniem, modelowaniem,
-     personalizowaniem strzyżenia, a skończymy na odpowiedniej stylizacji. Włosy długie przekraczają linię ramion.', 97, '55m', 2, 8),
+     personalizowaniem strzyżenia, a skończymy na odpowiedniej stylizacji. Włosy długie przekraczają linię ramion.', 97, '55m', 1, 8),
         -- Services for salon 9 Taisiia
-    ('Strzyżenie', 'dziecka do 6 lat', 60, '30m', 2, 9),
-    ('Strzyżenie męskie', 'z maszynką i nożyczkami', 70, '30m', 2, 9),
-    ('Strzyżenie damskie', 'Średna długość z myciem włosów', 90, '50m', 2, 9),
+    ('Strzyżenie', 'dziecka do 6 lat', 60, '30m', 1, 9),
+    ('Strzyżenie męskie', 'z maszynką i nożyczkami', 70, '30m', 1, 9),
+    ('Strzyżenie damskie', 'Średna długość z myciem włosów', 90, '50m', 1, 9),
         -- Services for salon 10 Yoga
     ('Pojedyńcze zajęcia', 'Zapraszamy na stacjonarne zajęcia jogi, idealne zarówno dla początkujących, jak i zaawansowanych praktyków. Nasze zajęcia opierają się na tradycji Ashtanga Yoga, 
     z dostosowaniem poziomu trudności do indywidualnych potrzeb uczestników.', 95, '1h', 7, 10),
