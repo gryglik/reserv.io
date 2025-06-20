@@ -62,7 +62,7 @@ export default function SpecialistAppointments() {
           <p className={styles.error}>Brak wizyt do wyświetlenia</p>
         ) : (
           filteredAppointments.map((appt) => {
-            const isActionDisabled = appt.status !== "pending";
+            const isActionDisabled = appt.status !== "pending" || "not confirmed" || "not_confirmed";
 
             return (
               <div key={appt.id} className={styles.tile}>

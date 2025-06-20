@@ -28,7 +28,7 @@ export default function BizNavigation() {
         <div className={classes.navigation}>
             <Logo />
             <div className={classes.divOfLinks}>
-                <LanguageSwitcher />
+                {/* <LanguageSwitcher /> */}
 
                 <NavigationLink path="/biz/mybusinesses">
                     {t("navigation.mybusinesses")}

@@ -28,7 +28,7 @@ export default function SpecialistNavigation() {
         <div className={classes.navigation}>
             <Logo />
             <div className={classes.divOfLinks}>
-                <LanguageSwitcher />
+                {/* <LanguageSwitcher /> */}
                 <NavigationLink path="/specialist/appointments">
                     {t("navigation.appointments")}
                 </NavigationLink>
