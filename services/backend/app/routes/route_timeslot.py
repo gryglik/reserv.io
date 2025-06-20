@@ -2,10 +2,14 @@ from flask import Blueprint, request
 
 from ..db import db
 from ..models import Specialist, Timeslot, Appointment, Availability, Offer
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, time
 
 
 bp = Blueprint("timeslot", __name__, url_prefix="/timeslot")
+
+
+def format_time(t):
+    return t.strftime("%H:%M") if isinstance(t, time) else t
 
 
 # URL
@@ -63,8 +67,8 @@ def get_free_timeslots_for_salon_and_service():
                 availability_for_date["slots"].append(
                     {
                         "specialist_id": s.id,
-                        "start_hour": timeslot.start_hourtime,
-                        "end_hour": timeslot.end_hourtime,
+                        "start_hour": format_time(timeslot.start_hourtime),
+                        "end_hour": format_time(timeslot.end_hourtime),
                     }
                 )
 
@@ -120,8 +124,8 @@ def get_free_timeslots_for_specialist():
 
             availability_for_date["slots"].append(
                 {
-                    "start_hour": timeslot.start_hourtime,
-                    "end_hour": timeslot.end_hourtime,
+                    "start_hour": format_time(timeslot.start_hourtime),
+                    "end_hour": format_time(timeslot.end_hourtime),
                 }
             )
 
