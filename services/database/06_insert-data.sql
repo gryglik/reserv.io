@@ -623,8 +623,7 @@ INSERT INTO "appointment" (status, deposit_status, date, client_id, specialist_i
     ('confirmed', 'paid', '2025-06-20', 2, 1, 1, 17), -- Damskie włosy długie: strzyżenie
     ('confirmed', 'paid', '2025-06-20', 2, 1, 1, 18), -- Damskie włosy długie: strzyżenie
     ('confirmed', 'paid', '2025-06-20', 2, 1, 1, 19), -- Damskie włosy długie: strzyżenie
-    ('confirmed', 'paid', '2025-06-20', 2, 1, 1, 20), -- Damskie włosy długie: strzyżenie
-    ('confirmed', 'paid', '2025-06-20', 1, 1, 1, 1); -- Damskie włosy długie: strzyżenie
+    ('confirmed', 'paid', '2025-06-20', 2, 1, 1, 20); -- Damskie włosy długie: strzyżenie
 
 -- Reviews
 INSERT INTO "review" (stars, comment, appointment_id, images_id) VALUES

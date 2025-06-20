@@ -8,7 +8,7 @@ from geopy import distance
 from datetime import datetime, timedelta
 import json
 import os
-
+import sys
 from ..models import Salon, Address, Owner, User, Images, Image, Appointment, Specialist, ServiceType, Offer, Availability, Timeslot
 from ..serializers.salon_seralizer import SalonSerializer
 
@@ -233,6 +233,9 @@ def get_last_week_income():
 
     end_date = datetime.now().date()
     start_date = end_date - timedelta(days=6)
+    print("Start date:", start_date, flush=True)
+    print("End date:", end_date, flush=True)
+    print("Salon ID:", salon_id, flush=True)
 
     appointments = (
         db.session.query(Appointment)
@@ -247,12 +250,13 @@ def get_last_week_income():
     )
 
     dates = [(start_date + timedelta(days=i)).isoformat() for i in range(7)]
+
     incomes = {date: 0 for date in dates}
     for appointment in appointments:
-        appointment_date = appointment.date
+        appointment_date = appointment.date.isoformat()
 
-        if appointment_date in incomes:
-            incomes[appointment_date] += appointment.service.cost
+        if appointment_date in dates:
+            incomes[appointment_date] += int(appointment.service.cost)
 
     return incomes, 200
 
