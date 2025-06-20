@@ -1,6 +1,6 @@
 from ..db import db
 from sqlalchemy.orm import Mapped, mapped_column
-from sqlalchemy import Text
+from sqlalchemy import Text, Numeric
 
 
 class Address(db.Model):
@@ -12,6 +12,8 @@ class Address(db.Model):
     postcode: Mapped[str] = mapped_column(Text, nullable=False)
     city: Mapped[str] = mapped_column(Text, nullable=False)
     country: Mapped[str] = mapped_column(Text, nullable=False)
+    latitude: Mapped[float] = mapped_column(Numeric(9, 6), nullable=False)
+    longitude: Mapped[float] = mapped_column(Numeric(9, 6), nullable=False)
 
     def __repr__(self) -> str:
         return (

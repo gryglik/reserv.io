@@ -35,8 +35,9 @@ def test_service_insert(app):  # noqa: F811
         street_number="12A",
         postcode="00-001",
         city="Warszawa",
-        country="Polska"
-    )
+        country="Polska",
+        latitude=50, 
+        longitude=50)
 
     owner = Owner(user=user)
 
@@ -89,6 +90,6 @@ def test_service_insert(app):  # noqa: F811
         assert service1.salon.owner.user.surname == "Doe"
         assert service1.salon.type == "fryzjer"
         assert service1.salon.address.street_name == "Kwiatowa"
-        assert service1.service_type.name == "test_name"
+        assert service1.service_type.name == "Fryzjer"
         assert service2.cost == 150
         assert salon.services == [service1, service2]

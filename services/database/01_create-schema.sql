@@ -27,6 +27,9 @@ CREATE TABLE IF NOT EXISTS public.review
     stars           numeric(2, 1) NOT NULL DEFAULT 5.0,
     images_id       bigint NOT NULL,
     appointment_id  bigint NOT NULL,
+    comment         text,
+    client_id       bigint, -- Denormalized field
+    salon_id        bigint, -- Denormalized field
 
     PRIMARY KEY (id),
     UNIQUE (appointment_id)
@@ -77,6 +80,8 @@ CREATE TABLE IF NOT EXISTS public.specialist
     user_id         bigint NOT NULL,
     salon_id        bigint,
     images_id       bigint NOT NULL,
+    name            text,
+    surname         text,
 
     PRIMARY KEY (id),
     UNIQUE (user_id)
@@ -87,6 +92,8 @@ CREATE TABLE IF NOT EXISTS public.client
     id          bigint NOT NULL GENERATED ALWAYS AS IDENTITY,
     user_id     bigint NOT NULL,
     address_id  bigint,
+    name        text,
+    surname     text,
 
     PRIMARY KEY (id),
     UNIQUE (user_id)
@@ -183,6 +190,8 @@ CREATE TABLE IF NOT EXISTS public.owner
 (
     id      bigint NOT NULL GENERATED ALWAYS AS IDENTITY,
     user_id bigint NOT NULL,
+    name        text,
+    surname     text,
 
     PRIMARY KEY (id),
     UNIQUE (user_id)
@@ -196,6 +205,8 @@ CREATE TABLE IF NOT EXISTS public.address
     postcode        text NOT NULL,
     city            text NOT NULL,
     country         text NOT NULL,
+    latitude        NUMERIC(9,6),
+    longitude       NUMERIC(9,6),
 
     PRIMARY KEY (id)
 );
