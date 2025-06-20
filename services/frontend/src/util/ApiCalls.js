@@ -243,6 +243,7 @@ export async function sendBookingRequest(personnelId, businessId, serviceId, dat
 
 }
 
+
 export async function fetchUpcomingReservations() {
     const link = API_BASE_URL + "/appointment/for-logged-in-user";
 
@@ -309,4 +310,190 @@ export async function fetchReviews(businessId) {
     //         }));
     //     }, 2000);
     // });
+}
+
+export async function fetchOwnerSalons() {
+    const link = `${API_BASE_URL}/salon/owner`;
+
+    const response = await fetch(link, {
+        method: "GET",
+        headers: {
+            "Content-Type": "application/json",
+        },
+        credentials: 'include',
+    });
+
+    if (!response.ok) {
+        throw new Error(`Failed to fetch salons: ${response.statusText}`);
+    }
+
+    return response.json();
+}
+
+export async function sendCreateSalon(salonData) {
+    const link = `${API_BASE_URL}/salon/create`;
+
+    const response = await fetch(link, {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json",
+        },
+        credentials: 'include',
+        body: JSON.stringify(salonData),
+    });
+
+    return response;
+}
+
+export async function fetchSalonImage(imagePath) {
+    const response = await fetch(imagePath, {
+        method: "GET",
+        headers: {
+            "Content-Type": "application/json",
+        },
+        credentials: "include",
+    });
+
+    if (!response.ok) {
+        throw new Error(`Failed to fetch image: ${response.statusText}`);
+    }
+
+    const blob = await response.blob();
+    return URL.createObjectURL(blob);
+}
+
+export async function uploadSalonImage(salonId, file) {
+    const link = `${API_BASE_URL}/salon/upload?salon_id=${salonId}`;
+    const formData = new FormData();
+    formData.append("file", file);
+
+    const response = await fetch(link, {
+        method: "POST",
+        credentials: "include",
+        body: formData,
+    });
+
+    if (!response.ok) {
+        throw new Error("Nie udało się przesłać zdjęcia.");
+    }
+
+    return response.json();
+}
+
+export async function fetchAppointmentsForSalon(salonId) {
+  const res = await fetch(`${API_BASE_URL}/appointment/for-salon?salon_id=${salonId}`, {
+    method: "GET",
+    headers: {
+            "Content-Type": "application/json",
+    },
+    credentials: "include",
+  });
+  if (!res.ok) throw new Error("Błąd pobierania wizyt");
+  return await res.json();
+}
+
+export async function sendAddSpecialistRequest(email, salonId, imagesId) {
+  const link = `${API_BASE_URL}/specialist/add?email=${encodeURIComponent(email)}&salon_id=${salonId}&images_id=${imagesId}`;
+
+  const response = await fetch(link, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+    },
+    credentials: "include",
+  });
+
+  if (!response.ok) {
+    throw new Error(`Błąd dodawania specjalisty: ${response.statusText}`);
+  }
+
+  return response.json();
+}
+
+export async function deleteSpecialistRequest(specialistId) {
+  const link = `${API_BASE_URL}/specialist/delete?specialist_id=${specialistId}`;
+
+  const response = await fetch(link, {
+    method: "GET",
+    headers: {
+      "Content-Type": "application/json",
+    },
+    credentials: "include",
+  });
+
+  if (!response.ok) {
+    throw new Error(`Nie udało się usunąć specjalisty: ${response.statusText}`);
+  }
+
+  return response.json();
+}
+
+export async function fetchServiceTypes() {
+  const link = API_BASE_URL + "/offer/service-types";
+
+  const response = await fetch(link, {
+    method: "GET",
+    headers: {
+      "Content-Type": "application/json",
+    },
+    credentials: "include",
+  });
+
+  if (!response.ok) {
+    throw new Error("Błąd pobierania typów usług");
+  }
+
+  return response.json();
+}
+
+export async function sendAddServiceRequest(serviceData) {
+  const link = API_BASE_URL + "/offer/create-service";
+
+  const response = await fetch(link, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+    },
+    credentials: "include",
+    body: JSON.stringify(serviceData),
+  });
+
+  return response;
+}
+
+export async function addServiceToSpecialistOffer(serviceId, specialistId) {
+  const url = `${API_BASE_URL}/offer/add-to-specialist-offer?service_id=${serviceId}&specialist_id=${specialistId}`;
+
+  const response = await fetch(url, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+    },
+    credentials: "include",
+  });
+
+  if (response.ok && response.status === 201) {
+    return response.json();
+  } else {
+    const errorData = await response.json();
+    throw new Error(errorData.message || "Błąd podczas dodawania usługi do specjalisty");
+  }
+}
+
+export async function fetchSalonLastWeekIncomes(salonId) {
+  const link = `${API_BASE_URL}/salon/last-week-incomes?salon_id=${salonId}`;
+
+  const response = await fetch(link, {
+    method: "GET",
+    headers: {
+      "Content-Type": "application/json",
+    },
+    credentials: "include",
+  });
+
+  if (!response.ok) {
+    throw new Error("Błąd pobierania zarobków salonu");
+  }
+
+  return response.json();
 }

@@ -17,7 +17,7 @@ export default function Footer() {
                 </div>
                 <div className={classes.containerWithLinks}>
                     <h1>{t("footer.forBusinesses")}</h1>
-                    <Link>{t("footer.joinUs")}</Link>
+                    <Link to="/biz">{t("footer.joinUs")}</Link>
                     <Link>{t("footer.successStories")}</Link>
                     <Link>{t("footer.seeHowEasyItIs")}</Link>
                 </div>

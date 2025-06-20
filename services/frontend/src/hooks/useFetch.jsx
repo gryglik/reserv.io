@@ -11,7 +11,7 @@ export function useFetch(fetchFunction, initialValue) {
             setIsFetching(true);
             try {
                 const response = await fetchFunction();
-                const data = await response.json();
+                const data = response?.json ? await response.json() : response;
 
                 setFetchedData(data);
             } catch (error) {

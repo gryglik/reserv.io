@@ -45,3 +45,11 @@
     align-items: center;
 
 }
+
+.logoutButton {
+  background-color: #e94242;
+}
+
+.logoutButton:hover {
+  background-color: #b71c1c;
+}

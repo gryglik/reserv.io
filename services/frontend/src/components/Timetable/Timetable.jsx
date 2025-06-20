@@ -1,10 +1,13 @@
+import { useState } from 'react';
 import classes from './Timetable.module.css';
 
 const days = ['Pon', 'Wt', 'Śr', 'Czw', 'Pt', 'Sob', 'Nd'];
-const hours = Array.from({ length: 13 }, (_, i) => i + 8);
+const hours = Array.from({ length: 9 }, (_, i) => i + 8);
 const hourHeight = 60;
 
 export default function Timetable({ appointments = [], weekStart = new Date() }) {
+    const [selectedAppointment, setSelectedAppointment] = useState(null);
+
     const getDayDate = (offset) => {
         const date = new Date(weekStart);
         date.setDate(date.getDate() + offset);
@@ -33,7 +36,7 @@ export default function Timetable({ appointments = [], weekStart = new Date() })
                 {days.map((_, dayIndex) => {
                     const dayDate = getDayDate(dayIndex);
                     const dayAppointments = appointments.filter(appt =>
-                        new Date(appt.start).toISOString().startsWith(dayDate)
+                        new Date(appt.start_time).toISOString().startsWith(dayDate)
                     );
 
                     return (
@@ -42,8 +45,8 @@ export default function Timetable({ appointments = [], weekStart = new Date() })
                                 <div key={hour} className={classes.hourCell}></div>
                             ))}
                             {dayAppointments.map(appt => {
-                                const start = getTimeFraction(appt.start);
-                                const end = getTimeFraction(appt.end);
+                                const start = getTimeFraction(appt.start_time);
+                                const end = getTimeFraction(appt.end_time);
                                 const top = (start - 8) * hourHeight;
                                 const height = (end - start) * hourHeight;
 
@@ -52,11 +55,12 @@ export default function Timetable({ appointments = [], weekStart = new Date() })
                                         key={appt.id}
                                         className={classes.appointment}
                                         style={{ top: `${top}px`, height: `${height}px` }}
+                                        onClick={() => setSelectedAppointment(appt)}
                                     >
-                                        <strong>{appt.client}</strong>
+                                        {/* <strong>{appt.client_name}</strong> */}
                                         <div className={classes.time}>
-                                            {new Date(appt.start).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })} –{' '}
-                                            {new Date(appt.end).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
+                                            {new Date(appt.start_time).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })} –{' '}
+                                            {new Date(appt.end_time).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
                                         </div>
                                     </div>
                                 );
@@ -65,6 +69,19 @@ export default function Timetable({ appointments = [], weekStart = new Date() })
                     );
                 })}
             </div>
+
+            {selectedAppointment && (
+                <div className={classes.modalOverlay} onClick={() => setSelectedAppointment(null)}>
+                    <div className={classes.modal} onClick={(e) => e.stopPropagation()}>
+                        <h3>Szczegóły wizyty</h3>
+                        <p><strong>Klient:</strong> {selectedAppointment.client_name}</p>
+                        <p><strong>Status zadatku:</strong> {selectedAppointment.deposit_status}</p>
+                        <p><strong>Usługa:</strong> {selectedAppointment.service}</p>
+                        <p><strong>Status wizyty:</strong> {selectedAppointment.status}</p>
+                        <button onClick={() => setSelectedAppointment(null)}>Zamknij</button>
+                    </div>
+                </div>
+            )}
         </div>
     );
 }
