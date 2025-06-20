@@ -92,8 +92,8 @@ INSERT INTO image (path, images_id) VALUES
     ('salon14.jpeg', 21),
     ('salon15.jpeg', 22),
 -- Specialist images
-    ('specialist1.jpg', 23),
-    ('specialist2.jpg', 24),
+    ('specialist1.jpeg', 23),
+    ('specialist2.jpeg', 24),
     ('specialist3.jpeg', 25),
     ('specialist4.jpeg', 26),
     ('specialist5.jpeg', 27),
@@ -239,22 +239,22 @@ INSERT INTO "owner" (user_id) VALUES (3), (7), (11), (22), (25), (27), (30), (33
 
 
 -- Addresses - 15 for the salons
-INSERT INTO "address" (street_name, street_number, postcode, city, country) VALUES
-    ('Kwiatowa', '12A', '00-001', 'Warszawa', 'Polska'),                    -- Śródmieście
-    ('Słoneczna', '34', '00-002', 'Warszawa', 'Polska'),                    -- Śródmieście
-    ('Jana Ksprowicza', ' 119/U7', '01-949', 'Warszawa', 'Polska'),         -- Bielany Mickey Nails 1
-    ('Ludwika Kondratowicza', '22/U2', '03-289', 'Warszawa', 'Polska'),     -- Białołęka Mickey Nails 2
-    ('Stanisława Szobera', '5A', '01-318', 'Warszawa', 'Polska'),           -- Bemowo Mickey Nails 3
-    ('Powstańcwó Śląskich', '45 U17', '01-355', 'Warszawa', 'Polska'),      -- Wola Mickey Nails 4
-    ('aleja Stanów Zjednoczonych', '72 U10', '04-0363', 'Warszawa', 'Polska'),-- Praga Mickey Nails 5
-    ('Beli Bartoka', '8', '02-787', 'Warszawa', 'Polska'),                  -- Mokotów Healthy Hair
-    ('Brzozowa', '10B', '02-789', 'Warszawa', 'Polska'),                    -- Ursynów
-    ('Cicha', '5', '03-890', 'Warszawa', 'Polska'),                         -- Targówek
-    ('Giełdowa', '4E', '01-211', 'Warszawa', 'Polska'),                     -- Wola sandroom masaż
-    ('Freta', '41/43', '02-227', 'Warszawa', 'Polska'),                     -- Śródmieście dr Irena Eris
-    ('Żelazna', '51/53', '00-841', 'Warszawa', 'Polska'),                   -- Wola dr Irena Eris
-    ('Puławska', '14', '02-512', 'Warszawa', 'Polska'),                     -- Mokotów Brwi i rzęsy
-    ('Optyków', 'U1', '04-175', 'Warszawa', 'Polska');                    -- Praga Rzęsy bar
+INSERT INTO "address" (street_name, street_number, postcode, city, country, latitude, longitude) VALUES
+    ('Kwiatowa', '12A', '02-539', 'Warszawa', 'Polska', 52.204408, 21.012006),                  -- Mokotów
+    ('Słoneczna', '34', '04-419', 'Warszawa', 'Polska', 52.234665, 21.074146),                  -- Praga Południe
+    ('Jana Kasprowicza', ' 119/U7', '01-949', 'Warszawa', 'Polska', 52.289657, 20.931068),      -- Bielany Mickey Nails 1
+    ('Ludwika Kondratowicza', '22/U2', '03-285', 'Warszawa', 'Polska', 52.291742, 21.050724),   -- Białołęka Mickey Nails 2
+    ('Stanisława Szobera', '5A', '01-318', 'Warszawa', 'Polska', 52.236275, 20.897586),         -- Bemowo Mickey Nails 3
+    ('Powstańców Śląskich', '45 U17', '01-355', 'Warszawa', 'Polska',  52.229655, 20.913961),   -- Wola Mickey Nails 4
+    ('aleja Stanów Zjednoczonych', '72 U10', '04-036', 'Warszawa', 'Polska', 52.243249, 21.085659),-- Praga Mickey Nails 5
+    ('Beli Bartoka', '8', '02-787', 'Warszawa', 'Polska', 52.162419, 21.0285099),               -- Mokotów Healthy Hair
+    ('Brzozowa', '10B', '02-789', 'Warszawa', 'Polska', 52.250976,  21.012166),                 -- Śródmieście
+    ('Urocza', '16', '04-651', 'Warszawa', 'Polska', 52.220802, 21.145852),                     -- Wawer
+    ('Giełdowa', '4E', '01-211', 'Warszawa', 'Polska', 52.230980, 20.976254),                   -- Wola sandroom masaż
+    ('Freta', '41/43', '02-227', 'Warszawa', 'Polska', 52.252953, 21.007132),                   -- Śródmieście dr Irena Eris
+    ('Żelazna', '51/53', '00-841', 'Warszawa', 'Polska', 52.231820, 20.99103),                  -- Wola dr Irena Eris
+    ('Puławska', '14', '02-512', 'Warszawa', 'Polska', 52.208611, 21.021215),                   -- Mokotów Brwi i rzęsy
+    ('Optyków', 'U1', '04-175', 'Warszawa', 'Polska', 52.232018, 21.109975);                    -- Praga Rzęsy bar
 
 -- Clients
 INSERT INTO "client" (user_id, address_id) VALUES (1, 1), (2, 2);
@@ -580,6 +580,17 @@ INSERT INTO "appointment" (status, deposit_status, date, client_id, specialist_i
     ('confirmed', 'paid', '2025-01-01', 2, 4, 4, 26), -- Strzyżenie włosów
     ('pending', 'not_paid', '2025-01-01', 2, 5, 4, 1), -- Strzyżenie brody
     ('cancelled', 'not_paid', '2025-01-01', 2, 6, 5, 2); -- Strzyżenie wąsów
+
+-- Reviews
+INSERT INTO "review" (stars, comment, appointment_id, images_id) VALUES
+    -- Client 1 reviews
+    (5, 'Świetna obsługa i profesjonalne podejście do klienta. Polecam!', 1, 1), -- Damskie włosy długie: strzyżenie
+    (4, 'Bardzo dobre strzyżenie, ale trochę za drogo.', 2, 2), -- Damskie włosy długie: strzyżenie i stylizacja
+    (3, 'Nie jestem zadowolona z efektu końcowego.', 3, 3), -- Damskie włosy długie: strzyżenie
+    -- Client 2 reviews
+    (1, 'Nie polecam. Gość ogolił mnie na łyso.', 4, 4), -- Strzyżenie włosów
+    (4, 'Dobra jakość usług, ale czas oczekiwania był długi.', 5, 5), -- Strzyżenie brody
+    (2, 'Fajny salon.', 6, 6); -- Strzyżenie wąsów
 
 
 COMMIT;

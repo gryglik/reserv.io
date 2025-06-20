@@ -9,7 +9,8 @@ def test_owner_insert(app):  # noqa: F811
 
     u_specialist = User(id=None, name="Maria", surname="Smert", phone="1234567891", email="maria@wp.pl", permissions_id=1)
 
-    address = Address(street_name="Kwiatowa", street_number="12A", postcode="00-001", city="Warszawa", country="Polska")
+    address = Address(street_name="Kwiatowa", street_number="12A", postcode="00-001", city="Warszawa", country="Polska",
+                      latitude=50, longitude=50)
 
     owner = Owner(user=u_owner)
 
@@ -175,7 +176,7 @@ class TestCreateService:
                     "description": "Opis nowej usługi",
                     "cost": 100.0,
                     "time": "2h",
-                    "service_type": "test_name",
+                    "service_type": "Fryzjer",
                     "salon_id": 1,
                 },
             )

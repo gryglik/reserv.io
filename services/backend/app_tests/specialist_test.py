@@ -13,7 +13,7 @@ from backend.app.db import db
 def test_specialist_insert(app):  # noqa: F811
     user = User(id=None, name="John", surname="Doe", phone="1234567890", email="", permissions_id=1)
 
-    address = Address(street_name="Kwiatowa", street_number="12A", postcode="00-001", city="Warszawa", country="Polska")
+    address = Address(street_name="Kwiatowa", street_number="12A", postcode="00-001", city="Warszawa", country="Polska", latitude=50,  longitude=50)
 
     owner = Owner(user=user)
 
