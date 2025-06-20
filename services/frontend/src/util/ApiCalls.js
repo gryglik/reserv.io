@@ -503,3 +503,40 @@ export async function fetchSalonLastWeekIncomes(salonId) {
 
   return response.json();
 }
+
+export async function fetchAppointmentsForLoggedInSpecialist() {
+  const link = `${API_BASE_URL}/appointment/for-logged-in-specialist`;
+
+  const response = await fetch(link, {
+    method: "GET",
+    headers: {
+      "Content-Type": "application/json",
+    },
+    credentials: "include",
+  });
+
+  if (!response.ok) {
+    throw new Error(`Błąd pobierania wizyt: ${response.statusText}`);
+  }
+
+  return response.json();
+}
+
+export async function confirmAppointment(appointmentId) {
+  const url = `${API_BASE_URL}/appointment/confirm?appointment_id=${appointmentId}`;
+
+  const response = await fetch(url, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+    },
+    credentials: "include",
+  });
+
+  if (response.ok) {
+    return response.text();
+  } else {
+    const errorData = await response.json().catch(() => ({}));
+    throw new Error(errorData.message || "Błąd podczas potwierdzania wizyty");
+  }
+}
