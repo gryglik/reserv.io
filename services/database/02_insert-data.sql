@@ -26,6 +26,37 @@ INSERT INTO images DEFAULT VALUES RETURNING id;
 INSERT INTO images DEFAULT VALUES RETURNING id; 
 INSERT INTO images DEFAULT VALUES RETURNING id; 
 INSERT INTO images DEFAULT VALUES RETURNING id; 
+-- Image group for specialists
+INSERT INTO images DEFAULT VALUES RETURNING id; 
+INSERT INTO images DEFAULT VALUES RETURNING id; 
+INSERT INTO images DEFAULT VALUES RETURNING id; 
+INSERT INTO images DEFAULT VALUES RETURNING id; 
+INSERT INTO images DEFAULT VALUES RETURNING id; 
+INSERT INTO images DEFAULT VALUES RETURNING id; 
+INSERT INTO images DEFAULT VALUES RETURNING id; 
+INSERT INTO images DEFAULT VALUES RETURNING id; 
+INSERT INTO images DEFAULT VALUES RETURNING id; 
+INSERT INTO images DEFAULT VALUES RETURNING id; 
+INSERT INTO images DEFAULT VALUES RETURNING id; 
+INSERT INTO images DEFAULT VALUES RETURNING id; 
+INSERT INTO images DEFAULT VALUES RETURNING id; 
+INSERT INTO images DEFAULT VALUES RETURNING id; 
+INSERT INTO images DEFAULT VALUES RETURNING id;
+INSERT INTO images DEFAULT VALUES RETURNING id; 
+INSERT INTO images DEFAULT VALUES RETURNING id; 
+INSERT INTO images DEFAULT VALUES RETURNING id; 
+INSERT INTO images DEFAULT VALUES RETURNING id; 
+INSERT INTO images DEFAULT VALUES RETURNING id; 
+INSERT INTO images DEFAULT VALUES RETURNING id; 
+INSERT INTO images DEFAULT VALUES RETURNING id; 
+INSERT INTO images DEFAULT VALUES RETURNING id; 
+INSERT INTO images DEFAULT VALUES RETURNING id; 
+INSERT INTO images DEFAULT VALUES RETURNING id; 
+INSERT INTO images DEFAULT VALUES RETURNING id; 
+INSERT INTO images DEFAULT VALUES RETURNING id; 
+INSERT INTO images DEFAULT VALUES RETURNING id; 
+INSERT INTO images DEFAULT VALUES RETURNING id; 
+INSERT INTO images DEFAULT VALUES RETURNING id;
 
 
 -- Actual images
@@ -47,15 +78,50 @@ INSERT INTO image (path, images_id) VALUES
     ('salon6.jpeg', 13),
     ('salon6v2.jpeg', 13),
     ('salon7.jpeg', 14),
--- to be added
-    ('salon8.jpg', 15),
-    ('salon9.jpg', 16),
-    ('salon10.jpg', 17),
-    ('salon11.jpg', 18),
-    ('salon12.jpg', 19),
-    ('salon13.jpg', 20),
-    ('salon14.jpg', 21),
-    ('salon15.jpg', 22);
+    ('salon8.jpeg', 15),
+    ('salon8v2.jpeg', 15),
+    ('salon9.jpeg', 16),
+    ('salon10.jpeg', 17),
+    ('salon10v2.jpeg', 17),
+    ('salon11.jpeg', 18),
+    ('salon11v2.jpeg', 18),
+    ('salon12.jpeg', 19),
+    ('salon12v2.jpeg', 19),
+    ('salon12v3.jpeg', 19),
+    ('salon13.jpeg', 20),
+    ('salon14.jpeg', 21),
+    ('salon15.jpeg', 22),
+-- Specialist images
+    ('specialist1.jpg', 23),
+    ('specialist2.jpg', 24),
+    ('specialist3.jpeg', 25),
+    ('specialist4.jpeg', 26),
+    ('specialist5.jpeg', 27),
+    ('specialist6.jpeg', 28),
+    ('specialist7.jpeg', 29),
+    ('specialist8.jpeg', 30),
+    ('specialist9.jpeg', 31),
+    ('specialist10.jpeg', 32),
+    ('specialist11.jpeg', 33),
+    ('specialist12.jpeg', 34),
+    ('specialist13.jpeg', 35),
+    ('specialist14.jpeg', 36),
+    ('specialist15.jpeg', 37),
+    ('specialist16.jpeg', 38),
+    ('specialist17.jpeg', 39),
+    ('specialist18.jpeg', 40),
+    ('specialist19.jpeg', 41),
+    ('specialist20.jpeg', 42),
+    ('specialist21.jpeg', 43),
+    ('specialist22.jpeg', 44),
+    ('specialist23.jpeg', 45),
+    ('specialist24.jpeg', 46),
+    ('specialist25.jpeg', 47),
+    ('specialist26.jpeg', 48),
+    ('specialist27.jpeg', 49),
+    ('specialist28.jpeg', 50),
+    ('specialist29.jpeg', 51),
+    ('specialist30.jpeg', 52);
 
 
 -- Service types
@@ -78,27 +144,47 @@ INSERT INTO "permissions" (salon_management, availability_management, booking, s
 
 -- Users for different roles
 INSERT INTO "user" (name, surname, phone, email, permissions_id) VALUES
-    ('Jan', 'Kowalski', '+48 123 456 789', 'jan@email.com', 1),             -- Owner 1
-    ('Anna', 'Nowak', '+48 234 567 890', 'anna@email.com', 2),              -- Owner 1's salon specialist
-    ('Piotr', 'Wiśniewski', '+48 345 678 901', 'piotr@email.com', 2),       -- Owner 1's salon specialist
-    ('Zofia', 'Kowal', '+48 234 567 890', 'zofia@email.com', 2),            -- Owner 1's salon specialist
-    ('Katarzyna', 'Wójcik', '+48 456 789 012', 'katarzyna@email.com', 1),   -- Owner 2
-    ('Tomasz',      'Kowalczyk', '+48 567 890 123', 'tomasz@email.com', 2), -- Owner 2's salon specialist
-    ('Agnieszka', 'Kamińska', '+48 678 901 234', 'agnieszka@email.com', 2), -- Owner 2's salon specialist
-    ('Michał', 'Lewandowski', '+48 789 012 345', 'michal@email.com', 2),    -- Owner 2's salon specialist
-    ('Marian', 'Kulczyk', '+48 762 678 625', 'marian_kulczyk@email.com', 1),-- Owner 3 has 5 salons
-    ('Tomasz', 'Kowalczyk', '+48 567 890 123', 'tomasz@email.com', 2),      -- Owner 3's salon specialist
-    ('Agnieszka', 'Kamińska', '+48 678 901 234', 'agnieszka@email.com', 2), -- Owner 3's salon specialist
-    ('Michał', 'Lewandowski', '+48 789 012 345', 'michal@email.com', 2),    -- Owner 3's salon specialist
-    ('Karolina', 'Nowak', '+48 123 456 789', 'karolina@email.com', 2),      -- Owner 3's salon specialist
-    ('Paweł', 'Wiśniewski', '+48 234 567 890', 'pawel@email.com', 2),       -- Owner 3's salon specialist
-    ('Ewa', 'Wójcik', '+48 345 678 901', 'ewa@email.com', 2),               -- Owner 3's salon specialist
-    ('Marcin', 'Krawczyk', '+48 456 789 012', 'marcin@email.com', 2),       -- Owner 3's salon specialist
-    ('Anna', 'Zielińska', '+48 567 890 234', 'anna@email.com', 2),          -- Owner 3's salon specialist
-    ('Patryk', 'Szymański', '+48 678 901 345', 'patryk@email.com', 2),      -- Owner 3's salon specialist
-    ('Joanna', 'Dąbrowska', '+48 789 012 456', 'joanna@email.com', 2),      -- Owner 3's salon specialist
-    ('Ewa', 'Zielińska', '+48 890 123 456', 'ewa@email.com', 3),            -- Client 1
-    ('Krzysztof', 'Szuman', '+48 901 234 567', 'krzysztof@email.com', 3);   -- Client 2
+    ('Ewa', 'Zielińska', '+48 890 123 456', 'ewa@email.com', 3),                -- Client 1
+    ('Krzysztof', 'Szuman', '+48 901 234 567', 'krzysztof_szuman@email.com', 3),-- Client 2
+    ('Jan', 'Kowalski', '+48 123 456 789', 'jan@email.com', 1),                 -- Owner 1
+    ('Anna', 'Nowak', '+48 234 567 890', 'anna_nowak@email.com', 2),            -- Owner 1's salon specialist
+    ('Piotr', 'Wiśniewski', '+48 345 678 901', 'piotr@email.com', 2),           -- Owner 1's salon specialist
+    ('Zofia', 'Kowal', '+48 234 567 890', 'zofia@email.com', 2),                -- Owner 1's salon specialist
+    ('Katarzyna', 'Wójcik', '+48 456 789 012', 'katarzyna@email.com', 1),       -- Owner 2 - Barber
+    ('Tomasz', 'Kowalczyk', '+48 567 890 123', 'tomasz@email.com', 2),          -- Owner 2's salon specialist 
+    ('Mateusz', 'Kamiński', '+48 678 901 234', 'mateusz_kamien@email.com', 2),  -- Owner 2's salon specialist
+    ('Michał', 'Lewandowski', '+48 789 012 345', 'michal@email.com', 2),        -- Owner 2's salon specialist
+    ('Marian', 'Kulczyk', '+48 762 678 625', 'marian_kulczyk@email.com', 1),    -- Owner 3                       5 salons
+    ('Tomasz', 'Kowalczyk', '+48 567 890 123', 'tomasz_kowal@email.com', 2),    -- Owner 3's salon specialist
+    ('Agnieszka', 'Kamińska', '+48 678 901 234', 'agnieszka@email.com', 2),     -- Owner 3's salon specialist
+    ('Michał', 'Lewandowski', '+48 789 012 345', 'michal_lewy@email.com', 2),   -- Owner 3's salon specialist
+    ('Karolina', 'Nowak', '+48 123 456 789', 'karolina@email.com', 2),          -- Owner 3's salon specialist
+    ('Paweł', 'Wiśniewski', '+48 234 567 890', 'pawel@email.com', 2),           -- Owner 3's salon specialist
+    ('Ewa', 'Wójcik', '+48 345 678 901', 'ewa_wojcik@email.com', 2),            -- Owner 3's salon specialist
+    ('Marcin', 'Krawczyk', '+48 456 789 012', 'marcin@email.com', 2),           -- Owner 3's salon specialist
+    ('Anna', 'Zielińska', '+48 567 890 234', 'anna_zielinska@email.com', 2),    -- Owner 3's salon specialist
+    ('Patryk', 'Szymański', '+48 678 901 345', 'patryk@email.com', 2),          -- Owner 3's salon specialist
+    ('Joanna', 'Dąbrowska', '+48 789 012 456', 'joanna_dabrowska@email.com', 2),-- Owner 3's salon specialist   21
+    ('Marlena', 'Waszczuk', '+48 456 789 012', 'mar_waszczuk@email.com', 1),    -- Owner 4 Fryzjer
+    ('Milena', 'Sobczyk', '+48 231 890 123', 'milenas@email.com', 2),           -- Owner 4's salon specialist 
+    ('Agnieszka', 'Bąk', '+48 678 901 234', 'agnieszkabak@email.com', 2),       -- Owner 4's salon specialist
+    ('Tamara', 'Zodeń', '+48 456 789 012', 'tamarapraca@email.com', 1),         -- Owner 5 Fryzjer              
+    ('Tamara', 'Zodeń', '+48 456 789 012', 'tamarafryzjer@email.com', 2),       -- Owner 5's salon specialist
+    ('Lena', 'Sęk', '+48 111 789 012', 'lena_sek@email.com', 1),                -- Owner 6 Yoga
+    ('Gurobi', 'Yen', '+48 231 891 123', 'gurobi_yen@email.com', 2),            -- Owner 6's salon specialist 
+    ('Measen', 'Wang', '+48 678 901 234', 'measean@email.com', 2),              -- Owner 6's salon specialist
+    ('Darek', 'Wilczyński', '+48 784 789 012', 'darek_wil@email.com', 1),       -- Owner 7 Masaż
+    ('Dominik', 'Kotroń', '+48 231 897 123', 'dominik_kotron@email.com', 2),    -- Owner 7's salon specialist 
+    ('Dawid', 'Orzeł', '+48 678 901 237', 'dawidorzel@email.com', 2),           -- Owner 7's salon specialist
+    ('Dr Irena', 'Eris', '+48 190 789 082', 'drirenaeris@email.com', 1),        -- Owner 8 Kosmetyczka Eris    2 salons
+    ('Zuzanna', 'Eris', '+48 281 851 167', 'zuzanna_eris@email.com', 2),        -- Owner 8's salon specialist 
+    ('Alicja', 'Eris', '+48 281 801 967', 'alicja_eris@email.com', 2),          -- Owner 8's salon specialist 
+    ('Fiona', 'Eris', '+48 261 801 167', 'fiona_eris@email.com', 2),            -- Owner 8's salon specialist 
+    ('Melissa', 'Eris', '+48 281 801 167', 'mellisa_eris@email.com', 2),        -- Owner 8's salon specialist 
+    ('Baraba', 'Misiun', '+48 190 789 012', 'barbaramis@email.com', 1),         -- Owner 9 Brwi i rzędy        2 salons
+    ('Hanna', 'Mleczna', '+48 281 891 167', 'hanna_mleczna@email.com', 2),      -- Owner 9's salon specialist 
+    ('Jadwiga', 'Augustowska', '+48 281 891 167', 'jadzia@email.com', 2),       -- Owner 9's salon specialist 
+    ('Lilianna', 'Toruńska', '+48 201 871 967', 'lilianna_torunska@email.com', 2);-- Owner 9's salon specialist 
 
 
 -- User credentials
@@ -124,11 +210,32 @@ INSERT INTO user_credentials(user_id, hashed_password) VALUES
     (18, 'scrypt:32768:8:1$16wml1novyyNs8WH$f24ffca86b7bfcab03de0fdfbd4887cb54b784f49bbcc9849f9db047ced4de10bd361a445a27b7819fa3acb03db524a3b2eb08ff547e1a3aaf5b6ca4b5511018'), 
     (19, 'scrypt:32768:8:1$16wml1novyyNs8WH$f24ffca86b7bfcab03de0fdfbd4887cb54b784f49bbcc9849f9db047ced4de10bd361a445a27b7819fa3acb03db524a3b2eb08ff547e1a3aaf5b6ca4b5511018'), 
     (20, 'scrypt:32768:8:1$16wml1novyyNs8WH$f24ffca86b7bfcab03de0fdfbd4887cb54b784f49bbcc9849f9db047ced4de10bd361a445a27b7819fa3acb03db524a3b2eb08ff547e1a3aaf5b6ca4b5511018'),
-    (21, 'scrypt:32768:8:1$16wml1novyyNs8WH$f24ffca86b7bfcab03de0fdfbd4887cb54b784f49bbcc9849f9db047ced4de10bd361a445a27b7819fa3acb03db524a3b2eb08ff547e1a3aaf5b6ca4b5511018');
+    (21, 'scrypt:32768:8:1$16wml1novyyNs8WH$f24ffca86b7bfcab03de0fdfbd4887cb54b784f49bbcc9849f9db047ced4de10bd361a445a27b7819fa3acb03db524a3b2eb08ff547e1a3aaf5b6ca4b5511018'),
+    (22, 'scrypt:32768:8:1$16wml1novyyNs8WH$f24ffca86b7bfcab03de0fdfbd4887cb54b784f49bbcc9849f9db047ced4de10bd361a445a27b7819fa3acb03db524a3b2eb08ff547e1a3aaf5b6ca4b5511018'), 
+    (23, 'scrypt:32768:8:1$16wml1novyyNs8WH$f24ffca86b7bfcab03de0fdfbd4887cb54b784f49bbcc9849f9db047ced4de10bd361a445a27b7819fa3acb03db524a3b2eb08ff547e1a3aaf5b6ca4b5511018'), 
+    (24, 'scrypt:32768:8:1$16wml1novyyNs8WH$f24ffca86b7bfcab03de0fdfbd4887cb54b784f49bbcc9849f9db047ced4de10bd361a445a27b7819fa3acb03db524a3b2eb08ff547e1a3aaf5b6ca4b5511018'), 
+    (25, 'scrypt:32768:8:1$16wml1novyyNs8WH$f24ffca86b7bfcab03de0fdfbd4887cb54b784f49bbcc9849f9db047ced4de10bd361a445a27b7819fa3acb03db524a3b2eb08ff547e1a3aaf5b6ca4b5511018'), 
+    (26, 'scrypt:32768:8:1$16wml1novyyNs8WH$f24ffca86b7bfcab03de0fdfbd4887cb54b784f49bbcc9849f9db047ced4de10bd361a445a27b7819fa3acb03db524a3b2eb08ff547e1a3aaf5b6ca4b5511018'), 
+    (27, 'scrypt:32768:8:1$16wml1novyyNs8WH$f24ffca86b7bfcab03de0fdfbd4887cb54b784f49bbcc9849f9db047ced4de10bd361a445a27b7819fa3acb03db524a3b2eb08ff547e1a3aaf5b6ca4b5511018'), 
+    (28, 'scrypt:32768:8:1$16wml1novyyNs8WH$f24ffca86b7bfcab03de0fdfbd4887cb54b784f49bbcc9849f9db047ced4de10bd361a445a27b7819fa3acb03db524a3b2eb08ff547e1a3aaf5b6ca4b5511018'), 
+    (29, 'scrypt:32768:8:1$16wml1novyyNs8WH$f24ffca86b7bfcab03de0fdfbd4887cb54b784f49bbcc9849f9db047ced4de10bd361a445a27b7819fa3acb03db524a3b2eb08ff547e1a3aaf5b6ca4b5511018'), 
+    (30, 'scrypt:32768:8:1$16wml1novyyNs8WH$f24ffca86b7bfcab03de0fdfbd4887cb54b784f49bbcc9849f9db047ced4de10bd361a445a27b7819fa3acb03db524a3b2eb08ff547e1a3aaf5b6ca4b5511018'),
+    (31, 'scrypt:32768:8:1$16wml1novyyNs8WH$f24ffca86b7bfcab03de0fdfbd4887cb54b784f49bbcc9849f9db047ced4de10bd361a445a27b7819fa3acb03db524a3b2eb08ff547e1a3aaf5b6ca4b5511018'),
+    (32, 'scrypt:32768:8:1$16wml1novyyNs8WH$f24ffca86b7bfcab03de0fdfbd4887cb54b784f49bbcc9849f9db047ced4de10bd361a445a27b7819fa3acb03db524a3b2eb08ff547e1a3aaf5b6ca4b5511018'), 
+    (33, 'scrypt:32768:8:1$16wml1novyyNs8WH$f24ffca86b7bfcab03de0fdfbd4887cb54b784f49bbcc9849f9db047ced4de10bd361a445a27b7819fa3acb03db524a3b2eb08ff547e1a3aaf5b6ca4b5511018'), 
+    (34, 'scrypt:32768:8:1$16wml1novyyNs8WH$f24ffca86b7bfcab03de0fdfbd4887cb54b784f49bbcc9849f9db047ced4de10bd361a445a27b7819fa3acb03db524a3b2eb08ff547e1a3aaf5b6ca4b5511018'), 
+    (35, 'scrypt:32768:8:1$16wml1novyyNs8WH$f24ffca86b7bfcab03de0fdfbd4887cb54b784f49bbcc9849f9db047ced4de10bd361a445a27b7819fa3acb03db524a3b2eb08ff547e1a3aaf5b6ca4b5511018'), 
+    (36, 'scrypt:32768:8:1$16wml1novyyNs8WH$f24ffca86b7bfcab03de0fdfbd4887cb54b784f49bbcc9849f9db047ced4de10bd361a445a27b7819fa3acb03db524a3b2eb08ff547e1a3aaf5b6ca4b5511018'), 
+    (37, 'scrypt:32768:8:1$16wml1novyyNs8WH$f24ffca86b7bfcab03de0fdfbd4887cb54b784f49bbcc9849f9db047ced4de10bd361a445a27b7819fa3acb03db524a3b2eb08ff547e1a3aaf5b6ca4b5511018'), 
+    (38, 'scrypt:32768:8:1$16wml1novyyNs8WH$f24ffca86b7bfcab03de0fdfbd4887cb54b784f49bbcc9849f9db047ced4de10bd361a445a27b7819fa3acb03db524a3b2eb08ff547e1a3aaf5b6ca4b5511018'), 
+    (39, 'scrypt:32768:8:1$16wml1novyyNs8WH$f24ffca86b7bfcab03de0fdfbd4887cb54b784f49bbcc9849f9db047ced4de10bd361a445a27b7819fa3acb03db524a3b2eb08ff547e1a3aaf5b6ca4b5511018'), 
+    (40, 'scrypt:32768:8:1$16wml1novyyNs8WH$f24ffca86b7bfcab03de0fdfbd4887cb54b784f49bbcc9849f9db047ced4de10bd361a445a27b7819fa3acb03db524a3b2eb08ff547e1a3aaf5b6ca4b5511018'),
+    (41, 'scrypt:32768:8:1$16wml1novyyNs8WH$f24ffca86b7bfcab03de0fdfbd4887cb54b784f49bbcc9849f9db047ced4de10bd361a445a27b7819fa3acb03db524a3b2eb08ff547e1a3aaf5b6ca4b5511018');
+
 
 
 -- Owners
-INSERT INTO "owner" (user_id) VALUES (1), (5), (9);
+INSERT INTO "owner" (user_id) VALUES (3), (7), (11), (22), (25), (27), (30), (33), (38);
 
 
 -- Addresses - 15 for the salons
@@ -140,17 +247,17 @@ INSERT INTO "address" (street_name, street_number, postcode, city, country) VALU
     ('Stanisława Szobera', '5A', '01-318', 'Warszawa', 'Polska'),           -- Bemowo Mickey Nails 3
     ('Powstańcwó Śląskich', '45 U17', '01-355', 'Warszawa', 'Polska'),      -- Wola Mickey Nails 4
     ('aleja Stanów Zjednoczonych', '72 U10', '04-0363', 'Warszawa', 'Polska'),-- Praga Mickey Nails 5
-    ('Wiślana', '8A', '01-456', 'Warszawa', 'Polska'),                      -- Żoliborz
+    ('Beli Bartoka', '8', '02-787', 'Warszawa', 'Polska'),                  -- Mokotów Healthy Hair
     ('Brzozowa', '10B', '02-789', 'Warszawa', 'Polska'),                    -- Ursynów
     ('Cicha', '5', '03-890', 'Warszawa', 'Polska'),                         -- Targówek
-    ('Łąkowa', '11C', '04-321', 'Warszawa', 'Polska'),                      -- Rembertów
-    ('Spacerowa', '44', '01-987', 'Warszawa', 'Polska'),                    -- Bielany
-    ('Graniczna', '7', '02-111', 'Warszawa', 'Polska'),                     -- Włochy
-    ('Topolowa', '19A', '03-222', 'Warszawa', 'Polska'),                    -- Białołęka
-    ('Promienna', '30', '05-001', 'Warszawa', 'Polska');                    -- Wawer
+    ('Giełdowa', '4E', '01-211', 'Warszawa', 'Polska'),                     -- Wola sandroom masaż
+    ('Freta', '41/43', '02-227', 'Warszawa', 'Polska'),                     -- Śródmieście dr Irena Eris
+    ('Żelazna', '51/53', '00-841', 'Warszawa', 'Polska'),                   -- Wola dr Irena Eris
+    ('Puławska', '14', '02-512', 'Warszawa', 'Polska'),                     -- Mokotów Brwi i rzęsy
+    ('Optyków', 'U1', '04-175', 'Warszawa', 'Polska');                    -- Praga Rzęsy bar
 
 -- Clients
-INSERT INTO "client" (user_id, address_id) VALUES (9, 1), (10, 2);
+INSERT INTO "client" (user_id, address_id) VALUES (1, 1), (2, 2);
 
 
 -- Salons
@@ -166,8 +273,21 @@ INSERT INTO "salon" (name, type, description, phone, owner_id, address_id, image
     ('Mickey Nails Wola', 'paznokcie', 'Mickey Nails to profesjonalny salon paznokci oferujący szeroki zakres usług manicure i pedicure, które podkreślą piękno Twoich dłoni i stóp.'
     , '+48 334 567 890', 3, 6, 13),
     ('Mickey Nails Praga', 'paznokcie', 'Mickey Nails to profesjonalny salon paznokci oferujący szeroki zakres usług manicure i pedicure, które podkreślą piękno Twoich dłoni i stóp.'
-    , '+48 334 567 890', 3, 7, 14);
-
+    , '+48 334 567 890', 3, 7, 14),
+    ('Healthy Hair Fryzjer Ursynów', 'fryzjer', 'Zapraszamy wszystkich do naszego salonu, zwłaszcza jeśli wyjątkowo cenicie pielęgnacje i odżywienie waszych włosów. Nasi eksperci 
+    zadbają oto i poradzą jak dbać o włosy w domowych warunkach.', '+48 666 567 800', 4, 8, 15),
+    ('Hair Family Taisiia', 'fryzjer', 'Zapraszamy na profesjonalną usługę strzyżenia. Oferujemy szeroką ofertę fryzur dla dzieci, mężczyzn i kobiet.'
+    , '+48 334 567 890', 5, 9, 16),
+    ('Agi Yoga Studio', 'inne', 'Agi Joga Studio jest miejsem stworzonym z ogromną pasją jej właścicielki do Jogi. Miejsce w którym możesz wejść w głąb siebie i odpocząć sobie.'
+    , '+48 530 560 820', 6, 10, 17),
+    ('Sandroon masaż', 'masaż', 'Oferujemy profesjonalne usługi masażu, rozpoczynając od masażu klasycznego aż po masaż antycelluitowy - ostatnie odkrycie świata wellness.'
+    , '+48 880 560 820', 7, 11, 18),
+    ('Kosmetyczny Instytut Dr Irena Eris', 'salon kosmetyczny', 'Dr Irena Eris zawdzięcza swoją mocną pozycję niezmiennym wartościom, takim jak najwyższa jakość, uczciwość i 
+    szacunek oraz nieustająca innowacyjność we wszelkich działaniach.', '+48 880 555 820', 8, 12, 19),  
+    ('Kosmetyczny Instytut Dr Irena Eris', 'salon kosmetyczny', 'Dr Irena Eris zawdzięcza swoją mocną pozycję niezmiennym wartościom, takim jak najwyższa jakość, uczciwość i 
+    szacunek oraz nieustająca innowacyjność we wszelkich działaniach.', '+48 880 555 890', 8, 13, 20), 
+    ('Olha Novikova Brwi i Rzędy', 'brwi i rzęsy', 'Profesjanie wykonane, naturalnie wyglądające rzęsy tylko u nas.', '+48 880 577 820', 9, 14, 21),   
+    ('Rzęsy bar', 'brwi i rzęsy', 'Profesjanie wykonane, naturalnie wyglądające rzęsy tylko u nas.', '+48 880 577 820', 9, 15, 22);
 
 -- Services 
 INSERT INTO "service" (name, description, cost, "time", service_type_id, salon_id) VALUES
@@ -180,19 +300,150 @@ INSERT INTO "service" (name, description, cost, "time", service_type_id, salon_i
     ('Strzyżenie wąsów', 'Brak opisu', 50, '30m', 2, 2),
     ('Strzyżenie pakiet: włosy + broda + wąs', 'Brak opisu', 100, '1.5h', 2, 2),
     ('Stylizacja', 'Brak opisu', 50, '30m', 2, 2),
-    ('Golenie maszynką', 'Brak opisu', 30, '30m', 2, 2);
+    ('Golenie maszynką', 'Brak opisu', 30, '30m', 2, 2),
+     -- Services for salon 3 Mickey Nails           9
+    ('Uzupełnienie', 'żelem/akrylem + hybryda', 90, '1h', 3, 3),
+    ('Uzupełnienie', 'paznokci na tipsach + hybryda', 100, '1.5h', 3, 3),
+    ('Manicure hybrydowy', 'wzorki + pielęgnacja', 80, '1h', 3, 3),
+    ('Przedłużanie paznokci', 'na tipsach z hybrydą', 100, '1.5h', 3, 3),
+    ('Przedłużanie paznokci', 'na szablonie', 120, '1.5h', 3, 3),
+     -- Services for salon 4 Mickey Nails
+    ('Uzupełnienie', 'żelem/akrylem + hybryda', 90, '1h', 3, 4),
+    ('Uzupełnienie', 'paznokci na tipsach + hybryda', 100, '1.5h', 3, 4),
+    ('Manicure hybrydowy', 'wzorki + pielęgnacja', 80, '1h', 3, 4),
+    ('Przedłużanie paznokci', 'na tipsach z hybrydą', 100, '1.5h', 3, 4),
+    ('Przedłużanie paznokci', 'na szablonie', 120, '1.5h', 3, 4),
+    -- Services for salon 5 Mickey Nails
+    ('Uzupełnienie', 'żelem/akrylem + hybryda', 90, '1h', 3, 5),
+    ('Uzupełnienie', 'paznokci na tipsach + hybryda', 100, '1.5h', 3, 5),
+    ('Manicure hybrydowy', 'wzorki + pielęgnacja', 80, '1h', 3, 5),
+    ('Przedłużanie paznokci', 'na tipsach z hybrydą', 100, '1.5h', 3, 5),
+    ('Przedłużanie paznokci', 'na szablonie', 120, '1.5h', 3, 5),
+        -- Services for salon 6 Mickey Nails
+    ('Uzupełnienie', 'żelem/akrylem + hybryda', 90, '1h', 3, 6),
+    ('Uzupełnienie', 'paznokci na tipsach + hybryda', 100, '1.5h', 3, 6),
+    ('Manicure hybrydowy', 'wzorki + pielęgnacja', 80, '1h', 3, 6),
+    ('Przedłużanie paznokci', 'na tipsach z hybrydą', 100, '1.5h', 3, 6),
+    ('Przedłużanie paznokci', 'na szablonie', 120, '1.5h', 3, 6),
+        -- Services for salon 7 Mickey Nails
+    ('Uzupełnienie', 'żelem/akrylem + hybryda', 90, '1h', 3, 7),
+    ('Uzupełnienie', 'paznokci na tipsach + hybryda', 100, '1.5h', 3, 7),
+    ('Manicure hybrydowy', 'wzorki + pielęgnacja', 80, '1h', 3, 7),
+    ('Przedłużanie paznokci', 'na tipsach z hybrydą', 100, '1.5h', 3, 7),
+    ('Przedłużanie paznokci', 'na szablonie', 120, '1.5h', 3, 7),
+        -- Services for salon 8 Healthy hair
+    ('Strzyżenie damskie - włosy długie', 'Usługa obejmuje konsultację, kąpiel włosów wraz z pielęgnacją dobraną na miarę potrzeb Twoich włosów. Następnie zajmiemy się strzyżeniem, modelowaniem,
+     personalizowaniem strzyżenia, a skończymy na odpowiedniej stylizacji. Włosy długie przekraczają linię ramion.', 127.5, '1h', 2, 8),
+    ('Strzyżenie damskie - włosy średnie', 'Usługa obejmuje konsultację, kąpiel włosów wraz z pielęgnacją dobraną na miarę potrzeb Twoich włosów. Następnie zajmiemy się strzyżeniem, modelowaniem,
+     personalizowaniem strzyżenia, a skończymy na odpowiedniej stylizacji. Włosy długie przekraczają linię ramion.', 114.5, '1h', 2, 8),
+    ('Strzyżenie grzywki', '', 34, '15m', 2, 8),
+    ('Konsultacja', 'Pamiętaj, aby przed pierwszą wizytą umówić się na konsultację. Możesz skorzystać z niej bezpłatnie, umawiając się telefonicznie.
+    W trakcie osobistej konsultacji doradzimy w doborze strzyżenia lub koloryzacji, a także sprawdzimy, czy Twoje włosy wymagają zabiegów regeneracyjnych', 12.75, '15min', 2, 8),
+    ('Strzyżenie męskie', 'Usługa obejmuje konsultację, kąpiel włosów wraz z pielęgnacją dobraną na miarę potrzeb Twoich włosów. Następnie zajmiemy się strzyżeniem, modelowaniem,
+     personalizowaniem strzyżenia, a skończymy na odpowiedniej stylizacji. Włosy długie przekraczają linię ramion.', 97, '55m', 2, 8),
+        -- Services for salon 9 Taisiia
+    ('Strzyżenie', 'dziecka do 6 lat', 60, '30m', 2, 9),
+    ('Strzyżenie męskie', 'z maszynką i nożyczkami', 70, '30m', 2, 9),
+    ('Strzyżenie damskie', 'Średna długość z myciem włosów', 90, '50m', 2, 9),
+        -- Services for salon 10 Yoga
+    ('Pojedyńcze zajęcia', 'Zapraszamy na stacjonarne zajęcia jogi, idealne zarówno dla początkujących, jak i zaawansowanych praktyków. Nasze zajęcia opierają się na tradycji Ashtanga Yoga, 
+    z dostosowaniem poziomu trudności do indywidualnych potrzeb uczestników.', 95, '1h', 7, 10),
+    ('Karnet miesięczny', 'Karnet miesięczny uprawnia do udziału we wszystkich sesjach jogi przez 30 dni od daty zakupu. Zapraszamy na stacjonarne zajęcia, które są idealne zarówno dla początkujących, 
+    jak i zaawansowanych praktyków.', 650, '1h', 7, 10),
+    ('Zajęcia online', 'Zajęcia jogi online prowadzone przez Agi Jensen – doświadczoną nauczycielkę z 20-letnią praktyką, certyfikowaną w Ashtanga Yoga Vinyasa RYT 500 (kurs u Basi Lipskiej).
+    Praktyka opiera się na synchronizacji oddechu ujjayi z ruchem, co pogłębia koncentrację i płynność wykonywanych sekwencji.', 100, '1h', 7, 10),
+
+    -- Services for salon 11 Massage
+    ('Masaż klasyczny', 'Masaż klasyczny - to połączenie relaksu i terapii dla Twojego ciała. Pomaga rozluźnić napięte mięśnie, poprawia krążenie i redukuje ból. To idealny wybór zarówno dla osób aktywnych, 
+    jak i tych, które potrzebują odprężenia po ciężkim dniu', 171, '1h', 6, 11),
+    ('Masaż relaksacyjny', 'Masaż relaksacyjny - to idealny sposób na odprężenie i redukcję stresu. Delikatne ruchy rozluźniają napięte mięśnie, poprawiają krążenie i pomagają odzyskać wewnętrzną harmonię. 
+    Ciepłe olejki i spokojna atmosfera sprawią, że poczujesz pełne odprężenie. ', 171, '1h', 6, 11),
+    ('Masaż antycellulitowy', 'Masaż antycellulitowy - to intensywna terapia poprawiająca krążenie, redukująca cellulit i ujędrniająca skórę. Pomaga w rozbijaniu nagromadzonej tkanki tłuszczowej, wygładza ciało i modeluje sylwetkę. 
+    Idealny dla osób, które chcą poprawić wygląd skóry i zwiększyć jej elastyczność.', 270, '1.5h', 6, 11),
+
+    -- Services for salon 12 Dr Irena Eris
+    ('Zabieg Oczyszczający Podstawowy', 'Oczyszczanie manualne twarzy', 270, '1.5h', 5, 12),
+    ('Wodorowe Oczyszczanie', 'Doskonale usuwa zanieczyszczenia z porów, zaskórniki i przebarwienia. Dotlenia skórę, zapewnia efekt liftingu i głębokiego odżywienia dzięki wtłoczeniu aktywnych składników w głąb skóry.', 450, '1.5h', 5, 12),
+    ('ESTHETIC of BEAUTY', 'Przełomowy zabieg liftingująco-biostymulujący na twarz, szyję i dekolt. Inspirowany osiągnięciami medycyny estetycznej z zakresu liftingu i stymulacji skóry. Innowacyjna formuła zawiera naturalne biostymulatory anty-aging 
+    w kompleksach SpilanRetic-1 oraz SpilanRetic-2, które napinają i rewitalizują skórę już po jednej sesji.', 600, '2h', 5, 12),
+
+    -- Services for salon 13 Dr Irena Eris
+    ('Zabieg Oczyszczający Podstawowy', 'Oczyszczanie manualne twarzy', 270, '1.5h', 5, 13),
+    ('Wodorowe Oczyszczanie', 'Doskonale usuwa zanieczyszczenia z porów, zaskórniki i przebarwienia. Dotlenia skórę, zapewnia efekt liftingu i głębokiego odżywienia dzięki wtłoczeniu aktywnych składników w głąb skóry.', 450, '1.5h', 5, 13),
+    ('ESTHETIC of BEAUTY', 'Przełomowy zabieg liftingująco-biostymulujący na twarz, szyję i dekolt. Inspirowany osiągnięciami medycyny estetycznej z zakresu liftingu i stymulacji skóry. Innowacyjna formuła zawiera naturalne biostymulatory anty-aging 
+    w kompleksach SpilanRetic-1 oraz SpilanRetic-2, które napinają i rewitalizują skórę już po jednej sesji.', 600, '2h', 5, 13),
+    
+    -- Services for salon 14 Brwi i Rzęsy
+    ('Henna brwi', '', 50, '30m', 4, 14),
+    ('Regulacja brwi', '', 45, '20m', 4, 14),
+    ('Przedłużanie rzęs 1:1', 'uzupełnienie 130 do 2,5 tygodni', 150, '1.5h', 4, 14),
+    ('Przedłużanie rzęs 2:1', 'uzupełnienie 140 do 2,5 tygodni', 160, '2h', 4, 14),
+    ('Przedłużanie rzęs 3:1', 'uzupełnienie 150 do 2,5 tygodni', 170, '2.5h', 4, 14),
+    ('Laminowanie rzęs', 'henna (farbka) + botox', 126, '1.5h', 4, 14),
+    ('Laminowanie brwi', '', 90, '30m', 4, 14),
+    ('Zdejmowanie rzęs', '', 40, '30m', 4, 14),
+    ('Efekt Kim', '', 20, '5m', 4, 14),
+    ('Mokry efekt', '', 10, '5m', 4, 14),
+    ('Henna rzęs', '', 40, '40m', 4, 14),
+    ('Henna brwi + regulacja', '', 80, '50m', 4, 14),
+
+     -- Services for salon 15 Rzęsy Bar
+    ('Przedłużanie rzęs 1:1', 'Klasyczne przedłużanie rzęs to proces zwiększania długości i grubości rzęs naturalnych za pomocą rzęs sztucznych. Zabieg polega na doklejeniu jednej rzęsy sztucznej do jednej rzęsy naturalnej, 
+    co wizualnie zwiększa ich objętość.', 180, '2h', 4, 15),
+    ('Przedłużanie rzęs 2:1', '2:1 (2D) czyli podwójna objętość - dwie sztuczne rzęsy na jedną naturalną', 190, '2h', 4, 15),
+    ('Przedłużanie rzęs 3:1', '3:1 (3D) czyli podwójna objętość - trzy sztuczne rzęsy na jedną naturalną', 200, '2.5h', 4, 15),
+    ('Laminowanie brwi', 'Laminowanie brwi to metoda pielęgnacji, która zapewnia gładkość, objętość i połysk. Za pomocą składników odżywczych włosy są nasycone przydatnymi substancjami, 
+    poprawia się ich kondycja i wygląd.', 60, '30m', 4, 15),
+    ('Regulacja brwi', 'pęseta + wosk', 50, '15m', 4, 15);
 
 
 -- Specialists
 INSERT INTO "specialist" (user_id, salon_id, images_id) VALUES
     -- Salon 1 specialists
-    (2, 1, 1), 
-    (3, 1, 1),
-    (4, 1, 1),
+    (4, 1, 23), 
+    (5, 1, 24),
+    (6, 1, 25),
     -- Salon 2 specialists
-    (6, 2, 2),
-    (7, 2, 2),
-    (8, 2, 2);
+    (8, 2, 26),
+    (9, 2, 27),
+    (10, 2, 28),
+    -- Salon 3 specialists
+    (12, 3, 29),
+    (13, 3, 30),
+     -- Salon 4 specialists
+    (14, 4, 31),
+    (15, 4, 32),
+     -- Salon 5 specialists
+    (16, 5, 33),
+    (17, 5, 34),
+     -- Salon 6 specialists
+    (18, 6, 35),
+    (19, 6, 36),
+     -- Salon 7 specialists
+    (20, 7, 37),
+    (21, 7, 38),
+    -- Salon 8 specialists
+    (23, 8, 39),
+    (24, 8, 40),
+    -- Salon 9 specialists
+    (26, 9, 41),
+    -- Salon 10 specialists yoga
+    (28, 10, 42),
+    (29, 10, 43),
+     -- Salon 11 specialists massage
+    (31, 11, 44),
+    (32, 11, 45),
+    -- Salon 12 specialists dr irena
+    (34, 12, 46),
+    (35, 12, 48),
+     -- Salon 13 specialists
+    (36, 13, 49),
+    (37, 13, 50),
+    -- Salon 14 specialists cometic
+    (38, 14, 51),
+    -- Salon 15 specialists 
+    (39, 15, 51),
+    (40, 15, 52);
 
 
 -- Offered services
@@ -204,7 +455,44 @@ INSERT INTO "offer" (specialist_id, service_id) VALUES
     -- Salon 2
     (4, 3), (4, 4), (4, 5), (4, 6),
     (5, 7),
-    (6, 5), (6, 8);
+    (6, 5), (6, 8),
+     -- Salon 3
+    (7, 9), (7, 10), (7, 11), (7, 12),
+    (8, 12), (8, 13),
+     -- Salon 4
+    (9, 14), (9, 15), (9, 16),
+    (10, 16), (10, 17), (10, 18),
+     -- Salon 5
+    (11, 19), (11, 20), (11, 22), (11, 23),
+    (12, 21), (12, 23),
+     -- Salon 6
+    (13, 25), (13, 27),
+    (14, 26), (14, 27), (14, 28), (14, 24),
+    -- Salon 7
+    (15, 30), (15, 31), (15, 32), (15, 33),
+    (16, 30), (16, 32),  (16, 33), (16, 29),
+    -- Salon 8
+    (17, 35), (17, 36), (17, 37),
+    (18, 37), (18, 38),  (18, 34),
+     -- Salon 9
+    (19, 40), (19, 41), (17, 39),
+    -- Salon 10
+    (20, 43), (20, 44),
+    (21, 42),
+    -- Salon 11
+    (22, 46), (22, 47), (22, 45),
+    (23, 47),
+    -- Salon 12
+    (24, 49), (24, 50), 
+    (25, 50), (25, 48),    
+    -- Salon 13
+    (26, 52), (26, 53), 
+    (27, 52), (27, 51),
+    -- Salon 14
+    (28, 55), (28, 56), (28, 57), (28, 58), (28, 59), (28, 60), (28, 61), (28, 62), (28, 63), (28, 64), (28, 65), (28, 54),
+    -- Salon 15
+    (29, 67), (29, 68), (29, 66),
+    (30, 70), (30, 69);
 
 
 -- Timeslots
