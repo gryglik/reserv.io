@@ -49,4 +49,5 @@ INSERT INTO "availability" (specialist_id, timeslot_id) VALUES (1, 1);
 
 INSERT INTO "appointment" (status, deposit_status, date, client_id, specialist_id, service_id, timeslot_id) VALUES
   ('confirmed', 'paid', '2025-01-01', 1, 1, 1, 1),
-  ('not confirmed', 'not paid', '2025-01-02', 1, 1, 1, 1);
+  ('not confirmed', 'not paid', '2025-01-02', 1, 1, 1, 1),
+  ('confirmed', 'paid', '2025-06-19', 1, 1, 1, 1);
